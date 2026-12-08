@@ -1,0 +1,22 @@
+[
+  {
+    "id": "duo-demo-169",
+    "layout": "duo",
+    "ratio": "169",
+    "bg": "17-skeuomorphism",
+    "issue": "40",
+    "tune": { "headFrac": 0.235, "iconH": 0.34, "iconMaxW": 0.24, "leftFrac": 0.006, "gapFrac": 0.006, "rightFrac": 0.018, "gapK": 1.55, "maxSize": 118 },
+    "a": { "icon": "OpenAI/OpenAI/symbol-color", "lines": ["OpenAI 今日发布 GPT-6 大模型", "上下文两百万 token"] },
+    "b": { "icon": "Anthropic/Claude/symbol-color", "lines": ["Claude 5 同步上线发布", "编程与数学双榜登顶"] }
+  },
+  {
+    "id": "duo-demo-43",
+    "layout": "duo",
+    "ratio": "43",
+    "bg": "17-skeuomorphism",
+    "issue": "40",
+    "tune": { "headFrac": 0.235, "iconH": 0.38, "iconMaxW": 0.27, "leftFrac": 0.006, "gapFrac": 0.006, "rightFrac": 0.016, "gapK": 1.55, "maxSize": 102 },
+    "a": { "icon": "OpenAI/OpenAI/symbol-color", "lines": ["OpenAI 正式发布", "GPT-6 大模型", "上下文两百万"] },
+    "b": { "icon": "Anthropic/Claude/symbol-color", "lines": ["Claude 5 同步上线", "编程能力登顶", "多项基准第一"] }
+  }
+]

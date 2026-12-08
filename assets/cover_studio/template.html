@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>cover-studio render</title>
+<style>
+@font-face{font-family:'MiSans Heavy';src:url('/assets/fonts/MiSans-Heavy.ttf') format('truetype');font-weight:900;}
+@font-face{font-family:'MiSans Bold';src:url('/assets/fonts/MiSans-Bold.ttf') format('truetype');font-weight:700;}
+@font-face{font-family:'MiSans Medium';src:url('/assets/fonts/MiSans-Medium.ttf') format('truetype');font-weight:500;}
+@font-face{font-family:'Inkfree';src:url('/assets/fonts/Inkfree.ttf') format('truetype');}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#ddd;}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#efe9dc;
+  font-family:'MiSans Medium','Microsoft YaHei',sans-serif;isolation:isolate;}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center center;background-repeat:no-repeat;}
+.edge{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 24px rgba(251,247,238,.97), inset 0 0 0 27px rgba(65,48,28,.18), inset 0 0 90px rgba(50,36,20,.12);}
+.edge:after{content:'';position:absolute;inset:24px;border:2px solid rgba(45,34,20,.28);}
+
+/* ---------- header ---------- */
+.header{position:absolute;left:64px;top:30px;display:flex;align-items:flex-start;z-index:20;}
+.datebox{position:relative;width:260px;height:164px;flex:0 0 auto;border:4px solid #e8612a;border-radius:4px;
+  background:rgba(251,244,232,.84);box-shadow:7px 8px 0 rgba(232,97,42,.16);transform:rotate(-3.5deg);}
+.datebox svg{display:none;}
+.datebox:before{content:'';position:absolute;inset:8px;border:2px solid rgba(232,97,42,.55);border-radius:2px;}
+.date-text{position:absolute;left:0;top:20px;width:100%;text-align:center;font-family:'MiSans Heavy','Microsoft YaHei',sans-serif;
+  font-size:60px;line-height:1.02;letter-spacing:2px;color:#e8612a;-webkit-text-stroke:0;transform:rotate(-1deg);
+  text-shadow:0 2px 0 rgba(255,255,255,.65);}
+.masthead{position:absolute;left:344px;top:20px;z-index:21;filter:drop-shadow(0 7px 0 rgba(20,25,40,.10));}
+.layout-swiss .masthead{left:460px;top:20px;}
+.layout-press .masthead{left:430px;top:16px;}
+.masthead text{font-family:'MiSans Heavy','Microsoft YaHei',sans-serif;font-weight:900;fill:#1f2c4e;
+  stroke:#fff;stroke-width:10;paint-order:stroke;stroke-linejoin:round;letter-spacing:1px;}
+
+/* ---------- circles ---------- */
+.icon-pattern{position:absolute;z-index:18;}
+.icon-pattern .badge{position:absolute;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(20,24,36,.14), inset 0 0 0 1px rgba(0,0,0,.03);overflow:hidden;}
+.badge img{width:54%;height:54%;object-fit:contain;}
+.badge.dark{background:#101114;}
+.badge.dark img{filter:invert(1) brightness(1.8);}
+
+/* ---------- press layout ---------- */
+.layout-press .bg{filter:saturate(.97) contrast(.99);}
+.layout-press .veil{position:absolute;inset:0;background:
+  radial-gradient(70% 62% at 38% 54%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 70%),
+  linear-gradient(180deg, rgba(255,250,240,.10) 0%, rgba(255,250,240,0) 36%, rgba(30,20,10,.06) 100%);}
+.layout-press .datebox{width:308px;height:190px;}
+.layout-press .date-text{font-size:70px;top:26px;line-height:1.04;}
+.layout-press .hero-icon{position:absolute;left:6px;top:330px;width:680px;height:680px;object-fit:contain;z-index:12;
+  filter:drop-shadow(0 0 40px rgba(255,255,255,.98)) drop-shadow(0 26px 36px rgba(25,30,45,.32));}
+.layout-press .press-title{position:absolute;left:710px;top:360px;overflow:visible;z-index:15;}
+.press-title text{font-family:'MiSans Heavy','Microsoft YaHei',sans-serif;font-weight:900;
+  stroke-linejoin:round;stroke-linecap:round;letter-spacing:-2px;}
+.press-title .halo{fill:#ffffff;stroke:#ffffff;opacity:1;}
+.press-title .shadow{fill:#141414;stroke:#141414;opacity:.28;}
+.press-title .front{fill:#ffc21a;stroke:#151515;paint-order:stroke;}
+.foot{position:absolute;left:76px;bottom:44px;z-index:20;font-family:'MiSans Bold',sans-serif;font-size:22px;letter-spacing:2px;color:#243252;
+  background:rgba(255,255,255,.72);padding:8px 16px;border-radius:4px;}
+
+/* ---------- duo layout（报纸风双图标版式） ---------- */
+.layout-duo .date-text{font-size:54px;top:20px;line-height:1.06;}
+.layout-duo .duo-icon{position:absolute;object-fit:contain;z-index:12;
+  image-rendering:-webkit-optimize-contrast;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.9)) drop-shadow(0 8px 14px rgba(25,30,45,.16));}
+.duo-title{position:absolute;overflow:visible;z-index:15;}
+.duo-title text{font-family:'MiSans Heavy','Microsoft YaHei',sans-serif;font-weight:900;
+  stroke-linejoin:round;stroke-linecap:round;letter-spacing:-1px;text-anchor:start;dominant-baseline:auto;}
+.duo-title .halo{fill:#ffffff;stroke:#ffffff;opacity:1;}
+.duo-title .front{fill:#ffc21a;stroke:#151515;paint-order:stroke;}
+/* duo 报头缩小、给标题留间距（只作用于 duo，不动 press/swiss） */
+.layout-duo .header{top:42px;left:64px;}
+.layout-duo .datebox{width:300px;height:190px;}
+.layout-duo .date-text{font-size:76px;top:16px;line-height:1.04;letter-spacing:2px;left:0;width:100%;text-align:center;}
+.layout-duo .masthead{left:430px;top:16px;}
+.ratio-43.layout-duo .header{top:40px;left:60px;}
+.ratio-43.layout-duo .datebox{width:250px;height:165px;}
+.ratio-43.layout-duo .date-text{font-size:62px;top:16px;}
+
+/* ---------- swiss layout ---------- */
+.layout-swiss .bg{opacity:.20;filter:saturate(.55) brightness(1.08);}
+.swiss-grad{position:absolute;inset:0;z-index:1;}
+.swiss-brand{position:absolute;left:112px;top:330px;z-index:15;font-family:'MiSans Heavy',sans-serif;font-weight:900;color:#101114;letter-spacing:-3px;line-height:1.02;}
+.swiss-product{position:absolute;left:112px;top:505px;z-index:15;font-family:'MiSans Heavy',sans-serif;font-weight:900;letter-spacing:-3px;line-height:1.02;}
+.swiss-rule{position:absolute;left:114px;top:680px;height:26px;border-radius:3px;z-index:14;opacity:.22;}
+.swiss-kicker{position:absolute;left:116px;top:742px;z-index:15;font-family:'MiSans Medium',sans-serif;font-size:30px;letter-spacing:4px;color:#5b6578;}
+
+/* ---------- 9:16 vertical ---------- */
+#stage.ratio-916{width:1080px;height:1920px;}
+.ratio-916 .edge{box-shadow:inset 0 0 0 20px rgba(251,247,238,.97), inset 0 0 0 23px rgba(65,48,28,.18), inset 0 0 70px rgba(50,36,20,.12);}
+.ratio-916 .edge:after{inset:20px;}
+.ratio-916 .header{left:56px;top:28px;}
+.ratio-916 .datebox{width:236px;height:150px;}
+.ratio-916 .date-text{font-size:52px;top:18px;}
+.ratio-916 .masthead{left:320px;top:18px;}
+.ratio-916.layout-press .header{top:44px;}
+.ratio-916.layout-press .masthead{top:44px;}
+.ratio-916.layout-press .hero-icon{left:210px;top:330px;width:660px;height:660px;}
+.ratio-916.layout-press .press-title{left:64px;}
+.ratio-916.layout-swiss .swiss-brand{left:64px;top:420px;}
+.ratio-916.layout-swiss .swiss-product{left:64px;top:600px;}
+.ratio-916.layout-swiss .swiss-rule{left:66px;top:780px;height:22px;}
+.ratio-916.layout-swiss .swiss-kicker{left:68px;top:840px;font-size:26px;letter-spacing:3px;}
+
+/* ---------- 4:3 ---------- */
+#stage.ratio-43{width:1440px;height:1080px;}
+.ratio-43 .header{left:46px;top:28px;}
+.ratio-43 .datebox{width:250px;height:158px;}
+.ratio-43 .date-text{font-size:56px;top:19px;}
+.ratio-43 .masthead{left:334px;top:24px;}
+.ratio-43.layout-press .hero-icon{left:28px;top:300px;width:560px;height:560px;}
+.ratio-43.layout-press .press-title{left:600px;}
+.ratio-43.layout-swiss .swiss-brand{left:72px;top:330px;}
+.ratio-43.layout-swiss .swiss-product{left:72px;top:500px;}
+.ratio-43.layout-swiss .swiss-rule{left:74px;top:670px;height:22px;}
+.ratio-43.layout-swiss .swiss-kicker{left:76px;top:730px;font-size:26px;letter-spacing:3px;}
+
+/* ---------- 1:1 ---------- */
+#stage.ratio-11{width:1080px;height:1080px;}
+.ratio-11 .header{left:34px;top:28px;}
+.ratio-11 .datebox{width:240px;height:150px;}
+.ratio-11 .date-text{font-size:52px;top:18px;}
+.ratio-11 .masthead{left:300px;top:28px;}
+.ratio-11.layout-press .hero-icon{left:360px;top:220px;width:360px;height:360px;}
+.ratio-11.layout-press .press-title{left:60px;}
+.ratio-11.layout-swiss .swiss-brand{left:60px;top:300px;}
+.ratio-11.layout-swiss .swiss-product{left:60px;top:460px;}
+.ratio-11.layout-swiss .swiss-rule{left:62px;top:610px;height:20px;}
+.ratio-11.layout-swiss .swiss-kicker{left:64px;top:660px;font-size:24px;letter-spacing:2px;}
+
+/* ---------- 3:4 ---------- */
+#stage.ratio-34{width:1080px;height:1440px;}
+.ratio-34 .header{left:50px;top:30px;}
+.ratio-34 .datebox{width:240px;height:150px;}
+.ratio-34 .date-text{font-size:52px;top:18px;}
+.ratio-34 .masthead{left:310px;top:30px;}
+.ratio-34.layout-press .hero-icon{left:280px;top:260px;width:520px;height:520px;}
+.ratio-34.layout-press .press-title{left:60px;}
+.ratio-34.layout-swiss .swiss-brand{left:64px;top:340px;}
+.ratio-34.layout-swiss .swiss-product{left:64px;top:500px;}
+.ratio-34.layout-swiss .swiss-rule{left:66px;top:660px;height:22px;}
+.ratio-34.layout-swiss .swiss-kicker{left:68px;top:710px;font-size:26px;letter-spacing:3px;}
+
+/* ---------- 16:10 ---------- */
+#stage.ratio-1610{width:1920px;height:1200px;}
+.ratio-1610.layout-swiss .swiss-brand{top:350px;}
+.ratio-1610.layout-swiss .swiss-product{top:525px;}
+.ratio-1610.layout-swiss .swiss-rule{top:700px;}
+.ratio-1610.layout-swiss .swiss-kicker{top:760px;}
+
+/* ---------- 6:7 ---------- */
+#stage.ratio-67{width:1080px;height:1260px;}
+.ratio-67 .header{left:50px;top:30px;}
+.ratio-67 .datebox{width:240px;height:150px;}
+.ratio-67 .date-text{font-size:52px;top:18px;}
+.ratio-67 .masthead{left:310px;top:30px;}
+.ratio-67.layout-press .hero-icon{left:290px;top:240px;width:500px;height:500px;}
+.ratio-67.layout-press .press-title{left:60px;}
+.ratio-67.layout-swiss .swiss-brand{left:64px;top:300px;}
+.ratio-67.layout-swiss .swiss-product{left:64px;top:460px;}
+.ratio-67.layout-swiss .swiss-rule{left:66px;top:620px;height:22px;}
+.ratio-67.layout-swiss .swiss-kicker{left:68px;top:670px;font-size:26px;letter-spacing:3px;}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const stage = document.getElementById('stage');
+const PUB = [
+  'OpenAI/OpenAI/symbol-color','Anthropic/Claude/symbol-color','Google/Gemini/symbol-color',
+  'DeepSeek/DeepSeek/symbol-color','月之暗面/Kimi/symbol-color','阿里通义/Qwen/symbol-color',
+  'MiniMax/MiniMax/symbol-color','智谱 AI/智谱 AI/symbol-color','xAI/Grok/symbol-color',
+  'Meta/Meta AI/symbol-color','Mistral AI/Mistral AI/symbol-color','Perplexity/Perplexity/symbol-color',
+  '字节跳动/Seedance/symbol-color','Google/Google DeepMind/symbol-color','OpenAI/ChatGPT/appicon'
+];
+const RINGS = ['#1f6bff','#1f6bff','#1f6bff','#1f6bff','#1f6bff','#1f6bff','#1f6bff','#1f6bff','#1f6bff'];
+const ICON_COLORS = {
+  'OpenAI/OpenAI/symbol-color': '#000000',
+  'OpenAI/OpenAI/symbol-black': '#000000',
+  'OpenAI/ChatGPT/appicon': '#000000',
+  'Anthropic/Claude/symbol-color': '#c15f3c',
+  'Anthropic/Anthropic/symbol-color': '#c15f3c',
+  'Google/Gemini/symbol-color': '#2f6bff',
+  'Google/Google DeepMind/symbol-color': '#2f6bff',
+  'DeepSeek/DeepSeek/symbol-color': '#4d6bfe',
+  '月之暗面/Kimi/symbol-color': '#000000',
+  '月之暗面/Kimi/appicon': '#000000',
+  '阿里通义/Qwen/symbol-color': '#245bff',
+  '阿里通义/Qwen/appicon': '#6b4dff',
+  'MiniMax/MiniMax/symbol-color': '#ff4d6a',
+  '智谱 AI/智谱 AI/symbol-color': '#2f62ff',
+  '智谱 AI/ChatGLM/symbol-color': '#2f62ff',
+  'xAI/Grok/symbol-color': '#000000',
+  'Meta/Meta AI/symbol-color': '#0081fb',
+  'Mistral AI/Mistral AI/symbol-color': '#ff7000',
+  'Perplexity/Perplexity/symbol-color': '#20b8cd',
+  '字节跳动/Seedance/symbol-color': '#1e6fff',
+  '阿里通义/Qoder/appicon': '#10b981',
+  '阿里通义/Qoder/symbol-color': '#10b981'
+};
+function ringColorFor(icon){ return ICON_COLORS[icon] || '#1f6bff'; }
+function gradientColorFor(icon){
+  const c = ringColorFor(icon);
+  return (c === '#000000' || c === '#111111') ? '#5a5a5a' : c;
+}
+function hexToRgba(hex, alpha){
+  const h = String(hex || '#2f6bff').replace('#','');
+  const n = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const r = parseInt(n.slice(0,2),16), g = parseInt(n.slice(2,4),16), b = parseInt(n.slice(4,6),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+const FONT = '"MiSans Heavy","Microsoft YaHei",sans-serif';
+
+function iconUrl(p){
+  const s = String(p);
+  if (/^data:/i.test(s)) return s;
+  // devicons 三套 SVG：devicons:<name> / devicons-mono:<name> / devicons-white:<name>
+  const m = /^devicons(?:-(mono|white))?:(.+?)(?:\.svg)?$/i.exec(s);
+  if (m) return encodeURI('/assets/icons/devicons/' + (m[1] ? m[1] : 'color') + '/' + m[2] + '.svg');
+  const q = s.replace('#','/');
+  return encodeURI('/assets/icons/' + q + (/\.(png|svg|jpe?g|webp)$/i.test(q) ? '' : '.png'));
+}
+function measure(text, size){
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width','3200'); svg.setAttribute('height', String(Math.ceil(size * 2)));
+  svg.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;';
+  const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('x','0'); t.setAttribute('y', String(Math.round(size)));
+  t.setAttribute('font-family','MiSans Heavy'); t.setAttribute('font-weight','900');
+  t.setAttribute('font-size', String(size)); t.setAttribute('letter-spacing','0');
+  t.textContent = String(text || '');
+  svg.appendChild(t); document.body.appendChild(svg);
+  const w = t.getBBox().width;
+  svg.remove();
+  return w;
+}
+function fitSize(text, maxW, base){
+  const w = measure(text, base);
+  return Math.max(48, Math.min(base, base * maxW / Math.max(1,w)));
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const ICON_PATTERNS = {
+  1: [[0, 0]],
+  2: [[0, 0], [1, 0]],
+  3: [[-0.537, -0.31], [0.537, -0.31], [0, 0.62]],
+  4: [[0, 0], [1, 0], [0, 1], [1, 1]],
+  5: [[0, 0], [1, 0], [0.5, 1], [0, 2], [1, 2]],
+  6: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]],
+  7: [[0, 0], [1, 0], [2, 0], [1, 1], [0, 2], [1, 2], [2, 2]],
+  8: [[0, 0], [1, 0], [2, 0], [0.5, 1], [1.5, 1], [0, 2], [1, 2], [2, 2]],
+  9: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]]
+};
+const ICON_SIZES = { 1: 250, 2: 260, 3: 270, 4: 270, 5: 220, 6: 205, 7: 185, 8: 175, 9: 190 };
+
+function buildIconPattern(items, ratio){
+  const n = items.length;
+  const pattern = ICON_PATTERNS[n] || ICON_PATTERNS[9];
+  const d = Math.round((ICON_SIZES[n] || 180) * (ratio === '11' ? 0.72 : ratio === '67' ? 0.85 : 1));
+  const gap = Math.round(d * 0.06);
+  const cols = pattern.map(p => p[0]), rows = pattern.map(p => p[1]);
+  const minX = Math.min(...cols), maxX = Math.max(...cols);
+  const minY = Math.min(...rows), maxY = Math.max(...rows);
+  const width = (maxX - minX + 1) * d + (maxX - minX) * gap;
+  const height = (maxY - minY + 1) * d + (maxY - minY) * gap;
+  const g = document.createElement('div');
+  g.className = 'icon-pattern';
+  g.style.width = width + 'px';
+  g.style.height = height + 'px';
+  if (ratio === '916') {
+    g.style.right = '54px';
+    g.style.top = Math.round(1300 - height / 2) + 'px';
+  } else if (ratio === '43') {
+    g.style.right = '38px';
+    g.style.top = Math.round(540 - height / 2) + 'px';
+  } else if (ratio === '11') {
+    g.style.right = '36px';
+    g.style.top = Math.round(560 - height / 2) + 'px';
+  } else if (ratio === '34') {
+    g.style.right = '54px';
+    g.style.top = Math.round(1080 - height / 2) + 'px';
+  } else if (ratio === '1610') {
+    g.style.right = '48px';
+    g.style.top = Math.round(600 - height / 2) + 'px';
+  } else if (ratio === '67') {
+    g.style.right = '50px';
+    g.style.top = Math.round(970 - height / 2) + 'px';
+  } else {
+    g.style.right = '48px';
+    g.style.top = Math.round(540 - height / 2) + 'px';
+  }
+  items.forEach((ic, i) => {
+    const [cx, cy] = pattern[i] || [0, 0];
+    const b = document.createElement('div');
+    b.className = 'badge';
+    b.style.width = d + 'px';
+    b.style.height = d + 'px';
+    b.style.left = ((cx - minX) * (d + gap)) + 'px';
+    b.style.top = ((cy - minY) * (d + gap)) + 'px';
+    b.style.border = 'calc(' + d + 'px * 0.028) solid ' + ringColorFor(ic);
+    const img = document.createElement('img');
+    img.src = iconUrl(ic);
+    img.alt = '';
+    b.appendChild(img);
+    g.appendChild(b);
+  });
+  return g;
+}
+
+function parseDate(d){
+  const m = String(d).match(/^(\d{4})[.\-/]?(\d{1,2})[.\-/]?(\d{1,2})$/);
+  if(!m) return [String(d).slice(0,4), String(d).slice(4)];
+  return [m[1], m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0')];
+}
+
+/* ---------- duo：每组标题的行文本 ----------
+   取值顺序：a.lines / a.title / a.titleLines。单条长句自动折成两行；最多三行，超出截断。 */
+function duoLines(side){
+  if (!side) return ['', ''];
+  const raw = Array.isArray(side.lines) ? side.lines
+    : Array.isArray(side.title) ? side.title
+    : (typeof side.lines === 'string' ? side.lines
+    : (typeof side.title === 'string' ? side.title : ''));
+  let lines = (Array.isArray(raw) ? raw : [raw]).map(s => String(s).trim()).filter(Boolean);
+  if (lines.length === 1) lines = splitTwo(lines[0]);
+  if (lines.length > 3) { console.warn('duo 标题超过三行，已截断：' + lines.length); lines = lines.slice(0, 3); }
+  while (lines.length < 2) lines.push('');
+  return lines;
+}
+/* 单行 → 两行：优先在正中附近的光标处断开，其次按中点（不切开英文单词） */
+function splitTwo(s){
+  const t = String(s).trim();
+  if (t.length < 9) return [t];
+  const mid = Math.ceil(t.length / 2);
+  let cut = -1, best = 1e9;
+  for (let i = 1; i < t.length; i++) {
+    if (!/\s/.test(t[i])) continue;
+    const d = Math.abs(i - mid);
+    if (d < best) { best = d; cut = i; }
+  }
+  if (cut < 0 || best > Math.ceil(t.length * 0.3)) {
+    cut = mid;
+    while (cut > 1 && /[A-Za-z0-9.\-]/.test(t[cut - 1]) && /[A-Za-z0-9.\-]/.test(t[cut])) cut--;
+    if (cut <= 1) cut = mid;
+  }
+  const a = t.slice(0, cut).trim(), b = t.slice(cut).trim();
+  return b ? [a, b] : [a];
+}
+
+const RATIO_SIZES = { '169': [1920, 1080], '916': [1080, 1920], '43': [1440, 1080], '11': [1080, 1080], '34': [1080, 1440], '1610': [1920, 1200], '67': [1080, 1260] };
+
+function renderCover(data){
+  const ratio = data.ratio || '169';
+  const [cw, ch] = RATIO_SIZES[ratio] || RATIO_SIZES['169'];
+  stage.className = 'layout-' + data.layout + ' ratio-' + ratio;
+  stage.style.width = cw + 'px';
+  stage.style.height = ch + 'px';
+  stage.innerHTML = '';
+
+  const bg = document.createElement('div');
+  bg.className = 'bg';
+  bg.style.backgroundImage = data.__bgData
+    ? `url("${data.__bgData}")`
+    : `url("${encodeURI('/assets/backgrounds/' + data.bg + '.png')}")`;
+  stage.appendChild(bg);
+
+  const primaryIcon = data.icon;
+  if(data.layout === 'swiss'){
+    const tone = data.gradientTone || gradientColorFor(primaryIcon) || data.tone || '#2f6bff';
+    const grad = document.createElement('div');
+    grad.className = 'swiss-grad';
+    grad.style.background = `radial-gradient(88% 88% at 50% 50%, #ffffff 0%, #ffffff 44%, rgba(255,255,255,0) 100%), linear-gradient(45deg, ${hexToRgba(tone,.40)} 0%, ${hexToRgba(tone,.12)} 24%, #ffffff 50%, #ffffff 62%, ${hexToRgba(tone,.11)} 78%, ${hexToRgba(tone,.34)} 100%)`;
+    stage.appendChild(grad);
+  } else {
+    const veil = document.createElement('div');
+    veil.className = 'veil';
+    stage.appendChild(veil);
+    const e = document.createElement('div'); e.className='edge'; stage.appendChild(e);
+  }
+
+  // header：press 用新的橙色日期票据样式，swiss 用手绘框样式
+  const head = document.createElement('div');
+  head.className = 'header';
+  const [y, md] = parseDate(data.date);
+  head.innerHTML = `
+    <div class="datebox">
+      <svg viewBox="0 0 250 146" aria-hidden="true">
+        <path d="M12 22 L231 9 L241 124 L26 137 Z" fill="none" stroke="#e8612a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+        <path d="M8 31 L236 18" fill="none" stroke="#f08a4c" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        <path d="M22 131 L228 120" fill="none" stroke="#f08a4c" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <div class="date-text">${esc(y)}<br>${esc(md)}</div>
+    </div>`;
+  stage.appendChild(head);
+
+  const mast = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  mast.setAttribute('class','masthead');
+  mast.setAttribute('width','1500'); mast.setAttribute('height','210'); mast.setAttribute('viewBox','0 0 1500 210');
+  const headTxt = data.header || ('AI日报 | ' + data.issue);
+  const isVertical = ratio === '916';
+  const is43 = ratio === '43';
+  const is11 = ratio === '11';
+  const is34 = ratio === '34';
+  const is1610 = ratio === '1610';
+  const is67 = ratio === '67';
+  const mfs = isVertical
+    ? fitSize(headTxt, 700, 96)
+    : is43
+      ? fitSize(headTxt, 1050, 128)
+      : is11
+        ? fitSize(headTxt, 760, 108)
+        : is34
+          ? fitSize(headTxt, 740, 105)
+          : is67
+            ? fitSize(headTxt, 740, 105)
+            : ((data.layout === 'press' || data.layout === 'duo') ? fitSize(headTxt, 1310, 155) : fitSize(headTxt, 1090, 140));
+  const mt = document.createElementNS('http://www.w3.org/2000/svg','text');
+  mt.setAttribute('x','4'); mt.setAttribute('y', String(Math.round(mfs * 1.16))); mt.setAttribute('font-size', String(Math.round(mfs)));
+  mt.textContent = headTxt;
+  mast.appendChild(mt); stage.appendChild(mast);
+  window.__last = { masthead: Math.round(mfs), mastWidth: Math.round(measure(headTxt, mfs)), header: headTxt };
+
+  // icon pool：data.icons 的长度决定圆阵数量；未提供时默认 9 个，不足时从 PUB 补足。
+  const explicitCount = Array.isArray(data.icons) ? data.icons.length + 1 : 0;
+  const iconCount = Math.max(1, Math.min(9, Number(data.iconCount || explicitCount || 9)));
+  const pool = [];
+  const primary = data.icon;
+  pool.push(primary);
+  (data.icons || []).forEach(x => { if(!pool.includes(x)) pool.push(x); });
+  PUB.forEach(x => { if(!pool.includes(x) && pool.length < iconCount) pool.push(x); });
+  const iconItems = pool.slice(0, iconCount);
+
+  if(data.layout === 'press'){
+    const hero = document.createElement('img');
+    hero.className = 'hero-icon'; hero.src = iconUrl(data.heroIcon || primary); hero.alt='';
+    stage.appendChild(hero);
+
+    let lines = (data.titleLines || [data.title || '']).slice();
+    const maxW = isVertical ? 930 : is43 ? 720 : is11 ? 960 : (is34 || is67) ? 900 : 1160;
+    const base = isVertical ? 210 : is43 ? 220 : is11 ? 190 : (is34 || is67) ? 200 : 270;
+    const gapK = 1.02;
+    const maxBlock = isVertical ? 900 : is43 ? 600 : is11 ? 380 : is34 ? 500 : is67 ? 460 : 580;
+    const calcTitleSize = (arr) => {
+      let s = base;
+      arr.forEach(l => { s = Math.min(s, fitSize(l, maxW, base)); });
+      return Math.min(s, maxBlock / (arr.length * gapK));
+    };
+    let size = calcTitleSize(lines);
+    /* 两行被压得太小时，允许把最长的一行拆成两行，变成 3 行大字。 */
+    if (lines.length === 2 && size < 130) {
+      const widths = lines.map((l, i) => ({ i, w: measure(l, base) })).sort((a, b) => b.w - a.w);
+      const idx = widths[0].i;
+      const parts = String(lines[idx]).split(/\s+/).filter(Boolean);
+      if (parts.length > 1) {
+        lines = [...lines.slice(0, idx), parts[0], parts.slice(1).join(' '), ...lines.slice(idx + 1)].slice(0, 3);
+        size = calcTitleSize(lines);
+      }
+    }
+    const totalH = lines.length * size * gapK;
+    const top = (isVertical ? 1380 : is43 ? 560 : is11 ? 780 : is34 ? 1080 : is67 ? 970 : is1610 ? 620 : 570) - totalH / 2;
+    const titleW = isVertical ? 960 : is43 ? 780 : is11 ? 1000 : (is34 || is67) ? 940 : 1050;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','press-title');
+    svg.style.top = top + 'px';
+    svg.setAttribute('width', titleW); svg.setAttribute('height', Math.ceil(totalH + size));
+    svg.setAttribute('viewBox', `0 0 ${titleW} ${Math.ceil(totalH + size)}`);
+    lines.forEach((line, i) => {
+      const yBase = size * .94 + i * size * gapK + size * .18;
+      ['halo','shadow','front'].forEach(kind => {
+        const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+        t.setAttribute('x', kind === 'shadow' ? 10 : 2);
+        t.setAttribute('y', yBase + (kind === 'shadow' ? 12 : 0));
+        t.setAttribute('font-size', size);
+        t.setAttribute('class', kind);
+        t.setAttribute('stroke-width', kind === 'halo' ? Math.max(14, size * .15) : Math.max(10, size * .105));
+        t.textContent = line;
+        svg.appendChild(t);
+      });
+    });
+    stage.appendChild(svg);
+    window.__last.titleSize = Math.round(size); window.__last.titleLines = lines;
+  } else if (data.layout === 'duo') {
+    /* 版式：报头一条（水平居中）+ 上下等分两组，满版。每组 2–3 行。
+       字号两组统一；装不下时改断行，绝不挤压字形。衬底默认不加。 */
+    const T = Object.assign({
+      headFrac: .170, marginBottom: .014, leftFrac: .018, iconH: .400, iconMaxW: .250,
+      gapFrac: .022, rightFrac: .030, gapK: 1.58,
+      strokeFront: .16, strokeHalo: .10,
+      wrap: 'auto',      // auto | always | never
+      plate: 'none'      // 默认不加衬底；可选 paper|white|ink|mist|sepia 或 #rrggbb
+    }, data.tune || {});
+    const gapK = T.gapK;
+    const iconSize = Math.round(Math.min(ch * T.iconH, cw * T.iconMaxW));
+    const iconX = Math.round(cw * T.leftFrac);
+    const textLeft = Math.round(iconX + iconSize + cw * T.gapFrac);
+    const textW = Math.round(cw * (1 - T.rightFrac) - textLeft);
+    const bandTop = Math.round(ch * T.headFrac);
+    const bandBot = Math.round(ch * (1 - T.marginBottom));
+    const bandH = (bandBot - bandTop) / 2;
+    const rowY = [Math.round(bandTop + bandH / 2), Math.round(bandBot - bandH / 2)];
+    const perFontOf = (line) => Math.max(1, measure(line, 1000) / 1000);
+    const blockPer = (lines) => {
+      const w = lines.filter(Boolean).map(perFontOf);
+      return w.length ? Math.max.apply(null, w) : 1;
+    };
+    const joinText = (lines) => {
+      let out = '';
+      lines.filter(Boolean).forEach((l, i) => {
+        if (i && /[A-Za-z0-9]/.test(out.slice(-1)) !== /[A-Za-z0-9]/.test(l.charAt(0))) out += ' ';
+        out += l.trim();
+      });
+      return out;
+    };
+    const splitBalanced = (text) => {
+      const t = String(text).trim();
+      if (t.length < 5) return [t, ''];
+      let best = null;
+      for (let i = 1; i < t.length; i++) {
+        const p = t.slice(0, i), q = t.slice(i);
+        if (!p.trim() || !q.trim()) continue;
+        if (/[A-Za-z0-9.\-]/.test(p.slice(-1)) && /[A-Za-z0-9.\-]/.test(q.charAt(0))) continue;
+        const w = Math.max(measure(p, 100), measure(q, 100));
+        const soft = /[\s，。、！？：；,.!?:;）》】]/.test(p.slice(-1)) ? 1 : 1.28;
+        const score = w * soft;
+        if (!best || score < best.score) best = { score, lines: [p.trim(), q.trim()] };
+      }
+      return best ? best.lines : [t, ''];
+    };
+    const sides = [data.a, data.b].map((side, i) => {
+      const lines = duoLines(side);
+      return {
+        icon: (side && side.icon) || (i === 0 ? primary : (iconItems[1] || primary)),
+        lines,
+        bal: splitBalanced(joinText(lines))
+      };
+    });
+    const fitOf = (lines) => textW / blockPer(lines);
+    let pick = 0;
+    if (T.wrap === 'always') pick = 3;
+    else if (T.wrap !== 'never') {
+      let bestF = -1;
+      for (let mask = 0; mask < 4; mask++) {
+        const f0 = fitOf((mask & 1) ? sides[0].bal : sides[0].lines) * ((mask & 1) ? .80 : 1);
+        const f1 = fitOf((mask & 2) ? sides[1].bal : sides[1].lines) * ((mask & 2) ? .80 : 1);
+        const fv = Math.min(f0, f1);
+        if (fv > bestF) { bestF = fv; pick = mask; }
+      }
+    }
+    sides.forEach((sd, i) => { sd.final = (pick & (1 << i)) ? sd.bal : sd.lines; });
+    const nMax = Math.max.apply(null, sides.map(sd => sd.final.length));
+    let size = Math.min(
+      textW / Math.max.apply(null, sides.map(sd => blockPer(sd.final))),
+      (bandH * .96) / ((nMax - 1) * gapK + 1.0)
+    );
+    size = Math.max(40, Math.floor(size));
+    if (T.maxSize) size = Math.max(40, Math.min(size, T.maxSize));
+    const PLATE = {
+      paper: { c: '255,250,238', a: .88 }, white: { c: '255,255,255', a: .90 },
+      ink: { c: '22,19,16', a: .62 }, mist: { c: '198,214,232', a: .86 },
+      sepia: { c: '74,52,32', a: .58 }, none: null
+    };
+    const plateSpec = (() => {
+      const v = T.plate;
+      if (v === 'none' || v == null) return null;
+      if (PLATE[v]) return { c: PLATE[v].c, a: T.plateAlpha != null ? T.plateAlpha : PLATE[v].a };
+      const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(v).trim());
+      if (!m) return null;
+      return { c: parseInt(m[1],16) + ',' + parseInt(m[2],16) + ',' + parseInt(m[3],16), a: T.plateAlpha != null ? T.plateAlpha : .75 };
+    })();
+    sides.forEach((side, i) => {
+      const img = document.createElement('img');
+      img.className = 'duo-icon'; img.src = iconUrl(side.icon); img.alt = '';
+      img.style.width = iconSize + 'px';
+      img.style.height = iconSize + 'px';
+      img.style.left = iconX + 'px';
+      img.style.top = Math.round(rowY[i] - iconSize / 2) + 'px';
+      stage.appendChild(img);
+    });
+    const madeSvg = [];
+    const drawAll = (sz) => {
+      madeSvg.forEach(n => n.remove());
+      madeSvg.length = 0;
+      const padX = Math.round(sz * .30);
+      const padY = Math.round(sz * .26);
+      let maxRealW = 0;
+      sides.forEach((side, i) => {
+        const blockH = Math.ceil((side.final.length - 1) * sz * gapK + sz * 1.0);
+        let maxW = 0;
+        side.final.forEach(l => { if (l) maxW = Math.max(maxW, measure(l, sz)); });
+        maxW = Math.max(maxW, sz * 2);
+        const plateLeft = Math.max(iconX + iconSize + 18, textLeft - padX);
+        const svgW = Math.round(textLeft - plateLeft + maxW + padX);
+        const svgH = Math.round(blockH + padY * 2);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('class','duo-title');
+        svg.style.left = plateLeft + 'px';
+        svg.style.top = Math.round(rowY[i] - svgH / 2) + 'px';
+        svg.setAttribute('width', svgW);
+        svg.setAttribute('height', svgH);
+        svg.setAttribute('viewBox', '0 0 ' + svgW + ' ' + svgH);
+        stage.appendChild(svg);
+        madeSvg.push(svg);
+        if (plateSpec) {
+          [[0, 0, .22, .50], [padX * .5, padY * .5, .40, .34], [padX, padY, .55, .22]].forEach(layer => {
+            const gx = layer[0], gy = layer[1], k = layer[2], rk = layer[3];
+            const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+            rect.setAttribute('x', String(Math.round(gx)));
+            rect.setAttribute('y', String(Math.round(gy)));
+            rect.setAttribute('width', String(Math.round(svgW - gx * 2)));
+            rect.setAttribute('height', String(Math.round(svgH - gy * 2)));
+            rect.setAttribute('rx', String(Math.round(sz * rk)));
+            rect.setAttribute('fill', 'rgba(' + plateSpec.c + ',' + (plateSpec.a * k).toFixed(3) + ')');
+            svg.appendChild(rect);
+          });
+        }
+        const tx = textLeft - plateLeft;
+        side.final.forEach((line, j) => {
+          if (!line) return;
+          const yBase = padY + sz * .80 + j * sz * gapK;
+          ['halo','front'].forEach(kind => {
+            const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+            t.setAttribute('x', tx);
+            t.setAttribute('y', yBase);
+            t.setAttribute('font-size', sz);
+            t.setAttribute('class', kind);
+            t.setAttribute('stroke-width', kind === 'halo'
+              ? Math.max(10, sz * (T.strokeHalo != null ? T.strokeHalo : .10))
+              : Math.max(12, sz * (T.strokeFront != null ? T.strokeFront : .16)));
+            t.textContent = line;
+            svg.appendChild(t);
+            if (kind === 'front') { try { maxRealW = Math.max(maxRealW, t.getComputedTextLength()); } catch (e) {} }
+          });
+        });
+      });
+      return maxRealW;
+    };
+    let szFinal = size;
+    for (let k = 0; k < 4; k++) {
+      const realW = drawAll(szFinal);
+      if (!realW || realW + 8 <= textW) break;
+      szFinal = Math.max(40, Math.floor(szFinal * (textW - 8) / realW));
+    }
+    window.__last.titleSize = szFinal;
+    window.__last.wrap = pick === 0 ? 'user' : ('mask' + pick);
+    window.__last.duo = sides.map(sd => ({ icon: sd.icon, lines: sd.final, size: szFinal }));
+  } else {
+    const brand = document.createElement('div');
+    brand.className = 'swiss-brand';
+    const bsize = fitSize(data.brand || '', isVertical ? 900 : is43 ? 620 : is11 ? 520 : (is34 || is67) ? 900 : 980, isVertical ? 110 : is43 ? 110 : is11 ? 104 : (is34 || is67) ? 105 : 132);
+    brand.style.fontSize = bsize + 'px';
+    brand.textContent = data.brand || '';
+    stage.appendChild(brand);
+
+    const prod = document.createElement('div');
+    prod.className = 'swiss-product';
+    const psize = fitSize(data.product || '', isVertical ? 920 : is43 ? 640 : is11 ? 540 : (is34 || is67) ? 920 : 1040, isVertical ? 140 : is43 ? 140 : is11 ? 128 : (is34 || is67) ? 130 : 168);
+    prod.style.fontSize = psize + 'px';
+    prod.style.color = data.tone || '#2f6bff';
+    prod.textContent = data.product || '';
+    stage.appendChild(prod);
+
+    const rule = document.createElement('div');
+    rule.className = 'swiss-rule';
+    rule.style.width = Math.min(720, measure(data.product || '', psize) * .82) + 'px';
+    rule.style.background = data.tone || '#2f6bff';
+    stage.appendChild(rule);
+
+    const kick = document.createElement('div');
+    kick.className = 'swiss-kicker';
+    kick.textContent = data.kicker || 'AI 日报 · 新鲜事第一时间';
+    stage.appendChild(kick);
+    window.__last.brandSize = Math.round(bsize); window.__last.productSize = Math.round(psize);
+
+    const grid = buildIconPattern(iconItems, ratio);
+    stage.appendChild(grid);
+  }
+
+  return { w: 1920, h: 1080 };
+}
+window.renderCover = renderCover;
+Promise.all([
+  document.fonts.load('900 100px "MiSans Heavy"'),
+  document.fonts.load('700 100px "MiSans Bold"'),
+  document.fonts.load('500 100px "MiSans Medium"'),
+  document.fonts.load('100px "Inkfree"')
+]).then(function(){ return document.fonts.ready; }).then(function(){ window.__ready = true; })
+  .catch(function(){ window.__ready = true; });
+</script>
+</body>
+</html>

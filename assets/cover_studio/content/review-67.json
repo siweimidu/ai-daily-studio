@@ -1,0 +1,188 @@
+[
+  {
+    "id": "press-06-openai",
+    "layout": "press",
+    "bg": "06-artnouveau",
+    "titleLines": [
+      "OpenAI 发布",
+      "GPT-6.1 Terra"
+    ],
+    "icon": "OpenAI/OpenAI/symbol-color",
+    "brand": "OpenAI",
+    "product": "GPT-6.1 Terra",
+    "tone": "#10a37f",
+    "kicker": "AI 日报 · 新模型进入新阶段",
+    "ratio": "67"
+  },
+  {
+    "id": "press-09-google",
+    "layout": "press",
+    "bg": "09-memphis",
+    "titleLines": [
+      "Google",
+      "DeepMind",
+      "发布 Genie 4"
+    ],
+    "icon": "Google/Gemini/symbol-color",
+    "brand": "Google DeepMind",
+    "product": "Genie 4",
+    "tone": "#2f6bff",
+    "kicker": "AI 日报 · 世界模型再进一步",
+    "ratio": "67"
+  },
+  {
+    "id": "press-14-anthropic",
+    "layout": "press",
+    "bg": "14-neumorphism",
+    "titleLines": [
+      "Anthropic 发布",
+      "Claude Duet"
+    ],
+    "icon": "Anthropic/Claude/symbol-color",
+    "brand": "Anthropic",
+    "product": "Claude Duet",
+    "tone": "#c15f3c",
+    "kicker": "AI 日报 · 主动式 Agent 来了",
+    "ratio": "67"
+  },
+  {
+    "id": "press-16-kimi",
+    "layout": "press",
+    "bg": "16-flat",
+    "titleLines": [
+      "Kimi K3.1 Pro",
+      "深夜突袭"
+    ],
+    "icon": "月之暗面/Kimi/symbol-color",
+    "brand": "Kimi",
+    "product": "K3.1 Pro",
+    "tone": "#111111",
+    "kicker": "AI 日报 · 3T 参数硬刚第一梯队",
+    "heroIcon": "月之暗面/Kimi/appicon",
+    "ratio": "67"
+  },
+  {
+    "id": "press-17-deepseek",
+    "layout": "press",
+    "bg": "17-skeuomorphism",
+    "titleLines": [
+      "DeepSeek 开源",
+      "DeepInfer"
+    ],
+    "icon": "DeepSeek/DeepSeek/symbol-color",
+    "brand": "DeepSeek",
+    "product": "DeepInfer",
+    "tone": "#4d6bfe",
+    "kicker": "AI 日报 · 内部推理框架公开",
+    "ratio": "67"
+  },
+  {
+    "id": "swiss-18-baidu",
+    "layout": "swiss",
+    "bg": "18-material",
+    "titleLines": [
+      "百度开源",
+      "Unlimited OCR 2"
+    ],
+    "icon": "百度/文心一言/symbol-color",
+    "brand": "Baidu",
+    "product": "Unlimited OCR 2",
+    "tone": "#2932e1",
+    "kicker": "AI 日报 · SOTA 级 OCR 模型",
+    "icons": [
+      "Google/Gemini/symbol-color",
+      "OpenAI/OpenAI/symbol-color",
+      "Anthropic/Claude/symbol-color"
+    ],
+    "ratio": "67"
+  },
+  {
+    "id": "swiss-25-qoder",
+    "layout": "swiss",
+    "bg": "25-nordic",
+    "titleLines": [
+      "Qoder 扩容",
+      "V4.1 Flash"
+    ],
+    "icon": "阿里通义/Qoder/symbol-color",
+    "brand": "Qoder",
+    "product": "V4.1 Flash",
+    "tone": "#2f6bff",
+    "kicker": "AI 日报 · 扩容并增加 TPM",
+    "heroIcon": "阿里通义/Qoder/appicon",
+    "icons": [
+      "OpenAI/OpenAI/symbol-color",
+      "Google/Gemini/symbol-color"
+    ],
+    "ratio": "67"
+  },
+  {
+    "id": "swiss-26-minimax",
+    "layout": "swiss",
+    "bg": "26-editorial",
+    "titleLines": [
+      "MiniMax 发布",
+      "M3.1 Flash"
+    ],
+    "icon": "MiniMax/MiniMax/symbol-color",
+    "brand": "MiniMax",
+    "product": "M3.1 Flash",
+    "tone": "#f23d5b",
+    "kicker": "AI 日报 · 开源模型再下一城",
+    "icons": [
+      "OpenAI/OpenAI/symbol-color",
+      "Anthropic/Claude/symbol-color",
+      "Google/Gemini/symbol-color",
+      "DeepSeek/DeepSeek/symbol-color",
+      "阿里通义/Qwen/symbol-color"
+    ],
+    "ratio": "67"
+  },
+  {
+    "id": "swiss-28-zhipu",
+    "layout": "swiss",
+    "bg": "28-mono",
+    "titleLines": [
+      "智谱 GLM5.3",
+      "灰度推送"
+    ],
+    "icon": "智谱 AI/智谱 AI/symbol-color",
+    "brand": "智谱 AI",
+    "product": "GLM5.3",
+    "tone": "#3859ff",
+    "kicker": "AI 日报 · HighSpeed 版本上线",
+    "icons": [
+      "OpenAI/OpenAI/symbol-color",
+      "Anthropic/Claude/symbol-color",
+      "Google/Gemini/symbol-color",
+      "DeepSeek/DeepSeek/symbol-color",
+      "MiniMax/MiniMax/symbol-color",
+      "阿里通义/Qwen/symbol-color"
+    ],
+    "ratio": "67"
+  },
+  {
+    "id": "swiss-29-seedance",
+    "layout": "swiss",
+    "bg": "29-grid",
+    "titleLines": [
+      "Seedance 2.0",
+      "视频模型新阶段"
+    ],
+    "icon": "字节跳动/Seedance/symbol-color",
+    "brand": "Seedance",
+    "product": "2.0 视频模型",
+    "tone": "#1e6fff",
+    "kicker": "AI 日报 · 视频生成进入新阶段",
+    "icons": [
+      "OpenAI/OpenAI/symbol-color",
+      "Anthropic/Claude/symbol-color",
+      "Google/Gemini/symbol-color",
+      "DeepSeek/DeepSeek/symbol-color",
+      "月之暗面/Kimi/symbol-color",
+      "阿里通义/Qwen/symbol-color",
+      "MiniMax/MiniMax/symbol-color"
+    ],
+    "ratio": "67"
+  }
+]
