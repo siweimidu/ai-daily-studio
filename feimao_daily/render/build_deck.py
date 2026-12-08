@@ -38,11 +38,17 @@ def build_standalone_deck(ep_dir: Path, episode: dict[str, Any], root: Path | No
     mascot_dir = r / "mascot_kit"
     presets = read_json(mascot_dir / "presets.json", {}) or {}
 
-    # Inline only the sprite sheets actually referenced by this episode (+ idle_tea & outro_bye)
-    used_moods = {"idle_tea", "talk_nod", "outro_bye"}
+    # Inline every sprite sheet referenced at episode/item/cue level + defaults
+    used_moods = {"wave_hi", "idle_tea", "talk_nod", "proud_smug", "outro_bye"}
+    for c in (episode.get("introCues") or []) + (episode.get("outroCues") or []):
+        if c.get("mood"):
+            used_moods.add(str(c["mood"]))
     for n in episode.get("news") or []:
         if n.get("mood"):
             used_moods.add(str(n["mood"]))
+        for c in n.get("cues") or []:
+            if c.get("mood"):
+                used_moods.add(str(c["mood"]))
 
     inline_sprites: dict[str, str] = {}
     for m_id in used_moods:

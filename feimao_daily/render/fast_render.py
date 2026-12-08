@@ -295,7 +295,15 @@ def _render_chunk(index_html: Path, start_frame: int, end_frame: int, fps: int,
                 for f_idx in range(start_frame, end_frame):
                     ms = round(f_idx * 1000.0 / fps)
                     br.ws.js(f"(async()=>{{window.FeimaoDeck.seek({ms});await new Promise(r=>requestAnimationFrame(r));return 1}})()")
-                    shot = br.ws.call("Page.captureScreenshot", {"format": "jpeg", "quality": jpeg_q, "optimizeForSpeed": True})
+                    shot = None
+                    for cap_try in range(4):
+                        try:
+                            shot = br.ws.call("Page.captureScreenshot", {"format": "jpeg", "quality": jpeg_q, "optimizeForSpeed": True})
+                            break
+                        except RuntimeError:
+                            if cap_try == 3:
+                                raise
+                            time.sleep(0.18)
                     proc.stdin.write(base64.b64decode(shot["data"]))
         except BrokenPipeError:
             proc.kill()

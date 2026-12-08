@@ -1,233 +1,499 @@
 {
-  "frame_size": 240,
+  "frame_size": 220,
   "moods": {
+    "wave_hi": {
+      "sprite": "sprites/wave_hi.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "元气挥手",
+      "emote": "👋",
+      "clip": "393-pet.mp4"
+    },
     "idle_tea": {
       "sprite": "sprites/idle_tea.png",
-      "sticker": "sprites/idle_tea_sticker.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "待机呼吸",
-      "emote": "☕"
+      "emote": "☕",
+      "clip": "344-pet.mp4"
     },
     "talk_nod": {
       "sprite": "sprites/talk_nod.png",
-      "sticker": "sprites/talk_nod_sticker.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "轻快记录",
-      "emote": "✨"
+      "emote": "✨",
+      "clip": "426-pet.mp4"
+    },
+    "ecstatic_open_source": {
+      "sprite": "sprites/ecstatic_open_source.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "欣喜若狂",
+      "emote": "🎉",
+      "clip": "338-pet.mp4"
+    },
+    "excited_hype": {
+      "sprite": "sprites/excited_hype.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "亢奋嗨翻",
+      "emote": "🔥",
+      "clip": "340-pet.mp4"
     },
     "happy_thumbs": {
       "sprite": "sprites/happy_thumbs.png",
-      "sticker": "sprites/happy_thumbs_sticker.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "开心跃动",
-      "emote": "🌟"
+      "emote": "🌟",
+      "clip": "450-pet.mp4"
     },
-    "study_book": {
-      "sprite": "sprites/study_book.png",
-      "sticker": "sprites/study_book_sticker.png",
-      "frames": 24,
-      "fps": 12,
-      "label": "清点归档",
-      "emote": "📖"
+    "happy_dance": {
+      "sprite": "sprites/happy_dance.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "激动热舞",
+      "emote": "🎶",
+      "clip": "438-pet.mp4"
+    },
+    "happy_giggle": {
+      "sprite": "sprites/happy_giggle.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "乐开花笑",
+      "emote": "😆",
+      "clip": "394-pet.mp4"
+    },
+    "magic_wow": {
+      "sprite": "sprites/magic_wow.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "惊艳生花",
+      "emote": "🌸",
+      "clip": "303-pet.mp4"
     },
     "proud_smug": {
       "sprite": "sprites/proud_smug.png",
-      "sticker": "sprites/proud_smug_sticker.png",
-      "frames": 24,
-      "fps": 12,
-      "label": "优雅致意",
-      "emote": "💫"
+      "frames": 20,
+      "fps": 10,
+      "label": "优雅得意",
+      "emote": "💫",
+      "clip": "432-pet.mp4"
+    },
+    "rich_money": {
+      "sprite": "sprites/rich_money.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "福利满溢",
+      "emote": "🪙",
+      "clip": "300-pet.mp4"
+    },
+    "angry_furious": {
+      "sprite": "sprites/angry_furious.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "气急败坏",
+      "emote": "💢",
+      "clip": "452-pet.mp4"
     },
     "pout_angry": {
       "sprite": "sprites/pout_angry.png",
-      "sticker": "sprites/pout_angry_sticker.png",
-      "frames": 24,
-      "fps": 12,
-      "label": "傲娇叉腰",
-      "emote": "💢"
+      "frames": 20,
+      "fps": 10,
+      "label": "傲娇生气",
+      "emote": "😤",
+      "clip": "448-pet.mp4"
+    },
+    "sad_sigh": {
+      "sprite": "sprites/sad_sigh.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "难过叹气",
+      "emote": "💧",
+      "clip": "334-pet.mp4"
+    },
+    "sad_broke": {
+      "sprite": "sprites/sad_broke.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "伤心破防",
+      "emote": "💸",
+      "clip": "296-pet.mp4"
+    },
+    "sad_frown": {
+      "sprite": "sprites/sad_frown.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "发愁皱眉",
+      "emote": "😟",
+      "clip": "297-pet.mp4"
     },
     "shock_gasp": {
       "sprite": "sprites/shock_gasp.png",
-      "sticker": "sprites/shock_gasp_sticker.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "震惊吃惊",
-      "emote": "❗"
+      "emote": "❗",
+      "clip": "453-pet.mp4"
+    },
+    "shy_surprised": {
+      "sprite": "sprites/shy_surprised.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "害羞惊讶",
+      "emote": "😳",
+      "clip": "449-pet.mp4"
+    },
+    "study_book": {
+      "sprite": "sprites/study_book.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "认真研读",
+      "emote": "📖",
+      "clip": "337-pet.mp4"
+    },
+    "coding_work": {
+      "sprite": "sprites/coding_work.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "专注编程",
+      "emote": "💻",
+      "clip": "301-pet.mp4"
+    },
+    "eat_token": {
+      "sprite": "sprites/eat_token.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "狂吃Token",
+      "emote": "🍪",
+      "clip": "312-pet.mp4"
     },
     "think_point": {
       "sprite": "sprites/think_point.png",
-      "sticker": "sprites/think_point_sticker.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "思考冒泡",
-      "emote": "💭"
+      "emote": "💭",
+      "clip": "336-pet.mp4"
+    },
+    "chat_ramble": {
+      "sprite": "sprites/chat_ramble.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "碎碎念吐槽",
+      "emote": "💬",
+      "clip": "397-pet.mp4"
+    },
+    "sleepy_tired": {
+      "sprite": "sprites/sleepy_tired.png",
+      "frames": 20,
+      "fps": 10,
+      "label": "困倦哈欠",
+      "emote": "🥱",
+      "clip": "441-pet.mp4"
     },
     "outro_bye": {
       "sprite": "sprites/outro_bye.png",
-      "sticker": "sprites/outro_bye_sticker.png",
-      "frames": 24,
-      "fps": 12,
-      "label": "谢幕拜拜",
-      "emote": "👋"
+      "frames": 20,
+      "fps": 10,
+      "label": "谢幕行礼",
+      "emote": "👋",
+      "clip": "446-pet.mp4"
     }
   },
   "festivals": {
     "spring_festival": {
       "sprite": "festivals/spring_festival.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "春节快乐",
       "dates": [
         "01-28",
         "02-17"
       ],
       "accent": "#D9381E",
-      "badge": "🏮"
+      "badge": "🏮",
+      "clip": "315-pet.mp4"
     },
     "new_year": {
       "sprite": "festivals/new_year.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "元旦新年",
       "dates": [
         "01-01",
         "01-03"
       ],
       "accent": "#E09F3E",
-      "badge": "🎉"
+      "badge": "🎉",
+      "clip": "362-pet.mp4"
     },
     "valentine": {
       "sprite": "festivals/valentine.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "情人节",
       "dates": [
         "02-14",
         "02-14"
       ],
       "accent": "#E85D75",
-      "badge": "💝"
+      "badge": "💝",
+      "clip": "304-pet.mp4"
     },
     "mid_autumn": {
       "sprite": "festivals/mid_autumn.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "中秋赏月",
       "dates": [
         "09-15",
         "09-25"
       ],
       "accent": "#E6A832",
-      "badge": "🥮"
+      "badge": "🥮",
+      "clip": "292-pet.mp4"
     },
     "coder_1024": {
       "sprite": "festivals/coder_1024.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "1024程序员节",
       "dates": [
         "10-24",
         "10-24"
       ],
       "accent": "#2E7D6B",
-      "badge": "💻"
+      "badge": "💻",
+      "clip": "301-pet.mp4"
     },
     "halloween": {
       "sprite": "festivals/halloween.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "万圣夜",
       "dates": [
         "10-31",
         "11-01"
       ],
       "accent": "#E87A24",
-      "badge": "🎃"
+      "badge": "🎃",
+      "clip": "419-pet.mp4"
     },
     "christmas": {
       "sprite": "festivals/christmas.png",
-      "frames": 24,
-      "fps": 12,
+      "frames": 20,
+      "fps": 10,
       "label": "圣诞快乐",
       "dates": [
         "12-24",
         "12-26"
       ],
       "accent": "#C0392B",
-      "badge": "🎄"
+      "badge": "🎄",
+      "clip": "416-pet.mp4"
     }
   },
   "keyword_rules": [
     {
-      "mood": "shock_gasp",
-      "keywords": [
-        "地震",
-        "天塌",
-        "收紧",
-        "暴跌",
-        "突发",
-        "删库",
-        "泄漏",
-        "禁止",
-        "蓄意",
-        "封号"
-      ]
-    },
-    {
-      "mood": "pout_angry",
-      "keywords": [
-        "涨价",
-        "4倍",
-        "四倍",
-        "限额",
-        "砍半",
-        "翻倍计费",
-        "Bug",
-        "吐槽",
-        "排队"
-      ]
-    },
-    {
-      "mood": "happy_thumbs",
+      "mood": "ecstatic_open_source",
       "keywords": [
         "开源",
-        "免费",
+        "Apache",
+        "MIT 协议",
+        "开放权重",
+        "open weights",
+        "彻底免费",
+        "全量开放"
+      ]
+    },
+    {
+      "mood": "angry_furious",
+      "keywords": [
+        "气急败坏",
+        "暴怒",
+        "封号",
+        "删库",
+        "蓄意",
+        "恶意",
+        "宕机",
+        "4倍",
+        "四倍",
+        "4.0x",
+        "翻倍扣费"
+      ]
+    },
+    {
+      "mood": "sad_broke",
+      "keywords": [
+        "涨价",
+        "加价",
+        "收费",
+        "太贵",
+        "烧钱",
+        "分文不剩",
+        "砍半",
+        "缩水"
+      ]
+    },
+    {
+      "mood": "sad_sigh",
+      "keywords": [
+        "停服",
+        "下线",
+        "关闭",
+        "终止",
+        "延期",
+        "遗憾",
+        "失望",
+        "难过",
+        "伤心",
+        "翻车"
+      ]
+    },
+    {
+      "mood": "sad_frown",
+      "keywords": [
+        "限额",
+        "排队",
+        "降速",
+        "收紧",
+        "门槛"
+      ]
+    },
+    {
+      "mood": "shock_gasp",
+      "keywords": [
+        "突发",
+        "震惊",
+        "天塌",
+        "地震",
+        "暴跌",
+        "泄漏",
+        "紧急",
+        "首字",
+        "277ms",
+        "不可思议"
+      ]
+    },
+    {
+      "mood": "excited_hype",
+      "keywords": [
+        "榜首",
         "第一",
-        "突破",
-        "回归",
-        "重置额度",
-        "回退",
+        "登顶",
+        "遥遥领先",
+        "刷新纪录",
+        "提速",
+        "大幅提升",
+        "暴涨",
+        "炸裂",
+        "3.7倍",
+        "71.8%"
+      ]
+    },
+    {
+      "mood": "rich_money",
+      "keywords": [
+        "免费",
+        "降价",
+        "白嫖",
+        "融资",
+        "百亿",
+        "补贴",
+        "优惠",
         "福利",
-        "上线"
+        "成本骤降"
+      ]
+    },
+    {
+      "mood": "magic_wow",
+      "keywords": [
+        "惊艳",
+        "神奇",
+        "多模态",
+        "视频生成",
+        "黑科技",
+        "领先",
+        "+24.9"
+      ]
+    },
+    {
+      "mood": "eat_token",
+      "keywords": [
+        "token",
+        "Token",
+        "缓存",
+        "上下文",
+        "吞吐",
+        "tps",
+        "KV",
+        "算力"
+      ]
+    },
+    {
+      "mood": "coding_work",
+      "keywords": [
+        "代码",
+        "编程",
+        "GitHub",
+        "GitLab",
+        "CLI",
+        "SDK",
+        "API",
+        "Codex",
+        "Agent",
+        "智能体",
+        "复现",
+        "bug"
       ]
     },
     {
       "mood": "study_book",
       "keywords": [
         "论文",
-        "证明",
         "基准",
-        "测试",
+        "评测",
         "报告",
         "数据",
-        "源码",
-        "架构"
+        "研究",
+        "对比",
+        "架构",
+        "原理"
       ]
     },
     {
       "mood": "think_point",
       "keywords": [
         "传闻",
-        "灰度",
-        "检测",
-        "痕迹",
+        "猜测",
         "预测",
         "或将",
         "疑似",
-        "前瞻"
+        "前瞻",
+        "灰度",
+        "计划"
+      ]
+    },
+    {
+      "mood": "chat_ramble",
+      "keywords": [
+        "热议",
+        "讨论",
+        "吐槽",
+        "网友",
+        "社区"
+      ]
+    },
+    {
+      "mood": "happy_dance",
+      "keywords": [
+        "发布",
+        "上线",
+        "正式版",
+        "里程碑",
+        "回归"
       ]
     },
     {
@@ -237,7 +503,26 @@
         "Anthropic",
         "Opus",
         "Sonnet",
+        "Fable",
         "大小姐"
+      ]
+    },
+    {
+      "mood": "shy_surprised",
+      "keywords": [
+        "彩蛋",
+        "惊喜",
+        "感谢"
+      ]
+    },
+    {
+      "mood": "happy_thumbs",
+      "keywords": [
+        "赞",
+        "推荐",
+        "好用",
+        "改进",
+        "优化"
       ]
     }
   ]

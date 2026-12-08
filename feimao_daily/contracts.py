@@ -19,8 +19,11 @@ VALID_LAYOUTS = {
 }
 
 VALID_MOODS = {
-    "idle_tea", "talk_nod", "happy_thumbs", "study_book",
-    "proud_smug", "pout_angry", "shock_gasp", "think_point", "outro_bye",
+    "wave_hi", "idle_tea", "talk_nod", "ecstatic_open_source", "excited_hype",
+    "happy_thumbs", "happy_dance", "happy_giggle", "magic_wow", "proud_smug",
+    "rich_money", "angry_furious", "pout_angry", "sad_sigh", "sad_broke",
+    "sad_frown", "shock_gasp", "shy_surprised", "study_book", "coding_work",
+    "eat_token", "think_point", "chat_ramble", "sleepy_tired", "outro_bye",
 }
 
 

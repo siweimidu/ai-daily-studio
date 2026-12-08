@@ -8,6 +8,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from ..collect.dedup_rank import pick_cue_mood
 from ..config import ROOT, load_config
 from ..util import date_labels
 from .lint import lint_episode, normalize_spoken_text
@@ -117,6 +118,8 @@ def build_episode_from_items(date_str: str, items: list[dict[str, Any]],
         for c in cues:
             c["text"] = re.sub(r"[!！]", "", str(c.get("text") or "")).strip()
             c["spokenText"] = normalize_spoken_text(c.get("spokenText") or c["text"])
+            if not c.get("mood"):
+                c["mood"] = pick_cue_mood(c["text"], it.get("mood") or "talk_nod", root=r)
 
         layout = "4x2" if len(cards) >= 8 else ("3x2" if len(cards) >= 6 else ("2x2" if len(cards) >= 4 else "2+1"))
         popups = []

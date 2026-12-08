@@ -243,10 +243,12 @@
       let captionText = "";
       let captionOpacity = 0;
       let speaking = false;
+      let cueMood = null;
       for (const c of (seg.cues || [])) {
         if (localMs >= c.startMs && localMs <= c.endMs) {
           captionText = c.text || "";
           speaking = true;
+          if (c.mood) cueMood = c.mood;
           const fadeIn = S.smoothstep(c.startMs, c.startMs + 130, localMs);
           const fadeOut = S.smoothstep(c.endMs, c.endMs - 130, localMs);
           captionOpacity = Math.min(fadeIn, fadeOut);
@@ -254,9 +256,16 @@
         }
       }
 
+      // Smart default per-phase mood fallback if cue didn't override
+      const defaultMood = seg.type === "intro"
+        ? (localMs < 2400 ? "wave_hi" : "idle_tea")
+        : (seg.type === "leaderboard" || seg.type === "outro")
+          ? (localMs < 3200 ? "proud_smug" : "outro_bye")
+          : (seg.mood || "talk_nod");
+
       this.chromeCtrl.render(tMs, seg, captionText, captionOpacity);
       this.mascotCtrl.render(tMs, {
-        mood: seg.mood || (seg.type === "intro" ? "idle_tea" : "talk_nod"),
+        mood: cueMood || defaultMood,
         speaking,
         popupActive,
         sceneType: seg.type,

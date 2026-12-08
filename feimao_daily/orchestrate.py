@@ -71,10 +71,12 @@ def _ensure_leaderboard(episode: dict[str, Any], root: Path) -> None:
             {
                 "text": f"最后看 Artificial Analysis 最新智能指数榜，{top1['name']} 以 {top1['intelligenceIndex']} 分位居榜首",
                 "spokenText": f"最后看 Artificial Analysis 最新智能指数榜，{top1['name']} 以 {top1['intelligenceIndex']} 分位居榜首",
+                "mood": "proud_smug",
             },
             {
                 "text": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见",
                 "spokenText": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见",
+                "mood": "outro_bye",
             },
         ]
 

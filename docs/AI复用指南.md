@@ -51,7 +51,7 @@
         { "label": "数据", "body": "..." }
       ],
       "cues": [
-        { "text": "字幕句子", "spokenText": "读音句子", "cardIndex": 0 }
+        { "text": "字幕句子", "spokenText": "读音句子", "cardIndex": 0, "mood": "ecstatic_open_source" }
       ],
       "popups": [
         {
@@ -75,7 +75,8 @@
 
 ### 强校验枚举清单（来自 `feimao_daily/contracts.py`）
 - `layout`: `"4x2"`, `"4+3"`, `"3x2"`, `"3+2+1"`, `"3+2"`, `"2x2"`, `"2+1"`, `"3x1"`, `"2x1"`, `"wide_table"`, `"checklist"`
-- `mood`: `"idle_tea"`, `"talk_nod"`, `"happy_thumbs"`, `"study_book"`, `"proud_smug"`, `"pout_angry"`, `"shock_gasp"`, `"think_point"`, `"outro_bye"`
+- `mood`（支持全条目 `news[i].mood` 与逐句 `cues[j].mood` 动态切换，共 **25 种零抖动固定锚点表情**）:
+  `wave_hi`, `idle_tea`, `talk_nod`, `ecstatic_open_source`, `excited_hype`, `happy_thumbs`, `happy_dance`, `happy_giggle`, `magic_wow`, `proud_smug`, `rich_money`, `angry_furious`, `pout_angry`, `sad_sigh`, `sad_broke`, `sad_frown`, `shock_gasp`, `shy_surprised`, `study_book`, `coding_work`, `eat_token`, `think_point`, `chat_ramble`, `sleepy_tired`, `outro_bye`
 - `festival`: `null`, `"auto"`, `"spring_festival"`, `"new_year"`, `"valentine"`, `"mid_autumn"`, `"coder_1024"`, `"halloween"`, `"christmas"`
 - **口播规范**：禁用「首先/其次/此外/值得一提的是/毫无疑问/总而言之/杀疯/重磅来袭/史诗级/震惊」，严禁使用中文或英文感叹号 `!` / `！`。
 

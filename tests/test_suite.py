@@ -54,14 +54,16 @@ def test_audio_kit_wavs_valid():
 
 def test_mascot_kit_presets_and_sprites():
     presets = json.loads((ROOT / "mascot_kit" / "presets.json").read_text(encoding="utf-8"))
-    assert len(presets["moods"]) == 9
+    fsize = presets["frame_size"]
+    assert fsize == 220
+    assert len(presets["moods"]) >= 25
     assert len(presets["festivals"]) == 7
     for m, spec in presets["moods"].items():
         sp = ROOT / "mascot_kit" / spec["sprite"]
         assert sp.exists(), f"Missing mood sprite {sp}"
         im = Image.open(sp)
         assert im.mode == "RGBA"
-        assert im.size == (240 * spec["frames"], 240)
+        assert im.size == (fsize * spec["frames"], fsize)
     for f, spec in presets["festivals"].items():
         sp = ROOT / "mascot_kit" / spec["sprite"]
         assert sp.exists(), f"Missing festival sprite {sp}"
@@ -81,7 +83,10 @@ def test_script_linter_and_spoken_normalization():
 
 def test_dedup_rank_and_mood():
     assert classify_category("OpenAI Codex Agent 新增功能") == "智能体"
-    assert pick_mood("Antigravity 额度收紧天塌了", root=ROOT) == "shock_gasp"
+    assert pick_mood("Antigravity 4倍扣费封号事故", root=ROOT) == "angry_furious"
+    assert pick_mood("DeepSeek 宣布全面开源权重", root=ROOT) == "ecstatic_open_source"
+    assert pick_mood("某服务宣布停服下线非常遗憾", root=ROOT) == "sad_sigh"
+    assert pick_mood("API 宣布大幅涨价收费", root=ROOT) == "sad_broke"
     ranked = dedup_and_rank(
         [
             {"title": "OpenAI 发布 Codex Cloud 新版", "url": "https://a.com/1", "source": "A", "images": []},

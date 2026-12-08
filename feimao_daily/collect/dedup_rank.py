@@ -28,14 +28,18 @@ def classify_category(title: str, summary: str = "") -> str:
     return "要闻"
 
 
-def pick_mood(title: str, summary: str = "", root: Path | None = None) -> str:
+def pick_mood(title: str, summary: str = "", root: Path | None = None, default: str = "talk_nod") -> str:
     r = Path(root or ROOT)
     presets = read_json(r / "mascot_kit" / "presets.json", {}) or {}
     txt = f"{title} {summary}".lower()
     for rule in presets.get("keyword_rules") or []:
         if any(k.lower() in txt for k in (rule.get("keywords") or [])):
-            return str(rule.get("mood") or "talk_nod")
-    return "talk_nod"
+            return str(rule.get("mood") or default)
+    return default
+
+
+def pick_cue_mood(cue_text: str, item_mood: str = "talk_nod", root: Path | None = None) -> str:
+    return pick_mood(cue_text, "", root=root, default=item_mood or "talk_nod")
 
 
 def extract_brand(title: str) -> str:

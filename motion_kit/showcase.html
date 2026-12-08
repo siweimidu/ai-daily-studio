@@ -39,6 +39,9 @@
       <option value="halloween">万圣节</option>
       <option value="christmas">圣诞节</option>
     </select>
+    <select id="moodSelect">
+      <option value="">表情联动：自动</option>
+    </select>
     <button id="btnIntro" class="sc-btn sec">开场</button>
     <button id="btnOutro" class="sc-btn sec">片尾</button>
   </div>
@@ -163,6 +166,27 @@
         const res = await fetch("../mascot_kit/presets.json");
         if (res.ok) presets = await res.json();
       } catch {}
+      const moodSel = document.getElementById("moodSelect");
+      if (presets && presets.moods) {
+        for (const [mid, mspec] of Object.entries(presets.moods)) {
+          const opt = document.createElement("option");
+          opt.value = mid;
+          opt.textContent = `${mspec.emote || ""} ${mid} · ${mspec.label}`;
+          moodSel.appendChild(opt);
+        }
+      }
+      moodSel.onchange = (e) => {
+        const chosen = e.target.value;
+        SAMPLE_EPISODE.news.forEach((n) => {
+          n.mood = chosen || n._origMood || n.mood;
+          (n.cues || []).forEach((c) => {
+            if (!c._origMood) c._origMood = c.mood;
+            c.mood = chosen || c._origMood;
+          });
+        });
+        window.FeimaoDeck.seek(curMs);
+      };
+      SAMPLE_EPISODE.news.forEach((n) => { n._origMood = n.mood; });
       SAMPLE_EPISODE.mascotPresets = presets;
       const tl = window.FeimaoDeck.init(SAMPLE_EPISODE, { mascotBasePath: "../mascot_kit" });
       const total = tl.totalMs;
