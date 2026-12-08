@@ -1,0 +1,9854 @@
+{
+  "format": "devicons-svg",
+  "source": "https://github.com/vorillaz/devicons",
+  "site": "https://devicons.io",
+  "license": "MIT (code); brand logos are trademarks of their owners",
+  "count": 1966,
+  "variants": [
+    "color",
+    "mono",
+    "white"
+  ],
+  "usage": {
+    "color": "devicons:<name>",
+    "mono": "devicons-mono:<name>",
+    "white": "devicons-white:<name>"
+  },
+  "files": {
+    "color": "devicons/color/<name>.svg",
+    "mono": "devicons/mono/<name>.svg",
+    "white": "devicons/white/<name>.svg"
+  },
+  "icons": [
+    {
+      "name": "adonisjs",
+      "variant": false,
+      "codepoint": 61697
+    },
+    {
+      "name": "adonisjs-icon",
+      "variant": true,
+      "codepoint": 61698
+    },
+    {
+      "name": "adyen",
+      "variant": false,
+      "codepoint": 61699
+    },
+    {
+      "name": "aerospike",
+      "variant": false,
+      "codepoint": 61700
+    },
+    {
+      "name": "aerospike-icon",
+      "variant": true,
+      "codepoint": 61701
+    },
+    {
+      "name": "aha",
+      "variant": false,
+      "codepoint": 61702
+    },
+    {
+      "name": "airbrake",
+      "variant": false,
+      "codepoint": 61703
+    },
+    {
+      "name": "airflow",
+      "variant": false,
+      "codepoint": 61704
+    },
+    {
+      "name": "airflow-icon",
+      "variant": true,
+      "codepoint": 61705
+    },
+    {
+      "name": "airtable",
+      "variant": false,
+      "codepoint": 61706
+    },
+    {
+      "name": "aix",
+      "variant": false,
+      "codepoint": 61707
+    },
+    {
+      "name": "akamai",
+      "variant": false,
+      "codepoint": 61708
+    },
+    {
+      "name": "algolia",
+      "variant": false,
+      "codepoint": 61709
+    },
+    {
+      "name": "algolia-icon",
+      "variant": true,
+      "codepoint": 61710
+    },
+    {
+      "name": "alpinejs",
+      "variant": false,
+      "codepoint": 61711
+    },
+    {
+      "name": "alpinejs-icon",
+      "variant": true,
+      "codepoint": 61712
+    },
+    {
+      "name": "altair",
+      "variant": false,
+      "codepoint": 61713
+    },
+    {
+      "name": "amazon-connect",
+      "variant": false,
+      "codepoint": 61714
+    },
+    {
+      "name": "amd",
+      "variant": false,
+      "codepoint": 61715
+    },
+    {
+      "name": "amp",
+      "variant": false,
+      "codepoint": 61716
+    },
+    {
+      "name": "amp-icon",
+      "variant": true,
+      "codepoint": 61717
+    },
+    {
+      "name": "ampersand",
+      "variant": false,
+      "codepoint": 61718
+    },
+    {
+      "name": "amplication",
+      "variant": false,
+      "codepoint": 61719
+    },
+    {
+      "name": "amplication-icon",
+      "variant": true,
+      "codepoint": 61720
+    },
+    {
+      "name": "amplitude",
+      "variant": false,
+      "codepoint": 61721
+    },
+    {
+      "name": "amplitude-icon",
+      "variant": true,
+      "codepoint": 61722
+    },
+    {
+      "name": "analog",
+      "variant": false,
+      "codepoint": 61723
+    },
+    {
+      "name": "android",
+      "variant": false,
+      "codepoint": 61724
+    },
+    {
+      "name": "android-icon",
+      "variant": true,
+      "codepoint": 61725
+    },
+    {
+      "name": "angular",
+      "variant": false,
+      "codepoint": 61726
+    },
+    {
+      "name": "angular-icon",
+      "variant": true,
+      "codepoint": 61727
+    },
+    {
+      "name": "ansible",
+      "variant": false,
+      "codepoint": 61728
+    },
+    {
+      "name": "ant-design",
+      "variant": false,
+      "codepoint": 61729
+    },
+    {
+      "name": "anthropic",
+      "variant": false,
+      "codepoint": 61730
+    },
+    {
+      "name": "anthropic-icon",
+      "variant": true,
+      "codepoint": 61731
+    },
+    {
+      "name": "apache",
+      "variant": false,
+      "codepoint": 61732
+    },
+    {
+      "name": "apache-camel",
+      "variant": false,
+      "codepoint": 61733
+    },
+    {
+      "name": "apache-flink-icon",
+      "variant": true,
+      "codepoint": 61734
+    },
+    {
+      "name": "apache-spark",
+      "variant": false,
+      "codepoint": 61735
+    },
+    {
+      "name": "apache-superset",
+      "variant": false,
+      "codepoint": 61736
+    },
+    {
+      "name": "apache-superset-icon",
+      "variant": true,
+      "codepoint": 61737
+    },
+    {
+      "name": "apache_cloudstack",
+      "variant": false,
+      "codepoint": 61738
+    },
+    {
+      "name": "apiary",
+      "variant": false,
+      "codepoint": 61739
+    },
+    {
+      "name": "apollo",
+      "variant": false,
+      "codepoint": 61740
+    },
+    {
+      "name": "apostrophe",
+      "variant": false,
+      "codepoint": 61741
+    },
+    {
+      "name": "appbaseio",
+      "variant": false,
+      "codepoint": 61742
+    },
+    {
+      "name": "appbaseio-icon",
+      "variant": true,
+      "codepoint": 61743
+    },
+    {
+      "name": "appcenter",
+      "variant": false,
+      "codepoint": 61744
+    },
+    {
+      "name": "appcenter-icon",
+      "variant": true,
+      "codepoint": 61745
+    },
+    {
+      "name": "appcircle",
+      "variant": false,
+      "codepoint": 61746
+    },
+    {
+      "name": "appcircle-icon",
+      "variant": true,
+      "codepoint": 61747
+    },
+    {
+      "name": "appcode",
+      "variant": false,
+      "codepoint": 61748
+    },
+    {
+      "name": "appdynamics",
+      "variant": false,
+      "codepoint": 61749
+    },
+    {
+      "name": "appdynamics-icon",
+      "variant": true,
+      "codepoint": 61750
+    },
+    {
+      "name": "appium",
+      "variant": false,
+      "codepoint": 61751
+    },
+    {
+      "name": "apple",
+      "variant": false,
+      "codepoint": 61752
+    },
+    {
+      "name": "apple-app-store",
+      "variant": false,
+      "codepoint": 61753
+    },
+    {
+      "name": "apple-pay",
+      "variant": false,
+      "codepoint": 61754
+    },
+    {
+      "name": "applitools",
+      "variant": false,
+      "codepoint": 61755
+    },
+    {
+      "name": "applitools-icon",
+      "variant": true,
+      "codepoint": 61756
+    },
+    {
+      "name": "appsignal",
+      "variant": false,
+      "codepoint": 61757
+    },
+    {
+      "name": "appsignal-icon",
+      "variant": true,
+      "codepoint": 61758
+    },
+    {
+      "name": "apptentive",
+      "variant": false,
+      "codepoint": 61759
+    },
+    {
+      "name": "appveyor",
+      "variant": false,
+      "codepoint": 61760
+    },
+    {
+      "name": "appwrite",
+      "variant": false,
+      "codepoint": 61761
+    },
+    {
+      "name": "appwrite-icon",
+      "variant": true,
+      "codepoint": 61762
+    },
+    {
+      "name": "arangodb",
+      "variant": false,
+      "codepoint": 61763
+    },
+    {
+      "name": "arangodb-icon",
+      "variant": true,
+      "codepoint": 61764
+    },
+    {
+      "name": "arc",
+      "variant": false,
+      "codepoint": 61765
+    },
+    {
+      "name": "architect",
+      "variant": false,
+      "codepoint": 61766
+    },
+    {
+      "name": "architect-icon",
+      "variant": true,
+      "codepoint": 61767
+    },
+    {
+      "name": "archlinux",
+      "variant": false,
+      "codepoint": 61768
+    },
+    {
+      "name": "arduino",
+      "variant": false,
+      "codepoint": 61769
+    },
+    {
+      "name": "argo",
+      "variant": false,
+      "codepoint": 61770
+    },
+    {
+      "name": "argo-icon",
+      "variant": true,
+      "codepoint": 61771
+    },
+    {
+      "name": "arm",
+      "variant": false,
+      "codepoint": 61772
+    },
+    {
+      "name": "armory",
+      "variant": false,
+      "codepoint": 61773
+    },
+    {
+      "name": "armory-icon",
+      "variant": true,
+      "codepoint": 61774
+    },
+    {
+      "name": "asciidoctor",
+      "variant": false,
+      "codepoint": 61775
+    },
+    {
+      "name": "assembla",
+      "variant": false,
+      "codepoint": 61776
+    },
+    {
+      "name": "assembla-icon",
+      "variant": true,
+      "codepoint": 61777
+    },
+    {
+      "name": "astro",
+      "variant": false,
+      "codepoint": 61778
+    },
+    {
+      "name": "astro-icon",
+      "variant": true,
+      "codepoint": 61779
+    },
+    {
+      "name": "astronomer",
+      "variant": false,
+      "codepoint": 61780
+    },
+    {
+      "name": "async-api",
+      "variant": false,
+      "codepoint": 61781
+    },
+    {
+      "name": "async-api-icon",
+      "variant": true,
+      "codepoint": 61782
+    },
+    {
+      "name": "atlassian",
+      "variant": false,
+      "codepoint": 61783
+    },
+    {
+      "name": "atom",
+      "variant": false,
+      "codepoint": 61784
+    },
+    {
+      "name": "atom-icon",
+      "variant": true,
+      "codepoint": 61785
+    },
+    {
+      "name": "atomic",
+      "variant": false,
+      "codepoint": 61786
+    },
+    {
+      "name": "atomic-icon",
+      "variant": true,
+      "codepoint": 61787
+    },
+    {
+      "name": "atomicojs",
+      "variant": false,
+      "codepoint": 61788
+    },
+    {
+      "name": "atomicojs-icon",
+      "variant": true,
+      "codepoint": 61789
+    },
+    {
+      "name": "aurelia",
+      "variant": false,
+      "codepoint": 61790
+    },
+    {
+      "name": "aurora",
+      "variant": false,
+      "codepoint": 61791
+    },
+    {
+      "name": "auth0",
+      "variant": false,
+      "codepoint": 61792
+    },
+    {
+      "name": "auth0-icon",
+      "variant": true,
+      "codepoint": 61793
+    },
+    {
+      "name": "authy",
+      "variant": false,
+      "codepoint": 61794
+    },
+    {
+      "name": "autoit",
+      "variant": false,
+      "codepoint": 61795
+    },
+    {
+      "name": "autoprefixer",
+      "variant": false,
+      "codepoint": 61796
+    },
+    {
+      "name": "ava",
+      "variant": false,
+      "codepoint": 61797
+    },
+    {
+      "name": "awesome",
+      "variant": false,
+      "codepoint": 61798
+    },
+    {
+      "name": "aws",
+      "variant": false,
+      "codepoint": 61799
+    },
+    {
+      "name": "aws-amplify",
+      "variant": false,
+      "codepoint": 61800
+    },
+    {
+      "name": "aws-api-gateway",
+      "variant": false,
+      "codepoint": 61801
+    },
+    {
+      "name": "aws-app-mesh",
+      "variant": false,
+      "codepoint": 61802
+    },
+    {
+      "name": "aws-appflow",
+      "variant": false,
+      "codepoint": 61803
+    },
+    {
+      "name": "aws-appsync",
+      "variant": false,
+      "codepoint": 61804
+    },
+    {
+      "name": "aws-athena",
+      "variant": false,
+      "codepoint": 61805
+    },
+    {
+      "name": "aws-aurora",
+      "variant": false,
+      "codepoint": 61806
+    },
+    {
+      "name": "aws-backup",
+      "variant": false,
+      "codepoint": 61807
+    },
+    {
+      "name": "aws-batch",
+      "variant": false,
+      "codepoint": 61808
+    },
+    {
+      "name": "aws-certificate-manager",
+      "variant": false,
+      "codepoint": 61809
+    },
+    {
+      "name": "aws-cloudformation",
+      "variant": false,
+      "codepoint": 61810
+    },
+    {
+      "name": "aws-cloudfront",
+      "variant": false,
+      "codepoint": 61811
+    },
+    {
+      "name": "aws-cloudsearch",
+      "variant": false,
+      "codepoint": 61812
+    },
+    {
+      "name": "aws-cloudtrail",
+      "variant": false,
+      "codepoint": 61813
+    },
+    {
+      "name": "aws-cloudwatch",
+      "variant": false,
+      "codepoint": 61814
+    },
+    {
+      "name": "aws-codebuild",
+      "variant": false,
+      "codepoint": 61815
+    },
+    {
+      "name": "aws-codecommit",
+      "variant": false,
+      "codepoint": 61816
+    },
+    {
+      "name": "aws-codedeploy",
+      "variant": false,
+      "codepoint": 61817
+    },
+    {
+      "name": "aws-codepipeline",
+      "variant": false,
+      "codepoint": 61818
+    },
+    {
+      "name": "aws-codestar",
+      "variant": false,
+      "codepoint": 61819
+    },
+    {
+      "name": "aws-cognito",
+      "variant": false,
+      "codepoint": 61820
+    },
+    {
+      "name": "aws-config",
+      "variant": false,
+      "codepoint": 61821
+    },
+    {
+      "name": "aws-documentdb",
+      "variant": false,
+      "codepoint": 61822
+    },
+    {
+      "name": "aws-dynamodb",
+      "variant": false,
+      "codepoint": 61823
+    },
+    {
+      "name": "aws-ec2",
+      "variant": false,
+      "codepoint": 61824
+    },
+    {
+      "name": "aws-ecs",
+      "variant": false,
+      "codepoint": 61825
+    },
+    {
+      "name": "aws-eks",
+      "variant": false,
+      "codepoint": 61826
+    },
+    {
+      "name": "aws-elastic-beanstalk",
+      "variant": false,
+      "codepoint": 61827
+    },
+    {
+      "name": "aws-elasticache",
+      "variant": false,
+      "codepoint": 61828
+    },
+    {
+      "name": "aws-elb",
+      "variant": false,
+      "codepoint": 61829
+    },
+    {
+      "name": "aws-eventbridge",
+      "variant": false,
+      "codepoint": 61830
+    },
+    {
+      "name": "aws-fargate",
+      "variant": false,
+      "codepoint": 61831
+    },
+    {
+      "name": "aws-glacier",
+      "variant": false,
+      "codepoint": 61832
+    },
+    {
+      "name": "aws-glue",
+      "variant": false,
+      "codepoint": 61833
+    },
+    {
+      "name": "aws-iam",
+      "variant": false,
+      "codepoint": 61834
+    },
+    {
+      "name": "aws-keyspaces",
+      "variant": false,
+      "codepoint": 61835
+    },
+    {
+      "name": "aws-kinesis",
+      "variant": false,
+      "codepoint": 61836
+    },
+    {
+      "name": "aws-kms",
+      "variant": false,
+      "codepoint": 61837
+    },
+    {
+      "name": "aws-lake-formation",
+      "variant": false,
+      "codepoint": 61838
+    },
+    {
+      "name": "aws-lambda",
+      "variant": false,
+      "codepoint": 61839
+    },
+    {
+      "name": "aws-lightsail",
+      "variant": false,
+      "codepoint": 61840
+    },
+    {
+      "name": "aws-mq",
+      "variant": false,
+      "codepoint": 61841
+    },
+    {
+      "name": "aws-msk",
+      "variant": false,
+      "codepoint": 61842
+    },
+    {
+      "name": "aws-neptune",
+      "variant": false,
+      "codepoint": 61843
+    },
+    {
+      "name": "aws-open-search",
+      "variant": false,
+      "codepoint": 61844
+    },
+    {
+      "name": "aws-opsworks",
+      "variant": false,
+      "codepoint": 61845
+    },
+    {
+      "name": "aws-quicksight",
+      "variant": false,
+      "codepoint": 61846
+    },
+    {
+      "name": "aws-rds",
+      "variant": false,
+      "codepoint": 61847
+    },
+    {
+      "name": "aws-redshift",
+      "variant": false,
+      "codepoint": 61848
+    },
+    {
+      "name": "aws-route53",
+      "variant": false,
+      "codepoint": 61849
+    },
+    {
+      "name": "aws-s3",
+      "variant": false,
+      "codepoint": 61850
+    },
+    {
+      "name": "aws-secrets-manager",
+      "variant": false,
+      "codepoint": 61851
+    },
+    {
+      "name": "aws-ses",
+      "variant": false,
+      "codepoint": 61852
+    },
+    {
+      "name": "aws-shield",
+      "variant": false,
+      "codepoint": 61853
+    },
+    {
+      "name": "aws-sns",
+      "variant": false,
+      "codepoint": 61854
+    },
+    {
+      "name": "aws-sqs",
+      "variant": false,
+      "codepoint": 61855
+    },
+    {
+      "name": "aws-step-functions",
+      "variant": false,
+      "codepoint": 61856
+    },
+    {
+      "name": "aws-systems-manager",
+      "variant": false,
+      "codepoint": 61857
+    },
+    {
+      "name": "aws-timestream",
+      "variant": false,
+      "codepoint": 61858
+    },
+    {
+      "name": "aws-vpc",
+      "variant": false,
+      "codepoint": 61859
+    },
+    {
+      "name": "aws-waf",
+      "variant": false,
+      "codepoint": 61860
+    },
+    {
+      "name": "aws-xray",
+      "variant": false,
+      "codepoint": 61861
+    },
+    {
+      "name": "axios",
+      "variant": false,
+      "codepoint": 61862
+    },
+    {
+      "name": "backbone",
+      "variant": false,
+      "codepoint": 61863
+    },
+    {
+      "name": "backbone-icon",
+      "variant": true,
+      "codepoint": 61864
+    },
+    {
+      "name": "backerkit",
+      "variant": false,
+      "codepoint": 61865
+    },
+    {
+      "name": "bamboo",
+      "variant": false,
+      "codepoint": 61866
+    },
+    {
+      "name": "basecamp",
+      "variant": false,
+      "codepoint": 61867
+    },
+    {
+      "name": "basecamp-icon",
+      "variant": true,
+      "codepoint": 61868
+    },
+    {
+      "name": "basekit",
+      "variant": false,
+      "codepoint": 61869
+    },
+    {
+      "name": "baseline",
+      "variant": false,
+      "codepoint": 61870
+    },
+    {
+      "name": "bash",
+      "variant": false,
+      "codepoint": 61871
+    },
+    {
+      "name": "bash-icon",
+      "variant": true,
+      "codepoint": 61872
+    },
+    {
+      "name": "batch",
+      "variant": false,
+      "codepoint": 61873
+    },
+    {
+      "name": "beats",
+      "variant": false,
+      "codepoint": 61874
+    },
+    {
+      "name": "behance",
+      "variant": false,
+      "codepoint": 61875
+    },
+    {
+      "name": "bem",
+      "variant": false,
+      "codepoint": 61876
+    },
+    {
+      "name": "bigpanda",
+      "variant": false,
+      "codepoint": 61877
+    },
+    {
+      "name": "bing",
+      "variant": false,
+      "codepoint": 61878
+    },
+    {
+      "name": "biomejs",
+      "variant": false,
+      "codepoint": 61879
+    },
+    {
+      "name": "bitbar",
+      "variant": false,
+      "codepoint": 61880
+    },
+    {
+      "name": "bitbucket",
+      "variant": false,
+      "codepoint": 61881
+    },
+    {
+      "name": "bitcoin",
+      "variant": false,
+      "codepoint": 61882
+    },
+    {
+      "name": "bitnami",
+      "variant": false,
+      "codepoint": 61883
+    },
+    {
+      "name": "bitrise",
+      "variant": false,
+      "codepoint": 61884
+    },
+    {
+      "name": "bitrise-icon",
+      "variant": true,
+      "codepoint": 61885
+    },
+    {
+      "name": "blender",
+      "variant": false,
+      "codepoint": 61886
+    },
+    {
+      "name": "blitzjs",
+      "variant": false,
+      "codepoint": 61887
+    },
+    {
+      "name": "blitzjs-icon",
+      "variant": true,
+      "codepoint": 61888
+    },
+    {
+      "name": "blocs",
+      "variant": false,
+      "codepoint": 61889
+    },
+    {
+      "name": "blogger",
+      "variant": false,
+      "codepoint": 61890
+    },
+    {
+      "name": "blossom",
+      "variant": false,
+      "codepoint": 61891
+    },
+    {
+      "name": "blueprint",
+      "variant": false,
+      "codepoint": 61892
+    },
+    {
+      "name": "bluetooth",
+      "variant": false,
+      "codepoint": 61893
+    },
+    {
+      "name": "booqable",
+      "variant": false,
+      "codepoint": 61894
+    },
+    {
+      "name": "booqable-icon",
+      "variant": true,
+      "codepoint": 61895
+    },
+    {
+      "name": "bootstrap",
+      "variant": false,
+      "codepoint": 61896
+    },
+    {
+      "name": "botanalytics",
+      "variant": false,
+      "codepoint": 61897
+    },
+    {
+      "name": "bower",
+      "variant": false,
+      "codepoint": 61898
+    },
+    {
+      "name": "box",
+      "variant": false,
+      "codepoint": 61899
+    },
+    {
+      "name": "brainjs",
+      "variant": false,
+      "codepoint": 61900
+    },
+    {
+      "name": "branch",
+      "variant": false,
+      "codepoint": 61901
+    },
+    {
+      "name": "branch-icon",
+      "variant": true,
+      "codepoint": 61902
+    },
+    {
+      "name": "brandfolder",
+      "variant": false,
+      "codepoint": 61903
+    },
+    {
+      "name": "brandfolder-icon",
+      "variant": true,
+      "codepoint": 61904
+    },
+    {
+      "name": "brave",
+      "variant": false,
+      "codepoint": 61905
+    },
+    {
+      "name": "braze",
+      "variant": false,
+      "codepoint": 61906
+    },
+    {
+      "name": "braze-icon",
+      "variant": true,
+      "codepoint": 61907
+    },
+    {
+      "name": "broadcom",
+      "variant": false,
+      "codepoint": 61908
+    },
+    {
+      "name": "broadcom-icon",
+      "variant": true,
+      "codepoint": 61909
+    },
+    {
+      "name": "broccoli",
+      "variant": false,
+      "codepoint": 61910
+    },
+    {
+      "name": "brotli",
+      "variant": false,
+      "codepoint": 61911
+    },
+    {
+      "name": "browserify",
+      "variant": false,
+      "codepoint": 61912
+    },
+    {
+      "name": "browserify-icon",
+      "variant": true,
+      "codepoint": 61913
+    },
+    {
+      "name": "browserling",
+      "variant": false,
+      "codepoint": 61914
+    },
+    {
+      "name": "browserslist",
+      "variant": false,
+      "codepoint": 61915
+    },
+    {
+      "name": "browsersync",
+      "variant": false,
+      "codepoint": 61916
+    },
+    {
+      "name": "brunch",
+      "variant": false,
+      "codepoint": 61917
+    },
+    {
+      "name": "bubble",
+      "variant": false,
+      "codepoint": 61918
+    },
+    {
+      "name": "bubble-icon",
+      "variant": true,
+      "codepoint": 61919
+    },
+    {
+      "name": "buck",
+      "variant": false,
+      "codepoint": 61920
+    },
+    {
+      "name": "buddy",
+      "variant": false,
+      "codepoint": 61921
+    },
+    {
+      "name": "buffer",
+      "variant": false,
+      "codepoint": 61922
+    },
+    {
+      "name": "bugherd",
+      "variant": false,
+      "codepoint": 61923
+    },
+    {
+      "name": "bugherd-icon",
+      "variant": true,
+      "codepoint": 61924
+    },
+    {
+      "name": "bugsee",
+      "variant": false,
+      "codepoint": 61925
+    },
+    {
+      "name": "bugsnag",
+      "variant": false,
+      "codepoint": 61926
+    },
+    {
+      "name": "builder-io",
+      "variant": false,
+      "codepoint": 61927
+    },
+    {
+      "name": "builder-io-icon",
+      "variant": true,
+      "codepoint": 61928
+    },
+    {
+      "name": "buildkite",
+      "variant": false,
+      "codepoint": 61929
+    },
+    {
+      "name": "buildkite-icon",
+      "variant": true,
+      "codepoint": 61930
+    },
+    {
+      "name": "bulma",
+      "variant": false,
+      "codepoint": 61931
+    },
+    {
+      "name": "bun",
+      "variant": false,
+      "codepoint": 61932
+    },
+    {
+      "name": "bunny-net",
+      "variant": false,
+      "codepoint": 61933
+    },
+    {
+      "name": "bunny-net-icon",
+      "variant": true,
+      "codepoint": 61934
+    },
+    {
+      "name": "c",
+      "variant": false,
+      "codepoint": 61935
+    },
+    {
+      "name": "c-plusplus",
+      "variant": false,
+      "codepoint": 61936
+    },
+    {
+      "name": "c-sharp",
+      "variant": false,
+      "codepoint": 61937
+    },
+    {
+      "name": "cachet",
+      "variant": false,
+      "codepoint": 61938
+    },
+    {
+      "name": "cakephp",
+      "variant": false,
+      "codepoint": 61939
+    },
+    {
+      "name": "cakephp-icon",
+      "variant": true,
+      "codepoint": 61940
+    },
+    {
+      "name": "calibre",
+      "variant": false,
+      "codepoint": 61941
+    },
+    {
+      "name": "calibre-icon",
+      "variant": true,
+      "codepoint": 61942
+    },
+    {
+      "name": "campaignmonitor",
+      "variant": false,
+      "codepoint": 61943
+    },
+    {
+      "name": "campaignmonitor-icon",
+      "variant": true,
+      "codepoint": 61944
+    },
+    {
+      "name": "canjs",
+      "variant": false,
+      "codepoint": 61945
+    },
+    {
+      "name": "capacitorjs",
+      "variant": false,
+      "codepoint": 61946
+    },
+    {
+      "name": "capacitorjs-icon",
+      "variant": true,
+      "codepoint": 61947
+    },
+    {
+      "name": "capistrano",
+      "variant": false,
+      "codepoint": 61948
+    },
+    {
+      "name": "carbide",
+      "variant": false,
+      "codepoint": 61949
+    },
+    {
+      "name": "cardano",
+      "variant": false,
+      "codepoint": 61950
+    },
+    {
+      "name": "cardano-icon",
+      "variant": true,
+      "codepoint": 61951
+    },
+    {
+      "name": "cassandra",
+      "variant": false,
+      "codepoint": 61952
+    },
+    {
+      "name": "centos",
+      "variant": false,
+      "codepoint": 61953
+    },
+    {
+      "name": "centos-icon",
+      "variant": true,
+      "codepoint": 61954
+    },
+    {
+      "name": "certbot",
+      "variant": false,
+      "codepoint": 61955
+    },
+    {
+      "name": "ceylon",
+      "variant": false,
+      "codepoint": 61956
+    },
+    {
+      "name": "chai",
+      "variant": false,
+      "codepoint": 61957
+    },
+    {
+      "name": "chalk",
+      "variant": false,
+      "codepoint": 61958
+    },
+    {
+      "name": "chargebee",
+      "variant": false,
+      "codepoint": 61959
+    },
+    {
+      "name": "chargebee-icon",
+      "variant": true,
+      "codepoint": 61960
+    },
+    {
+      "name": "chart-js",
+      "variant": false,
+      "codepoint": 61961
+    },
+    {
+      "name": "chef",
+      "variant": false,
+      "codepoint": 61962
+    },
+    {
+      "name": "chevereto",
+      "variant": false,
+      "codepoint": 61963
+    },
+    {
+      "name": "chroma",
+      "variant": false,
+      "codepoint": 61964
+    },
+    {
+      "name": "chromatic",
+      "variant": false,
+      "codepoint": 61965
+    },
+    {
+      "name": "chromatic-icon",
+      "variant": true,
+      "codepoint": 61966
+    },
+    {
+      "name": "chrome",
+      "variant": false,
+      "codepoint": 61967
+    },
+    {
+      "name": "chrome-web-store",
+      "variant": false,
+      "codepoint": 61968
+    },
+    {
+      "name": "cinder",
+      "variant": false,
+      "codepoint": 61969
+    },
+    {
+      "name": "circleci",
+      "variant": false,
+      "codepoint": 61970
+    },
+    {
+      "name": "cirrus-ci",
+      "variant": false,
+      "codepoint": 61971
+    },
+    {
+      "name": "claude-code",
+      "variant": false,
+      "codepoint": 61972
+    },
+    {
+      "name": "clerk",
+      "variant": false,
+      "codepoint": 61973
+    },
+    {
+      "name": "clickhouse",
+      "variant": false,
+      "codepoint": 61974
+    },
+    {
+      "name": "cline",
+      "variant": false,
+      "codepoint": 61975
+    },
+    {
+      "name": "clio-lang",
+      "variant": false,
+      "codepoint": 61976
+    },
+    {
+      "name": "clion",
+      "variant": false,
+      "codepoint": 61977
+    },
+    {
+      "name": "cljs",
+      "variant": false,
+      "codepoint": 61978
+    },
+    {
+      "name": "clojure",
+      "variant": false,
+      "codepoint": 61979
+    },
+    {
+      "name": "close",
+      "variant": false,
+      "codepoint": 61980
+    },
+    {
+      "name": "cloud9",
+      "variant": false,
+      "codepoint": 61981
+    },
+    {
+      "name": "cloudacademy",
+      "variant": false,
+      "codepoint": 61982
+    },
+    {
+      "name": "cloudacademy-icon",
+      "variant": true,
+      "codepoint": 61983
+    },
+    {
+      "name": "cloudcraft",
+      "variant": false,
+      "codepoint": 61984
+    },
+    {
+      "name": "cloudflare",
+      "variant": false,
+      "codepoint": 61985
+    },
+    {
+      "name": "cloudflare-icon",
+      "variant": true,
+      "codepoint": 61986
+    },
+    {
+      "name": "cloudflare-workers",
+      "variant": false,
+      "codepoint": 61987
+    },
+    {
+      "name": "cloudflare-workers-icon",
+      "variant": true,
+      "codepoint": 61988
+    },
+    {
+      "name": "cloudinary",
+      "variant": false,
+      "codepoint": 61989
+    },
+    {
+      "name": "cloudinary-icon",
+      "variant": true,
+      "codepoint": 61990
+    },
+    {
+      "name": "cloudlinux",
+      "variant": false,
+      "codepoint": 61991
+    },
+    {
+      "name": "cobalt",
+      "variant": false,
+      "codepoint": 61992
+    },
+    {
+      "name": "cockpit",
+      "variant": false,
+      "codepoint": 61993
+    },
+    {
+      "name": "cocoapods",
+      "variant": false,
+      "codepoint": 61994
+    },
+    {
+      "name": "coda",
+      "variant": false,
+      "codepoint": 61995
+    },
+    {
+      "name": "coda-icon",
+      "variant": true,
+      "codepoint": 61996
+    },
+    {
+      "name": "codacy",
+      "variant": false,
+      "codepoint": 61997
+    },
+    {
+      "name": "codebase",
+      "variant": false,
+      "codepoint": 61998
+    },
+    {
+      "name": "codebeat",
+      "variant": false,
+      "codepoint": 61999
+    },
+    {
+      "name": "codecademy",
+      "variant": false,
+      "codepoint": 62000
+    },
+    {
+      "name": "codeception",
+      "variant": false,
+      "codepoint": 62001
+    },
+    {
+      "name": "codeclimate",
+      "variant": false,
+      "codepoint": 62002
+    },
+    {
+      "name": "codeclimate-icon",
+      "variant": true,
+      "codepoint": 62003
+    },
+    {
+      "name": "codecov",
+      "variant": false,
+      "codepoint": 62004
+    },
+    {
+      "name": "codecov-icon",
+      "variant": true,
+      "codepoint": 62005
+    },
+    {
+      "name": "codefactor",
+      "variant": false,
+      "codepoint": 62006
+    },
+    {
+      "name": "codefactor-icon",
+      "variant": true,
+      "codepoint": 62007
+    },
+    {
+      "name": "codeigniter",
+      "variant": false,
+      "codepoint": 62008
+    },
+    {
+      "name": "codeigniter-icon",
+      "variant": true,
+      "codepoint": 62009
+    },
+    {
+      "name": "codepen",
+      "variant": false,
+      "codepoint": 62010
+    },
+    {
+      "name": "codepen-icon",
+      "variant": true,
+      "codepoint": 62011
+    },
+    {
+      "name": "codersrank",
+      "variant": false,
+      "codepoint": 62012
+    },
+    {
+      "name": "codersrank-icon",
+      "variant": true,
+      "codepoint": 62013
+    },
+    {
+      "name": "coderwall",
+      "variant": false,
+      "codepoint": 62014
+    },
+    {
+      "name": "codesandbox",
+      "variant": false,
+      "codepoint": 62015
+    },
+    {
+      "name": "codesandbox-icon",
+      "variant": true,
+      "codepoint": 62016
+    },
+    {
+      "name": "codesee",
+      "variant": false,
+      "codepoint": 62017
+    },
+    {
+      "name": "codesee-icon",
+      "variant": true,
+      "codepoint": 62018
+    },
+    {
+      "name": "codio",
+      "variant": false,
+      "codepoint": 62019
+    },
+    {
+      "name": "coffeescript",
+      "variant": false,
+      "codepoint": 62020
+    },
+    {
+      "name": "commitizen",
+      "variant": false,
+      "codepoint": 62021
+    },
+    {
+      "name": "compass",
+      "variant": false,
+      "codepoint": 62022
+    },
+    {
+      "name": "componentkit",
+      "variant": false,
+      "codepoint": 62023
+    },
+    {
+      "name": "compose",
+      "variant": false,
+      "codepoint": 62024
+    },
+    {
+      "name": "compose-multiplatform",
+      "variant": false,
+      "codepoint": 62025
+    },
+    {
+      "name": "composer",
+      "variant": false,
+      "codepoint": 62026
+    },
+    {
+      "name": "conan-io",
+      "variant": false,
+      "codepoint": 62027
+    },
+    {
+      "name": "concourse",
+      "variant": false,
+      "codepoint": 62028
+    },
+    {
+      "name": "concretecms",
+      "variant": false,
+      "codepoint": 62029
+    },
+    {
+      "name": "concretecms-icon",
+      "variant": true,
+      "codepoint": 62030
+    },
+    {
+      "name": "conda",
+      "variant": false,
+      "codepoint": 62031
+    },
+    {
+      "name": "confluence",
+      "variant": false,
+      "codepoint": 62032
+    },
+    {
+      "name": "consul",
+      "variant": false,
+      "codepoint": 62033
+    },
+    {
+      "name": "contentful",
+      "variant": false,
+      "codepoint": 62034
+    },
+    {
+      "name": "convox",
+      "variant": false,
+      "codepoint": 62035
+    },
+    {
+      "name": "convox-icon",
+      "variant": true,
+      "codepoint": 62036
+    },
+    {
+      "name": "copyleft",
+      "variant": false,
+      "codepoint": 62037
+    },
+    {
+      "name": "copyleft-pirate",
+      "variant": false,
+      "codepoint": 62038
+    },
+    {
+      "name": "corda",
+      "variant": false,
+      "codepoint": 62039
+    },
+    {
+      "name": "cordova",
+      "variant": false,
+      "codepoint": 62040
+    },
+    {
+      "name": "couchbase",
+      "variant": false,
+      "codepoint": 62041
+    },
+    {
+      "name": "couchdb",
+      "variant": false,
+      "codepoint": 62042
+    },
+    {
+      "name": "couchdb-icon",
+      "variant": true,
+      "codepoint": 62043
+    },
+    {
+      "name": "coursera",
+      "variant": false,
+      "codepoint": 62044
+    },
+    {
+      "name": "cpanel",
+      "variant": false,
+      "codepoint": 62045
+    },
+    {
+      "name": "craftcms",
+      "variant": false,
+      "codepoint": 62046
+    },
+    {
+      "name": "crashlytics",
+      "variant": false,
+      "codepoint": 62047
+    },
+    {
+      "name": "crateio",
+      "variant": false,
+      "codepoint": 62048
+    },
+    {
+      "name": "create-react-app",
+      "variant": false,
+      "codepoint": 62049
+    },
+    {
+      "name": "createjs",
+      "variant": false,
+      "codepoint": 62050
+    },
+    {
+      "name": "crucible",
+      "variant": false,
+      "codepoint": 62051
+    },
+    {
+      "name": "crystal",
+      "variant": false,
+      "codepoint": 62052
+    },
+    {
+      "name": "css",
+      "variant": false,
+      "codepoint": 62053
+    },
+    {
+      "name": "css-3",
+      "variant": false,
+      "codepoint": 62054
+    },
+    {
+      "name": "css-3-icon",
+      "variant": true,
+      "codepoint": 62055
+    },
+    {
+      "name": "cssnext",
+      "variant": false,
+      "codepoint": 62056
+    },
+    {
+      "name": "cube",
+      "variant": false,
+      "codepoint": 62057
+    },
+    {
+      "name": "cube-icon",
+      "variant": true,
+      "codepoint": 62058
+    },
+    {
+      "name": "cucumber",
+      "variant": false,
+      "codepoint": 62059
+    },
+    {
+      "name": "curl",
+      "variant": false,
+      "codepoint": 62060
+    },
+    {
+      "name": "customerio",
+      "variant": false,
+      "codepoint": 62061
+    },
+    {
+      "name": "customerio-icon",
+      "variant": true,
+      "codepoint": 62062
+    },
+    {
+      "name": "cyclejs",
+      "variant": false,
+      "codepoint": 62063
+    },
+    {
+      "name": "cypress",
+      "variant": false,
+      "codepoint": 62064
+    },
+    {
+      "name": "cypress-icon",
+      "variant": true,
+      "codepoint": 62065
+    },
+    {
+      "name": "d3",
+      "variant": false,
+      "codepoint": 62066
+    },
+    {
+      "name": "dailydev",
+      "variant": false,
+      "codepoint": 62067
+    },
+    {
+      "name": "dailydev-icon",
+      "variant": true,
+      "codepoint": 62068
+    },
+    {
+      "name": "daisy-ui",
+      "variant": false,
+      "codepoint": 62069
+    },
+    {
+      "name": "danfo",
+      "variant": false,
+      "codepoint": 62071
+    },
+    {
+      "name": "dart",
+      "variant": false,
+      "codepoint": 62072
+    },
+    {
+      "name": "dashlane",
+      "variant": false,
+      "codepoint": 62073
+    },
+    {
+      "name": "dashlane-icon",
+      "variant": true,
+      "codepoint": 62074
+    },
+    {
+      "name": "data-station",
+      "variant": false,
+      "codepoint": 62075
+    },
+    {
+      "name": "database-labs",
+      "variant": false,
+      "codepoint": 62076
+    },
+    {
+      "name": "datadog",
+      "variant": false,
+      "codepoint": 62077
+    },
+    {
+      "name": "datadog-icon",
+      "variant": true,
+      "codepoint": 62078
+    },
+    {
+      "name": "datagrip",
+      "variant": false,
+      "codepoint": 62079
+    },
+    {
+      "name": "datasette",
+      "variant": false,
+      "codepoint": 62080
+    },
+    {
+      "name": "datasette-icon",
+      "variant": true,
+      "codepoint": 62081
+    },
+    {
+      "name": "dataspell",
+      "variant": false,
+      "codepoint": 62082
+    },
+    {
+      "name": "datocms",
+      "variant": false,
+      "codepoint": 62083
+    },
+    {
+      "name": "datocms-icon",
+      "variant": true,
+      "codepoint": 62084
+    },
+    {
+      "name": "dbt",
+      "variant": false,
+      "codepoint": 62085
+    },
+    {
+      "name": "dbt-icon",
+      "variant": true,
+      "codepoint": 62086
+    },
+    {
+      "name": "dcos",
+      "variant": false,
+      "codepoint": 62087
+    },
+    {
+      "name": "dcos-icon",
+      "variant": true,
+      "codepoint": 62088
+    },
+    {
+      "name": "debian",
+      "variant": false,
+      "codepoint": 62089
+    },
+    {
+      "name": "deepseek",
+      "variant": false,
+      "codepoint": 62090
+    },
+    {
+      "name": "delighted",
+      "variant": false,
+      "codepoint": 62091
+    },
+    {
+      "name": "delighted-icon",
+      "variant": true,
+      "codepoint": 62092
+    },
+    {
+      "name": "deno",
+      "variant": false,
+      "codepoint": 62093
+    },
+    {
+      "name": "dependabot",
+      "variant": false,
+      "codepoint": 62094
+    },
+    {
+      "name": "derby",
+      "variant": false,
+      "codepoint": 62095
+    },
+    {
+      "name": "descript",
+      "variant": false,
+      "codepoint": 62096
+    },
+    {
+      "name": "descript-icon",
+      "variant": true,
+      "codepoint": 62097
+    },
+    {
+      "name": "designernews",
+      "variant": false,
+      "codepoint": 62098
+    },
+    {
+      "name": "deviantart",
+      "variant": false,
+      "codepoint": 62099
+    },
+    {
+      "name": "deviantart-icon",
+      "variant": true,
+      "codepoint": 62100
+    },
+    {
+      "name": "devicescript",
+      "variant": false,
+      "codepoint": 62101
+    },
+    {
+      "name": "dgraph",
+      "variant": false,
+      "codepoint": 62102
+    },
+    {
+      "name": "dgraph-icon",
+      "variant": true,
+      "codepoint": 62103
+    },
+    {
+      "name": "dialogflow",
+      "variant": false,
+      "codepoint": 62104
+    },
+    {
+      "name": "digital-ocean",
+      "variant": false,
+      "codepoint": 62105
+    },
+    {
+      "name": "digital-ocean-icon",
+      "variant": true,
+      "codepoint": 62106
+    },
+    {
+      "name": "dimer",
+      "variant": false,
+      "codepoint": 62107
+    },
+    {
+      "name": "dinersclub",
+      "variant": false,
+      "codepoint": 62108
+    },
+    {
+      "name": "discord",
+      "variant": false,
+      "codepoint": 62109
+    },
+    {
+      "name": "discord-icon",
+      "variant": true,
+      "codepoint": 62110
+    },
+    {
+      "name": "discourse",
+      "variant": false,
+      "codepoint": 62111
+    },
+    {
+      "name": "discourse-icon",
+      "variant": true,
+      "codepoint": 62112
+    },
+    {
+      "name": "discover",
+      "variant": false,
+      "codepoint": 62113
+    },
+    {
+      "name": "disqus",
+      "variant": false,
+      "codepoint": 62114
+    },
+    {
+      "name": "django",
+      "variant": false,
+      "codepoint": 62115
+    },
+    {
+      "name": "django-icon",
+      "variant": true,
+      "codepoint": 62116
+    },
+    {
+      "name": "dockbit",
+      "variant": false,
+      "codepoint": 62117
+    },
+    {
+      "name": "docker",
+      "variant": false,
+      "codepoint": 62118
+    },
+    {
+      "name": "docker-icon",
+      "variant": true,
+      "codepoint": 62119
+    },
+    {
+      "name": "doctrine",
+      "variant": false,
+      "codepoint": 62120
+    },
+    {
+      "name": "docusaurus",
+      "variant": false,
+      "codepoint": 62121
+    },
+    {
+      "name": "dojo",
+      "variant": false,
+      "codepoint": 62122
+    },
+    {
+      "name": "dojo-icon",
+      "variant": true,
+      "codepoint": 62123
+    },
+    {
+      "name": "dojo-toolkit",
+      "variant": false,
+      "codepoint": 62124
+    },
+    {
+      "name": "dolt",
+      "variant": false,
+      "codepoint": 62125
+    },
+    {
+      "name": "dotnet",
+      "variant": false,
+      "codepoint": 62126
+    },
+    {
+      "name": "dovetail",
+      "variant": false,
+      "codepoint": 62127
+    },
+    {
+      "name": "dovetail-icon",
+      "variant": true,
+      "codepoint": 62128
+    },
+    {
+      "name": "dreamhost",
+      "variant": false,
+      "codepoint": 62129
+    },
+    {
+      "name": "dribbble",
+      "variant": false,
+      "codepoint": 62130
+    },
+    {
+      "name": "dribbble-icon",
+      "variant": true,
+      "codepoint": 62131
+    },
+    {
+      "name": "drift",
+      "variant": false,
+      "codepoint": 62132
+    },
+    {
+      "name": "drip",
+      "variant": false,
+      "codepoint": 62133
+    },
+    {
+      "name": "drizzle-orm",
+      "variant": false,
+      "codepoint": 62134
+    },
+    {
+      "name": "drone",
+      "variant": false,
+      "codepoint": 62135
+    },
+    {
+      "name": "drone-icon",
+      "variant": true,
+      "codepoint": 62136
+    },
+    {
+      "name": "drools",
+      "variant": false,
+      "codepoint": 62137
+    },
+    {
+      "name": "drools-icon",
+      "variant": true,
+      "codepoint": 62138
+    },
+    {
+      "name": "dropbox",
+      "variant": false,
+      "codepoint": 62139
+    },
+    {
+      "name": "dropmark",
+      "variant": false,
+      "codepoint": 62140
+    },
+    {
+      "name": "dropzone",
+      "variant": false,
+      "codepoint": 62141
+    },
+    {
+      "name": "drupal",
+      "variant": false,
+      "codepoint": 62142
+    },
+    {
+      "name": "drupal-icon",
+      "variant": true,
+      "codepoint": 62143
+    },
+    {
+      "name": "duckduckgo",
+      "variant": false,
+      "codepoint": 62144
+    },
+    {
+      "name": "dynatrace",
+      "variant": false,
+      "codepoint": 62145
+    },
+    {
+      "name": "dynatrace-icon",
+      "variant": true,
+      "codepoint": 62146
+    },
+    {
+      "name": "dyndns",
+      "variant": false,
+      "codepoint": 62147
+    },
+    {
+      "name": "eclipse",
+      "variant": false,
+      "codepoint": 62148
+    },
+    {
+      "name": "eclipse-icon",
+      "variant": true,
+      "codepoint": 62149
+    },
+    {
+      "name": "ecma",
+      "variant": false,
+      "codepoint": 62150
+    },
+    {
+      "name": "edgedb",
+      "variant": false,
+      "codepoint": 62151
+    },
+    {
+      "name": "edgio",
+      "variant": false,
+      "codepoint": 62152
+    },
+    {
+      "name": "edgio-icon",
+      "variant": true,
+      "codepoint": 62153
+    },
+    {
+      "name": "editorconfig",
+      "variant": false,
+      "codepoint": 62154
+    },
+    {
+      "name": "effect",
+      "variant": false,
+      "codepoint": 62155
+    },
+    {
+      "name": "effect-icon",
+      "variant": true,
+      "codepoint": 62156
+    },
+    {
+      "name": "egghead",
+      "variant": false,
+      "codepoint": 62157
+    },
+    {
+      "name": "elasticpath",
+      "variant": false,
+      "codepoint": 62158
+    },
+    {
+      "name": "elasticpath-icon",
+      "variant": true,
+      "codepoint": 62159
+    },
+    {
+      "name": "elasticsearch",
+      "variant": false,
+      "codepoint": 62160
+    },
+    {
+      "name": "electron",
+      "variant": false,
+      "codepoint": 62161
+    },
+    {
+      "name": "element",
+      "variant": false,
+      "codepoint": 62162
+    },
+    {
+      "name": "elemental-ui",
+      "variant": false,
+      "codepoint": 62163
+    },
+    {
+      "name": "elementary",
+      "variant": false,
+      "codepoint": 62164
+    },
+    {
+      "name": "eleventy",
+      "variant": false,
+      "codepoint": 62165
+    },
+    {
+      "name": "elixir",
+      "variant": false,
+      "codepoint": 62166
+    },
+    {
+      "name": "elixir-icon",
+      "variant": true,
+      "codepoint": 62167
+    },
+    {
+      "name": "ello",
+      "variant": false,
+      "codepoint": 62168
+    },
+    {
+      "name": "elm",
+      "variant": false,
+      "codepoint": 62169
+    },
+    {
+      "name": "elo",
+      "variant": false,
+      "codepoint": 62170
+    },
+    {
+      "name": "emacs",
+      "variant": false,
+      "codepoint": 62171
+    },
+    {
+      "name": "emacs-classic",
+      "variant": false,
+      "codepoint": 62172
+    },
+    {
+      "name": "embedly",
+      "variant": false,
+      "codepoint": 62173
+    },
+    {
+      "name": "ember",
+      "variant": false,
+      "codepoint": 62174
+    },
+    {
+      "name": "ember-icon",
+      "variant": true,
+      "codepoint": 62175
+    },
+    {
+      "name": "emmet",
+      "variant": false,
+      "codepoint": 62176
+    },
+    {
+      "name": "enact",
+      "variant": false,
+      "codepoint": 62177
+    },
+    {
+      "name": "env",
+      "variant": false,
+      "codepoint": 62178
+    },
+    {
+      "name": "envato",
+      "variant": false,
+      "codepoint": 62179
+    },
+    {
+      "name": "envoy",
+      "variant": false,
+      "codepoint": 62180
+    },
+    {
+      "name": "envoy-icon",
+      "variant": true,
+      "codepoint": 62181
+    },
+    {
+      "name": "envoyer",
+      "variant": false,
+      "codepoint": 62182
+    },
+    {
+      "name": "epsagon",
+      "variant": false,
+      "codepoint": 62183
+    },
+    {
+      "name": "epsagon-icon",
+      "variant": true,
+      "codepoint": 62184
+    },
+    {
+      "name": "eraser",
+      "variant": false,
+      "codepoint": 62185
+    },
+    {
+      "name": "eraser-icon",
+      "variant": true,
+      "codepoint": 62186
+    },
+    {
+      "name": "erlang",
+      "variant": false,
+      "codepoint": 62187
+    },
+    {
+      "name": "erlang-icon",
+      "variant": true,
+      "codepoint": 62188
+    },
+    {
+      "name": "esbuild",
+      "variant": false,
+      "codepoint": 62189
+    },
+    {
+      "name": "esdoc",
+      "variant": false,
+      "codepoint": 62190
+    },
+    {
+      "name": "eslint",
+      "variant": false,
+      "codepoint": 62191
+    },
+    {
+      "name": "eta",
+      "variant": false,
+      "codepoint": 62192
+    },
+    {
+      "name": "eta-icon",
+      "variant": true,
+      "codepoint": 62193
+    },
+    {
+      "name": "etcd",
+      "variant": false,
+      "codepoint": 62194
+    },
+    {
+      "name": "ethereum",
+      "variant": false,
+      "codepoint": 62195
+    },
+    {
+      "name": "ethereum-color",
+      "variant": false,
+      "codepoint": 62196
+    },
+    {
+      "name": "ethers",
+      "variant": false,
+      "codepoint": 62197
+    },
+    {
+      "name": "ethnio",
+      "variant": false,
+      "codepoint": 62198
+    },
+    {
+      "name": "eventbrite",
+      "variant": false,
+      "codepoint": 62199
+    },
+    {
+      "name": "eventbrite-icon",
+      "variant": true,
+      "codepoint": 62200
+    },
+    {
+      "name": "eventsentry",
+      "variant": false,
+      "codepoint": 62201
+    },
+    {
+      "name": "evergreen",
+      "variant": false,
+      "codepoint": 62202
+    },
+    {
+      "name": "evergreen-icon",
+      "variant": true,
+      "codepoint": 62203
+    },
+    {
+      "name": "expo",
+      "variant": false,
+      "codepoint": 62204
+    },
+    {
+      "name": "expo-icon",
+      "variant": true,
+      "codepoint": 62205
+    },
+    {
+      "name": "express",
+      "variant": false,
+      "codepoint": 62206
+    },
+    {
+      "name": "fabric",
+      "variant": false,
+      "codepoint": 62207
+    },
+    {
+      "name": "fastapi",
+      "variant": false,
+      "codepoint": 62208
+    },
+    {
+      "name": "fastapi-icon",
+      "variant": true,
+      "codepoint": 62209
+    },
+    {
+      "name": "fastify",
+      "variant": false,
+      "codepoint": 62210
+    },
+    {
+      "name": "fastify-icon",
+      "variant": true,
+      "codepoint": 62211
+    },
+    {
+      "name": "fastlane",
+      "variant": false,
+      "codepoint": 62212
+    },
+    {
+      "name": "fastly",
+      "variant": false,
+      "codepoint": 62213
+    },
+    {
+      "name": "fauna",
+      "variant": false,
+      "codepoint": 62214
+    },
+    {
+      "name": "fauna-icon",
+      "variant": true,
+      "codepoint": 62215
+    },
+    {
+      "name": "feathersjs",
+      "variant": false,
+      "codepoint": 62216
+    },
+    {
+      "name": "fedora",
+      "variant": false,
+      "codepoint": 62217
+    },
+    {
+      "name": "fetch",
+      "variant": false,
+      "codepoint": 62218
+    },
+    {
+      "name": "ffmpeg",
+      "variant": false,
+      "codepoint": 62219
+    },
+    {
+      "name": "ffmpeg-icon",
+      "variant": true,
+      "codepoint": 62220
+    },
+    {
+      "name": "figma",
+      "variant": false,
+      "codepoint": 62221
+    },
+    {
+      "name": "firebase",
+      "variant": false,
+      "codepoint": 62222
+    },
+    {
+      "name": "firebase-icon",
+      "variant": true,
+      "codepoint": 62223
+    },
+    {
+      "name": "firefox",
+      "variant": false,
+      "codepoint": 62224
+    },
+    {
+      "name": "firefox-browser",
+      "variant": false,
+      "codepoint": 62225
+    },
+    {
+      "name": "fireworks",
+      "variant": false,
+      "codepoint": 62226
+    },
+    {
+      "name": "flannel",
+      "variant": false,
+      "codepoint": 62227
+    },
+    {
+      "name": "flarum",
+      "variant": false,
+      "codepoint": 62228
+    },
+    {
+      "name": "flask",
+      "variant": false,
+      "codepoint": 62229
+    },
+    {
+      "name": "flattr",
+      "variant": false,
+      "codepoint": 62230
+    },
+    {
+      "name": "flattr-icon",
+      "variant": true,
+      "codepoint": 62231
+    },
+    {
+      "name": "fleep",
+      "variant": false,
+      "codepoint": 62232
+    },
+    {
+      "name": "flickr",
+      "variant": false,
+      "codepoint": 62233
+    },
+    {
+      "name": "flickr-icon",
+      "variant": true,
+      "codepoint": 62234
+    },
+    {
+      "name": "flight",
+      "variant": false,
+      "codepoint": 62235
+    },
+    {
+      "name": "floodio",
+      "variant": false,
+      "codepoint": 62236
+    },
+    {
+      "name": "flow",
+      "variant": false,
+      "codepoint": 62237
+    },
+    {
+      "name": "flowxo",
+      "variant": false,
+      "codepoint": 62238
+    },
+    {
+      "name": "floydhub",
+      "variant": false,
+      "codepoint": 62239
+    },
+    {
+      "name": "flutter",
+      "variant": false,
+      "codepoint": 62240
+    },
+    {
+      "name": "flux",
+      "variant": false,
+      "codepoint": 62241
+    },
+    {
+      "name": "fluxxor",
+      "variant": false,
+      "codepoint": 62242
+    },
+    {
+      "name": "fly",
+      "variant": false,
+      "codepoint": 62243
+    },
+    {
+      "name": "fly-icon",
+      "variant": true,
+      "codepoint": 62244
+    },
+    {
+      "name": "fogbugz",
+      "variant": false,
+      "codepoint": 62245
+    },
+    {
+      "name": "fogbugz-icon",
+      "variant": true,
+      "codepoint": 62246
+    },
+    {
+      "name": "fomo",
+      "variant": false,
+      "codepoint": 62247
+    },
+    {
+      "name": "fomo-icon",
+      "variant": true,
+      "codepoint": 62248
+    },
+    {
+      "name": "font-awesome",
+      "variant": false,
+      "codepoint": 62249
+    },
+    {
+      "name": "forestadmin",
+      "variant": false,
+      "codepoint": 62250
+    },
+    {
+      "name": "forestadmin-icon",
+      "variant": true,
+      "codepoint": 62251
+    },
+    {
+      "name": "forever",
+      "variant": false,
+      "codepoint": 62252
+    },
+    {
+      "name": "formkeep",
+      "variant": false,
+      "codepoint": 62253
+    },
+    {
+      "name": "fortran",
+      "variant": false,
+      "codepoint": 62254
+    },
+    {
+      "name": "foundationdb",
+      "variant": false,
+      "codepoint": 62255
+    },
+    {
+      "name": "foundationdb-icon",
+      "variant": true,
+      "codepoint": 62256
+    },
+    {
+      "name": "framer",
+      "variant": false,
+      "codepoint": 62257
+    },
+    {
+      "name": "framework7",
+      "variant": false,
+      "codepoint": 62258
+    },
+    {
+      "name": "framework7-icon",
+      "variant": true,
+      "codepoint": 62259
+    },
+    {
+      "name": "freebsd",
+      "variant": false,
+      "codepoint": 62260
+    },
+    {
+      "name": "freedcamp",
+      "variant": false,
+      "codepoint": 62261
+    },
+    {
+      "name": "freedcamp-icon",
+      "variant": true,
+      "codepoint": 62262
+    },
+    {
+      "name": "fresh",
+      "variant": false,
+      "codepoint": 62263
+    },
+    {
+      "name": "frontapp",
+      "variant": false,
+      "codepoint": 62264
+    },
+    {
+      "name": "fsharp",
+      "variant": false,
+      "codepoint": 62265
+    },
+    {
+      "name": "fuchsia",
+      "variant": false,
+      "codepoint": 62266
+    },
+    {
+      "name": "galliumos",
+      "variant": false,
+      "codepoint": 62267
+    },
+    {
+      "name": "game-analytics",
+      "variant": false,
+      "codepoint": 62268
+    },
+    {
+      "name": "game-analytics-icon",
+      "variant": true,
+      "codepoint": 62269
+    },
+    {
+      "name": "gatsby",
+      "variant": false,
+      "codepoint": 62270
+    },
+    {
+      "name": "geetest",
+      "variant": false,
+      "codepoint": 62271
+    },
+    {
+      "name": "geetest-icon",
+      "variant": true,
+      "codepoint": 62272
+    },
+    {
+      "name": "getyourguide",
+      "variant": false,
+      "codepoint": 62273
+    },
+    {
+      "name": "ghost",
+      "variant": false,
+      "codepoint": 62274
+    },
+    {
+      "name": "giantswarm",
+      "variant": false,
+      "codepoint": 62275
+    },
+    {
+      "name": "gin",
+      "variant": false,
+      "codepoint": 62276
+    },
+    {
+      "name": "git",
+      "variant": false,
+      "codepoint": 62277
+    },
+    {
+      "name": "git-icon",
+      "variant": true,
+      "codepoint": 62278
+    },
+    {
+      "name": "gitboard",
+      "variant": false,
+      "codepoint": 62279
+    },
+    {
+      "name": "github",
+      "variant": false,
+      "codepoint": 62280
+    },
+    {
+      "name": "github-actions",
+      "variant": false,
+      "codepoint": 62281
+    },
+    {
+      "name": "github-copilot",
+      "variant": false,
+      "codepoint": 62282
+    },
+    {
+      "name": "github-icon",
+      "variant": true,
+      "codepoint": 62283
+    },
+    {
+      "name": "gitkraken",
+      "variant": false,
+      "codepoint": 62284
+    },
+    {
+      "name": "gitlab",
+      "variant": false,
+      "codepoint": 62285
+    },
+    {
+      "name": "gitter",
+      "variant": false,
+      "codepoint": 62286
+    },
+    {
+      "name": "glimmerjs",
+      "variant": false,
+      "codepoint": 62287
+    },
+    {
+      "name": "glint",
+      "variant": false,
+      "codepoint": 62288
+    },
+    {
+      "name": "glitch",
+      "variant": false,
+      "codepoint": 62289
+    },
+    {
+      "name": "glitch-icon",
+      "variant": true,
+      "codepoint": 62290
+    },
+    {
+      "name": "gnome",
+      "variant": false,
+      "codepoint": 62291
+    },
+    {
+      "name": "gnome-icon",
+      "variant": true,
+      "codepoint": 62292
+    },
+    {
+      "name": "gnu",
+      "variant": false,
+      "codepoint": 62293
+    },
+    {
+      "name": "gnu-net",
+      "variant": false,
+      "codepoint": 62294
+    },
+    {
+      "name": "gnupg",
+      "variant": false,
+      "codepoint": 62295
+    },
+    {
+      "name": "gnupg-icon",
+      "variant": true,
+      "codepoint": 62296
+    },
+    {
+      "name": "go",
+      "variant": false,
+      "codepoint": 62297
+    },
+    {
+      "name": "gocd",
+      "variant": false,
+      "codepoint": 62298
+    },
+    {
+      "name": "godot",
+      "variant": false,
+      "codepoint": 62299
+    },
+    {
+      "name": "godot-icon",
+      "variant": true,
+      "codepoint": 62300
+    },
+    {
+      "name": "gohorse",
+      "variant": false,
+      "codepoint": 62301
+    },
+    {
+      "name": "goland",
+      "variant": false,
+      "codepoint": 62302
+    },
+    {
+      "name": "google",
+      "variant": false,
+      "codepoint": 62303
+    },
+    {
+      "name": "google-admob",
+      "variant": false,
+      "codepoint": 62304
+    },
+    {
+      "name": "google-ads",
+      "variant": false,
+      "codepoint": 62305
+    },
+    {
+      "name": "google-adsense",
+      "variant": false,
+      "codepoint": 62306
+    },
+    {
+      "name": "google-analytics",
+      "variant": false,
+      "codepoint": 62307
+    },
+    {
+      "name": "google-bard",
+      "variant": false,
+      "codepoint": 62308
+    },
+    {
+      "name": "google-bard-icon",
+      "variant": true,
+      "codepoint": 62309
+    },
+    {
+      "name": "google-calendar",
+      "variant": false,
+      "codepoint": 62310
+    },
+    {
+      "name": "google-cloud",
+      "variant": false,
+      "codepoint": 62311
+    },
+    {
+      "name": "google-cloud-functions",
+      "variant": false,
+      "codepoint": 62312
+    },
+    {
+      "name": "google-cloud-run",
+      "variant": false,
+      "codepoint": 62313
+    },
+    {
+      "name": "google-data-studio",
+      "variant": false,
+      "codepoint": 62314
+    },
+    {
+      "name": "google-developers",
+      "variant": false,
+      "codepoint": 62315
+    },
+    {
+      "name": "google-domains",
+      "variant": false,
+      "codepoint": 62316
+    },
+    {
+      "name": "google-domains-icon",
+      "variant": true,
+      "codepoint": 62317
+    },
+    {
+      "name": "google-drive",
+      "variant": false,
+      "codepoint": 62318
+    },
+    {
+      "name": "google-fit",
+      "variant": false,
+      "codepoint": 62319
+    },
+    {
+      "name": "google-gemini",
+      "variant": false,
+      "codepoint": 62320
+    },
+    {
+      "name": "google-gmail",
+      "variant": false,
+      "codepoint": 62321
+    },
+    {
+      "name": "google-home",
+      "variant": false,
+      "codepoint": 62322
+    },
+    {
+      "name": "google-icon",
+      "variant": true,
+      "codepoint": 62323
+    },
+    {
+      "name": "google-palm",
+      "variant": false,
+      "codepoint": 62324
+    },
+    {
+      "name": "google-pay",
+      "variant": false,
+      "codepoint": 62325
+    },
+    {
+      "name": "google-photos",
+      "variant": false,
+      "codepoint": 62326
+    },
+    {
+      "name": "google-play",
+      "variant": false,
+      "codepoint": 62327
+    },
+    {
+      "name": "google-play-console",
+      "variant": false,
+      "codepoint": 62328
+    },
+    {
+      "name": "google-play-console-icon",
+      "variant": true,
+      "codepoint": 62329
+    },
+    {
+      "name": "google-workspace",
+      "variant": false,
+      "codepoint": 62330
+    },
+    {
+      "name": "gopher",
+      "variant": false,
+      "codepoint": 62331
+    },
+    {
+      "name": "gradio",
+      "variant": false,
+      "codepoint": 62332
+    },
+    {
+      "name": "gradio-icon",
+      "variant": true,
+      "codepoint": 62333
+    },
+    {
+      "name": "gradle",
+      "variant": false,
+      "codepoint": 62334
+    },
+    {
+      "name": "grafana",
+      "variant": false,
+      "codepoint": 62335
+    },
+    {
+      "name": "grails",
+      "variant": false,
+      "codepoint": 62336
+    },
+    {
+      "name": "grammarly",
+      "variant": false,
+      "codepoint": 62337
+    },
+    {
+      "name": "grammarly-icon",
+      "variant": true,
+      "codepoint": 62338
+    },
+    {
+      "name": "graphene",
+      "variant": false,
+      "codepoint": 62339
+    },
+    {
+      "name": "graphql",
+      "variant": false,
+      "codepoint": 62340
+    },
+    {
+      "name": "grav",
+      "variant": false,
+      "codepoint": 62341
+    },
+    {
+      "name": "gravatar",
+      "variant": false,
+      "codepoint": 62342
+    },
+    {
+      "name": "gravatar-icon",
+      "variant": true,
+      "codepoint": 62343
+    },
+    {
+      "name": "graylog",
+      "variant": false,
+      "codepoint": 62344
+    },
+    {
+      "name": "graylog-icon",
+      "variant": true,
+      "codepoint": 62345
+    },
+    {
+      "name": "greensock",
+      "variant": false,
+      "codepoint": 62346
+    },
+    {
+      "name": "greensock-icon",
+      "variant": true,
+      "codepoint": 62347
+    },
+    {
+      "name": "gridsome",
+      "variant": false,
+      "codepoint": 62348
+    },
+    {
+      "name": "gridsome-icon",
+      "variant": true,
+      "codepoint": 62349
+    },
+    {
+      "name": "grommet",
+      "variant": false,
+      "codepoint": 62350
+    },
+    {
+      "name": "groovehq",
+      "variant": false,
+      "codepoint": 62351
+    },
+    {
+      "name": "groq",
+      "variant": false,
+      "codepoint": 62352
+    },
+    {
+      "name": "grove",
+      "variant": false,
+      "codepoint": 62353
+    },
+    {
+      "name": "growth-book",
+      "variant": false,
+      "codepoint": 62354
+    },
+    {
+      "name": "growth-book-icon",
+      "variant": true,
+      "codepoint": 62355
+    },
+    {
+      "name": "grpc",
+      "variant": false,
+      "codepoint": 62356
+    },
+    {
+      "name": "grunt",
+      "variant": false,
+      "codepoint": 62357
+    },
+    {
+      "name": "gulp",
+      "variant": false,
+      "codepoint": 62358
+    },
+    {
+      "name": "gunicorn",
+      "variant": false,
+      "codepoint": 62359
+    },
+    {
+      "name": "gunjs",
+      "variant": false,
+      "codepoint": 62360
+    },
+    {
+      "name": "gusto",
+      "variant": false,
+      "codepoint": 62361
+    },
+    {
+      "name": "gwt",
+      "variant": false,
+      "codepoint": 62362
+    },
+    {
+      "name": "hack",
+      "variant": false,
+      "codepoint": 62363
+    },
+    {
+      "name": "hacker-one",
+      "variant": false,
+      "codepoint": 62364
+    },
+    {
+      "name": "hadoop",
+      "variant": false,
+      "codepoint": 62365
+    },
+    {
+      "name": "haiku",
+      "variant": false,
+      "codepoint": 62366
+    },
+    {
+      "name": "haiku-icon",
+      "variant": true,
+      "codepoint": 62367
+    },
+    {
+      "name": "haml",
+      "variant": false,
+      "codepoint": 62368
+    },
+    {
+      "name": "handlebars",
+      "variant": false,
+      "codepoint": 62369
+    },
+    {
+      "name": "hapi",
+      "variant": false,
+      "codepoint": 62370
+    },
+    {
+      "name": "hardhat",
+      "variant": false,
+      "codepoint": 62371
+    },
+    {
+      "name": "hardhat-icon",
+      "variant": true,
+      "codepoint": 62372
+    },
+    {
+      "name": "harness",
+      "variant": false,
+      "codepoint": 62373
+    },
+    {
+      "name": "harness-icon",
+      "variant": true,
+      "codepoint": 62374
+    },
+    {
+      "name": "hashicorp",
+      "variant": false,
+      "codepoint": 62375
+    },
+    {
+      "name": "hashicorp-icon",
+      "variant": true,
+      "codepoint": 62376
+    },
+    {
+      "name": "hashnode",
+      "variant": false,
+      "codepoint": 62377
+    },
+    {
+      "name": "hashnode-icon",
+      "variant": true,
+      "codepoint": 62378
+    },
+    {
+      "name": "haskell",
+      "variant": false,
+      "codepoint": 62379
+    },
+    {
+      "name": "haskell-icon",
+      "variant": true,
+      "codepoint": 62380
+    },
+    {
+      "name": "hasura",
+      "variant": false,
+      "codepoint": 62381
+    },
+    {
+      "name": "hasura-icon",
+      "variant": true,
+      "codepoint": 62382
+    },
+    {
+      "name": "haxl",
+      "variant": false,
+      "codepoint": 62383
+    },
+    {
+      "name": "hbase",
+      "variant": false,
+      "codepoint": 62384
+    },
+    {
+      "name": "hcaptcha",
+      "variant": false,
+      "codepoint": 62385
+    },
+    {
+      "name": "hcaptcha-icon",
+      "variant": true,
+      "codepoint": 62386
+    },
+    {
+      "name": "headlessui",
+      "variant": false,
+      "codepoint": 62387
+    },
+    {
+      "name": "headlessui-icon",
+      "variant": true,
+      "codepoint": 62388
+    },
+    {
+      "name": "heap",
+      "variant": false,
+      "codepoint": 62389
+    },
+    {
+      "name": "heap-icon",
+      "variant": true,
+      "codepoint": 62390
+    },
+    {
+      "name": "helm",
+      "variant": false,
+      "codepoint": 62391
+    },
+    {
+      "name": "helpscout",
+      "variant": false,
+      "codepoint": 62392
+    },
+    {
+      "name": "helpscout-icon",
+      "variant": true,
+      "codepoint": 62393
+    },
+    {
+      "name": "hermes",
+      "variant": false,
+      "codepoint": 62394
+    },
+    {
+      "name": "heroku",
+      "variant": false,
+      "codepoint": 62395
+    },
+    {
+      "name": "heroku-icon",
+      "variant": true,
+      "codepoint": 62396
+    },
+    {
+      "name": "heroku-redis",
+      "variant": false,
+      "codepoint": 62397
+    },
+    {
+      "name": "hexo",
+      "variant": false,
+      "codepoint": 62398
+    },
+    {
+      "name": "hhvm",
+      "variant": false,
+      "codepoint": 62399
+    },
+    {
+      "name": "hibernate",
+      "variant": false,
+      "codepoint": 62400
+    },
+    {
+      "name": "highcharts",
+      "variant": false,
+      "codepoint": 62401
+    },
+    {
+      "name": "hipercard",
+      "variant": false,
+      "codepoint": 62402
+    },
+    {
+      "name": "homebrew",
+      "variant": false,
+      "codepoint": 62403
+    },
+    {
+      "name": "hono",
+      "variant": false,
+      "codepoint": 62404
+    },
+    {
+      "name": "hookstate",
+      "variant": false,
+      "codepoint": 62405
+    },
+    {
+      "name": "hootsuite",
+      "variant": false,
+      "codepoint": 62406
+    },
+    {
+      "name": "hootsuite-icon",
+      "variant": true,
+      "codepoint": 62407
+    },
+    {
+      "name": "hosted-graphite",
+      "variant": false,
+      "codepoint": 62408
+    },
+    {
+      "name": "hotjar",
+      "variant": false,
+      "codepoint": 62409
+    },
+    {
+      "name": "hotjar-icon",
+      "variant": true,
+      "codepoint": 62410
+    },
+    {
+      "name": "houndci",
+      "variant": false,
+      "codepoint": 62411
+    },
+    {
+      "name": "html-5",
+      "variant": false,
+      "codepoint": 62412
+    },
+    {
+      "name": "html5-boilerplate",
+      "variant": false,
+      "codepoint": 62413
+    },
+    {
+      "name": "httpie",
+      "variant": false,
+      "codepoint": 62414
+    },
+    {
+      "name": "httpie-icon",
+      "variant": true,
+      "codepoint": 62415
+    },
+    {
+      "name": "hubspot",
+      "variant": false,
+      "codepoint": 62416
+    },
+    {
+      "name": "hugging-face",
+      "variant": false,
+      "codepoint": 62417
+    },
+    {
+      "name": "hugging-face-icon",
+      "variant": true,
+      "codepoint": 62418
+    },
+    {
+      "name": "huggy",
+      "variant": false,
+      "codepoint": 62419
+    },
+    {
+      "name": "hugo",
+      "variant": false,
+      "codepoint": 62420
+    },
+    {
+      "name": "humongous",
+      "variant": false,
+      "codepoint": 62421
+    },
+    {
+      "name": "hyper",
+      "variant": false,
+      "codepoint": 62422
+    },
+    {
+      "name": "hyperapp",
+      "variant": false,
+      "codepoint": 62423
+    },
+    {
+      "name": "ibm",
+      "variant": false,
+      "codepoint": 62424
+    },
+    {
+      "name": "ieee",
+      "variant": false,
+      "codepoint": 62425
+    },
+    {
+      "name": "ifttt",
+      "variant": false,
+      "codepoint": 62426
+    },
+    {
+      "name": "imba",
+      "variant": false,
+      "codepoint": 62427
+    },
+    {
+      "name": "imba-icon",
+      "variant": true,
+      "codepoint": 62428
+    },
+    {
+      "name": "immer",
+      "variant": false,
+      "codepoint": 62429
+    },
+    {
+      "name": "immer-icon",
+      "variant": true,
+      "codepoint": 62430
+    },
+    {
+      "name": "immutable",
+      "variant": false,
+      "codepoint": 62431
+    },
+    {
+      "name": "impala",
+      "variant": false,
+      "codepoint": 62432
+    },
+    {
+      "name": "importio",
+      "variant": false,
+      "codepoint": 62433
+    },
+    {
+      "name": "incident",
+      "variant": false,
+      "codepoint": 62434
+    },
+    {
+      "name": "incident-icon",
+      "variant": true,
+      "codepoint": 62435
+    },
+    {
+      "name": "infer",
+      "variant": false,
+      "codepoint": 62436
+    },
+    {
+      "name": "inferno",
+      "variant": false,
+      "codepoint": 62437
+    },
+    {
+      "name": "influxdb",
+      "variant": false,
+      "codepoint": 62438
+    },
+    {
+      "name": "influxdb-icon",
+      "variant": true,
+      "codepoint": 62439
+    },
+    {
+      "name": "insomnia",
+      "variant": false,
+      "codepoint": 62440
+    },
+    {
+      "name": "intel",
+      "variant": false,
+      "codepoint": 62441
+    },
+    {
+      "name": "intellij-idea",
+      "variant": false,
+      "codepoint": 62442
+    },
+    {
+      "name": "intercom",
+      "variant": false,
+      "codepoint": 62443
+    },
+    {
+      "name": "intercom-icon",
+      "variant": true,
+      "codepoint": 62444
+    },
+    {
+      "name": "internetexplorer",
+      "variant": false,
+      "codepoint": 62445
+    },
+    {
+      "name": "ionic",
+      "variant": false,
+      "codepoint": 62446
+    },
+    {
+      "name": "ionic-icon",
+      "variant": true,
+      "codepoint": 62447
+    },
+    {
+      "name": "ios",
+      "variant": false,
+      "codepoint": 62448
+    },
+    {
+      "name": "iron",
+      "variant": false,
+      "codepoint": 62449
+    },
+    {
+      "name": "iron-icon",
+      "variant": true,
+      "codepoint": 62450
+    },
+    {
+      "name": "itsalive",
+      "variant": false,
+      "codepoint": 62451
+    },
+    {
+      "name": "itsalive-icon",
+      "variant": true,
+      "codepoint": 62452
+    },
+    {
+      "name": "jade",
+      "variant": false,
+      "codepoint": 62453
+    },
+    {
+      "name": "jamstack",
+      "variant": false,
+      "codepoint": 62454
+    },
+    {
+      "name": "jamstack-icon",
+      "variant": true,
+      "codepoint": 62455
+    },
+    {
+      "name": "jasmine",
+      "variant": false,
+      "codepoint": 62456
+    },
+    {
+      "name": "java",
+      "variant": false,
+      "codepoint": 62457
+    },
+    {
+      "name": "javascript",
+      "variant": false,
+      "codepoint": 62458
+    },
+    {
+      "name": "jcb",
+      "variant": false,
+      "codepoint": 62459
+    },
+    {
+      "name": "jekyll",
+      "variant": false,
+      "codepoint": 62460
+    },
+    {
+      "name": "jenkins",
+      "variant": false,
+      "codepoint": 62461
+    },
+    {
+      "name": "jest",
+      "variant": false,
+      "codepoint": 62462
+    },
+    {
+      "name": "jetbrains",
+      "variant": false,
+      "codepoint": 62463
+    },
+    {
+      "name": "jetbrains-icon",
+      "variant": true,
+      "codepoint": 62464
+    },
+    {
+      "name": "jfrog",
+      "variant": false,
+      "codepoint": 62465
+    },
+    {
+      "name": "jhipster",
+      "variant": false,
+      "codepoint": 62466
+    },
+    {
+      "name": "jhipster-icon",
+      "variant": true,
+      "codepoint": 62467
+    },
+    {
+      "name": "jira",
+      "variant": false,
+      "codepoint": 62468
+    },
+    {
+      "name": "joomla",
+      "variant": false,
+      "codepoint": 62469
+    },
+    {
+      "name": "jotai",
+      "variant": false,
+      "codepoint": 62470
+    },
+    {
+      "name": "jquery",
+      "variant": false,
+      "codepoint": 62471
+    },
+    {
+      "name": "jruby",
+      "variant": false,
+      "codepoint": 62472
+    },
+    {
+      "name": "jsdelivr",
+      "variant": false,
+      "codepoint": 62473
+    },
+    {
+      "name": "jsdom",
+      "variant": false,
+      "codepoint": 62474
+    },
+    {
+      "name": "jsfiddle",
+      "variant": false,
+      "codepoint": 62475
+    },
+    {
+      "name": "json",
+      "variant": false,
+      "codepoint": 62476
+    },
+    {
+      "name": "json-ld",
+      "variant": false,
+      "codepoint": 62477
+    },
+    {
+      "name": "jspm",
+      "variant": false,
+      "codepoint": 62478
+    },
+    {
+      "name": "jss",
+      "variant": false,
+      "codepoint": 62479
+    },
+    {
+      "name": "juju",
+      "variant": false,
+      "codepoint": 62480
+    },
+    {
+      "name": "julia",
+      "variant": false,
+      "codepoint": 62481
+    },
+    {
+      "name": "jupyter",
+      "variant": false,
+      "codepoint": 62482
+    },
+    {
+      "name": "jwt",
+      "variant": false,
+      "codepoint": 62483
+    },
+    {
+      "name": "jwt-icon",
+      "variant": true,
+      "codepoint": 62484
+    },
+    {
+      "name": "kafka",
+      "variant": false,
+      "codepoint": 62485
+    },
+    {
+      "name": "kafka-icon",
+      "variant": true,
+      "codepoint": 62486
+    },
+    {
+      "name": "kaios",
+      "variant": false,
+      "codepoint": 62487
+    },
+    {
+      "name": "kallithea",
+      "variant": false,
+      "codepoint": 62488
+    },
+    {
+      "name": "karma",
+      "variant": false,
+      "codepoint": 62489
+    },
+    {
+      "name": "katalon",
+      "variant": false,
+      "codepoint": 62490
+    },
+    {
+      "name": "katalon-icon",
+      "variant": true,
+      "codepoint": 62491
+    },
+    {
+      "name": "kde",
+      "variant": false,
+      "codepoint": 62492
+    },
+    {
+      "name": "keen",
+      "variant": false,
+      "codepoint": 62493
+    },
+    {
+      "name": "kemal",
+      "variant": false,
+      "codepoint": 62494
+    },
+    {
+      "name": "keycdn",
+      "variant": false,
+      "codepoint": 62495
+    },
+    {
+      "name": "keycdn-icon",
+      "variant": true,
+      "codepoint": 62496
+    },
+    {
+      "name": "keydb",
+      "variant": false,
+      "codepoint": 62497
+    },
+    {
+      "name": "keydb-icon",
+      "variant": true,
+      "codepoint": 62498
+    },
+    {
+      "name": "keystonejs",
+      "variant": false,
+      "codepoint": 62499
+    },
+    {
+      "name": "khan_academy",
+      "variant": false,
+      "codepoint": 62500
+    },
+    {
+      "name": "khan_academy-icon",
+      "variant": true,
+      "codepoint": 62501
+    },
+    {
+      "name": "kibana",
+      "variant": false,
+      "codepoint": 62502
+    },
+    {
+      "name": "kickstarter",
+      "variant": false,
+      "codepoint": 62503
+    },
+    {
+      "name": "kickstarter-icon",
+      "variant": true,
+      "codepoint": 62504
+    },
+    {
+      "name": "kirby",
+      "variant": false,
+      "codepoint": 62505
+    },
+    {
+      "name": "kirby-icon",
+      "variant": true,
+      "codepoint": 62506
+    },
+    {
+      "name": "knex",
+      "variant": false,
+      "codepoint": 62507
+    },
+    {
+      "name": "knockout",
+      "variant": false,
+      "codepoint": 62508
+    },
+    {
+      "name": "koa",
+      "variant": false,
+      "codepoint": 62509
+    },
+    {
+      "name": "kong",
+      "variant": false,
+      "codepoint": 62510
+    },
+    {
+      "name": "kong-icon",
+      "variant": true,
+      "codepoint": 62511
+    },
+    {
+      "name": "kops",
+      "variant": false,
+      "codepoint": 62512
+    },
+    {
+      "name": "kotlin",
+      "variant": false,
+      "codepoint": 62513
+    },
+    {
+      "name": "kotlin-icon",
+      "variant": true,
+      "codepoint": 62514
+    },
+    {
+      "name": "krakenjs",
+      "variant": false,
+      "codepoint": 62515
+    },
+    {
+      "name": "ktor",
+      "variant": false,
+      "codepoint": 62516
+    },
+    {
+      "name": "ktor-icon",
+      "variant": true,
+      "codepoint": 62517
+    },
+    {
+      "name": "kubernetes",
+      "variant": false,
+      "codepoint": 62518
+    },
+    {
+      "name": "kustomer",
+      "variant": false,
+      "codepoint": 62519
+    },
+    {
+      "name": "langchain",
+      "variant": false,
+      "codepoint": 62520
+    },
+    {
+      "name": "langgraph",
+      "variant": false,
+      "codepoint": 62521
+    },
+    {
+      "name": "langsmith",
+      "variant": false,
+      "codepoint": 62522
+    },
+    {
+      "name": "languagetool",
+      "variant": false,
+      "codepoint": 62523
+    },
+    {
+      "name": "laravel",
+      "variant": false,
+      "codepoint": 62524
+    },
+    {
+      "name": "lastfm",
+      "variant": false,
+      "codepoint": 62525
+    },
+    {
+      "name": "launchdarkly",
+      "variant": false,
+      "codepoint": 62526
+    },
+    {
+      "name": "launchdarkly-icon",
+      "variant": true,
+      "codepoint": 62527
+    },
+    {
+      "name": "launchrock",
+      "variant": false,
+      "codepoint": 62528
+    },
+    {
+      "name": "leaflet",
+      "variant": false,
+      "codepoint": 62529
+    },
+    {
+      "name": "leankit",
+      "variant": false,
+      "codepoint": 62530
+    },
+    {
+      "name": "leankit-icon",
+      "variant": true,
+      "codepoint": 62531
+    },
+    {
+      "name": "lerna",
+      "variant": false,
+      "codepoint": 62532
+    },
+    {
+      "name": "less",
+      "variant": false,
+      "codepoint": 62533
+    },
+    {
+      "name": "lets-cloud",
+      "variant": false,
+      "codepoint": 62534
+    },
+    {
+      "name": "letsencrypt",
+      "variant": false,
+      "codepoint": 62535
+    },
+    {
+      "name": "lexical",
+      "variant": false,
+      "codepoint": 62536
+    },
+    {
+      "name": "lexical-icon",
+      "variant": true,
+      "codepoint": 62537
+    },
+    {
+      "name": "liftweb",
+      "variant": false,
+      "codepoint": 62538
+    },
+    {
+      "name": "lighthouse",
+      "variant": false,
+      "codepoint": 62539
+    },
+    {
+      "name": "lightstep",
+      "variant": false,
+      "codepoint": 62540
+    },
+    {
+      "name": "lightstep-icon",
+      "variant": true,
+      "codepoint": 62541
+    },
+    {
+      "name": "linear",
+      "variant": false,
+      "codepoint": 62542
+    },
+    {
+      "name": "linear-icon",
+      "variant": true,
+      "codepoint": 62543
+    },
+    {
+      "name": "linkerd",
+      "variant": false,
+      "codepoint": 62544
+    },
+    {
+      "name": "linode",
+      "variant": false,
+      "codepoint": 62545
+    },
+    {
+      "name": "linux-mint",
+      "variant": false,
+      "codepoint": 62546
+    },
+    {
+      "name": "linux-tux",
+      "variant": false,
+      "codepoint": 62547
+    },
+    {
+      "name": "lit",
+      "variant": false,
+      "codepoint": 62548
+    },
+    {
+      "name": "lit-icon",
+      "variant": true,
+      "codepoint": 62549
+    },
+    {
+      "name": "litmus",
+      "variant": false,
+      "codepoint": 62550
+    },
+    {
+      "name": "loader",
+      "variant": false,
+      "codepoint": 62551
+    },
+    {
+      "name": "lodash",
+      "variant": false,
+      "codepoint": 62552
+    },
+    {
+      "name": "logentries",
+      "variant": false,
+      "codepoint": 62553
+    },
+    {
+      "name": "logstash",
+      "variant": false,
+      "codepoint": 62554
+    },
+    {
+      "name": "lookback",
+      "variant": false,
+      "codepoint": 62555
+    },
+    {
+      "name": "looker",
+      "variant": false,
+      "codepoint": 62556
+    },
+    {
+      "name": "looker-icon",
+      "variant": true,
+      "codepoint": 62557
+    },
+    {
+      "name": "loopback",
+      "variant": false,
+      "codepoint": 62558
+    },
+    {
+      "name": "loopback-icon",
+      "variant": true,
+      "codepoint": 62559
+    },
+    {
+      "name": "losant",
+      "variant": false,
+      "codepoint": 62560
+    },
+    {
+      "name": "lua",
+      "variant": false,
+      "codepoint": 62561
+    },
+    {
+      "name": "lucene",
+      "variant": false,
+      "codepoint": 62562
+    },
+    {
+      "name": "lucene-net",
+      "variant": false,
+      "codepoint": 62563
+    },
+    {
+      "name": "lumen",
+      "variant": false,
+      "codepoint": 62564
+    },
+    {
+      "name": "maestro",
+      "variant": false,
+      "codepoint": 62566
+    },
+    {
+      "name": "mageia",
+      "variant": false,
+      "codepoint": 62567
+    },
+    {
+      "name": "mailchimp",
+      "variant": false,
+      "codepoint": 62568
+    },
+    {
+      "name": "mailchimp-icon",
+      "variant": true,
+      "codepoint": 62569
+    },
+    {
+      "name": "maildeveloper",
+      "variant": false,
+      "codepoint": 62570
+    },
+    {
+      "name": "mailgun",
+      "variant": false,
+      "codepoint": 62571
+    },
+    {
+      "name": "mailgun-icon",
+      "variant": true,
+      "codepoint": 62572
+    },
+    {
+      "name": "mailjet",
+      "variant": false,
+      "codepoint": 62573
+    },
+    {
+      "name": "mailjet-icon",
+      "variant": true,
+      "codepoint": 62574
+    },
+    {
+      "name": "malinajs",
+      "variant": false,
+      "codepoint": 62575
+    },
+    {
+      "name": "manjaro",
+      "variant": false,
+      "codepoint": 62576
+    },
+    {
+      "name": "mantine",
+      "variant": false,
+      "codepoint": 62577
+    },
+    {
+      "name": "mantine-icon",
+      "variant": true,
+      "codepoint": 62578
+    },
+    {
+      "name": "mapbox",
+      "variant": false,
+      "codepoint": 62579
+    },
+    {
+      "name": "mapbox-icon",
+      "variant": true,
+      "codepoint": 62580
+    },
+    {
+      "name": "maps-me",
+      "variant": false,
+      "codepoint": 62581
+    },
+    {
+      "name": "mapzen",
+      "variant": false,
+      "codepoint": 62582
+    },
+    {
+      "name": "mapzen-icon",
+      "variant": true,
+      "codepoint": 62583
+    },
+    {
+      "name": "mariadb",
+      "variant": false,
+      "codepoint": 62584
+    },
+    {
+      "name": "mariadb-icon",
+      "variant": true,
+      "codepoint": 62585
+    },
+    {
+      "name": "marionette",
+      "variant": false,
+      "codepoint": 62586
+    },
+    {
+      "name": "markdown",
+      "variant": false,
+      "codepoint": 62587
+    },
+    {
+      "name": "marko",
+      "variant": false,
+      "codepoint": 62588
+    },
+    {
+      "name": "marvel",
+      "variant": false,
+      "codepoint": 62589
+    },
+    {
+      "name": "mastercard",
+      "variant": false,
+      "codepoint": 62590
+    },
+    {
+      "name": "mastodon",
+      "variant": false,
+      "codepoint": 62591
+    },
+    {
+      "name": "material-ui",
+      "variant": false,
+      "codepoint": 62592
+    },
+    {
+      "name": "materializecss",
+      "variant": false,
+      "codepoint": 62593
+    },
+    {
+      "name": "matomo",
+      "variant": false,
+      "codepoint": 62594
+    },
+    {
+      "name": "matomo-icon",
+      "variant": true,
+      "codepoint": 62595
+    },
+    {
+      "name": "matter",
+      "variant": false,
+      "codepoint": 62596
+    },
+    {
+      "name": "matter-icon",
+      "variant": true,
+      "codepoint": 62597
+    },
+    {
+      "name": "mattermost",
+      "variant": false,
+      "codepoint": 62598
+    },
+    {
+      "name": "mattermost-icon",
+      "variant": true,
+      "codepoint": 62599
+    },
+    {
+      "name": "mautic",
+      "variant": false,
+      "codepoint": 62600
+    },
+    {
+      "name": "mautic-icon",
+      "variant": true,
+      "codepoint": 62601
+    },
+    {
+      "name": "maven",
+      "variant": false,
+      "codepoint": 62602
+    },
+    {
+      "name": "mdn",
+      "variant": false,
+      "codepoint": 62603
+    },
+    {
+      "name": "mdx",
+      "variant": false,
+      "codepoint": 62604
+    },
+    {
+      "name": "medium",
+      "variant": false,
+      "codepoint": 62605
+    },
+    {
+      "name": "medium-icon",
+      "variant": true,
+      "codepoint": 62606
+    },
+    {
+      "name": "medusa",
+      "variant": false,
+      "codepoint": 62607
+    },
+    {
+      "name": "medusa-icon",
+      "variant": true,
+      "codepoint": 62608
+    },
+    {
+      "name": "meilisearch",
+      "variant": false,
+      "codepoint": 62609
+    },
+    {
+      "name": "memcached",
+      "variant": false,
+      "codepoint": 62610
+    },
+    {
+      "name": "mention",
+      "variant": false,
+      "codepoint": 62611
+    },
+    {
+      "name": "mercurial",
+      "variant": false,
+      "codepoint": 62612
+    },
+    {
+      "name": "mesos",
+      "variant": false,
+      "codepoint": 62613
+    },
+    {
+      "name": "messenger",
+      "variant": false,
+      "codepoint": 62614
+    },
+    {
+      "name": "meta-icon",
+      "variant": true,
+      "codepoint": 62615
+    },
+    {
+      "name": "metabase",
+      "variant": false,
+      "codepoint": 62616
+    },
+    {
+      "name": "meteor",
+      "variant": false,
+      "codepoint": 62617
+    },
+    {
+      "name": "meteor-icon",
+      "variant": true,
+      "codepoint": 62618
+    },
+    {
+      "name": "micro",
+      "variant": false,
+      "codepoint": 62619
+    },
+    {
+      "name": "micro-icon",
+      "variant": true,
+      "codepoint": 62620
+    },
+    {
+      "name": "micro-python",
+      "variant": false,
+      "codepoint": 62621
+    },
+    {
+      "name": "microcosm",
+      "variant": false,
+      "codepoint": 62622
+    },
+    {
+      "name": "micron",
+      "variant": false,
+      "codepoint": 62623
+    },
+    {
+      "name": "micron-icon",
+      "variant": true,
+      "codepoint": 62624
+    },
+    {
+      "name": "microsoft",
+      "variant": false,
+      "codepoint": 62625
+    },
+    {
+      "name": "microsoft-azure",
+      "variant": false,
+      "codepoint": 62626
+    },
+    {
+      "name": "microsoft-edge",
+      "variant": false,
+      "codepoint": 62627
+    },
+    {
+      "name": "microsoft-icon",
+      "variant": true,
+      "codepoint": 62628
+    },
+    {
+      "name": "microsoft-onedrive",
+      "variant": false,
+      "codepoint": 62629
+    },
+    {
+      "name": "microsoft-teams",
+      "variant": false,
+      "codepoint": 62630
+    },
+    {
+      "name": "microsoft-windows",
+      "variant": false,
+      "codepoint": 62631
+    },
+    {
+      "name": "microsoft-windows-icon",
+      "variant": true,
+      "codepoint": 62632
+    },
+    {
+      "name": "mida",
+      "variant": false,
+      "codepoint": 62633
+    },
+    {
+      "name": "mida-icon",
+      "variant": true,
+      "codepoint": 62634
+    },
+    {
+      "name": "middleman",
+      "variant": false,
+      "codepoint": 62635
+    },
+    {
+      "name": "midjourney",
+      "variant": false,
+      "codepoint": 62636
+    },
+    {
+      "name": "milligram",
+      "variant": false,
+      "codepoint": 62637
+    },
+    {
+      "name": "million",
+      "variant": false,
+      "codepoint": 62638
+    },
+    {
+      "name": "million-icon",
+      "variant": true,
+      "codepoint": 62639
+    },
+    {
+      "name": "milvus",
+      "variant": false,
+      "codepoint": 62640
+    },
+    {
+      "name": "milvus-icon",
+      "variant": true,
+      "codepoint": 62641
+    },
+    {
+      "name": "mindsdb",
+      "variant": false,
+      "codepoint": 62642
+    },
+    {
+      "name": "mindsdb-icon",
+      "variant": true,
+      "codepoint": 62643
+    },
+    {
+      "name": "mint-lang",
+      "variant": false,
+      "codepoint": 62644
+    },
+    {
+      "name": "mist",
+      "variant": false,
+      "codepoint": 62645
+    },
+    {
+      "name": "mistral-ai",
+      "variant": false,
+      "codepoint": 62646
+    },
+    {
+      "name": "mistral-ai-icon",
+      "variant": true,
+      "codepoint": 62647
+    },
+    {
+      "name": "mithril",
+      "variant": false,
+      "codepoint": 62648
+    },
+    {
+      "name": "mixmax",
+      "variant": false,
+      "codepoint": 62649
+    },
+    {
+      "name": "mixpanel",
+      "variant": false,
+      "codepoint": 62650
+    },
+    {
+      "name": "mlab",
+      "variant": false,
+      "codepoint": 62651
+    },
+    {
+      "name": "mobx",
+      "variant": false,
+      "codepoint": 62652
+    },
+    {
+      "name": "mocha",
+      "variant": false,
+      "codepoint": 62653
+    },
+    {
+      "name": "mockflow",
+      "variant": false,
+      "codepoint": 62654
+    },
+    {
+      "name": "mockflow-icon",
+      "variant": true,
+      "codepoint": 62655
+    },
+    {
+      "name": "modernizr",
+      "variant": false,
+      "codepoint": 62656
+    },
+    {
+      "name": "modx",
+      "variant": false,
+      "codepoint": 62657
+    },
+    {
+      "name": "modx-icon",
+      "variant": true,
+      "codepoint": 62658
+    },
+    {
+      "name": "momentjs",
+      "variant": false,
+      "codepoint": 62659
+    },
+    {
+      "name": "monday",
+      "variant": false,
+      "codepoint": 62660
+    },
+    {
+      "name": "monday-icon",
+      "variant": true,
+      "codepoint": 62661
+    },
+    {
+      "name": "monero",
+      "variant": false,
+      "codepoint": 62662
+    },
+    {
+      "name": "mongodb",
+      "variant": false,
+      "codepoint": 62663
+    },
+    {
+      "name": "mongodb-icon",
+      "variant": true,
+      "codepoint": 62664
+    },
+    {
+      "name": "mono",
+      "variant": false,
+      "codepoint": 62665
+    },
+    {
+      "name": "mootools",
+      "variant": false,
+      "codepoint": 62666
+    },
+    {
+      "name": "morpheus",
+      "variant": false,
+      "codepoint": 62667
+    },
+    {
+      "name": "morpheus-icon",
+      "variant": true,
+      "codepoint": 62668
+    },
+    {
+      "name": "mozilla",
+      "variant": false,
+      "codepoint": 62669
+    },
+    {
+      "name": "mparticle",
+      "variant": false,
+      "codepoint": 62670
+    },
+    {
+      "name": "mparticle-icon",
+      "variant": true,
+      "codepoint": 62671
+    },
+    {
+      "name": "msw",
+      "variant": false,
+      "codepoint": 62672
+    },
+    {
+      "name": "multipass",
+      "variant": false,
+      "codepoint": 62673
+    },
+    {
+      "name": "mysql",
+      "variant": false,
+      "codepoint": 62674
+    },
+    {
+      "name": "mysql-icon",
+      "variant": true,
+      "codepoint": 62675
+    },
+    {
+      "name": "naiveui",
+      "variant": false,
+      "codepoint": 62676
+    },
+    {
+      "name": "namecheap",
+      "variant": false,
+      "codepoint": 62677
+    },
+    {
+      "name": "nanobanana",
+      "variant": false,
+      "codepoint": 62678
+    },
+    {
+      "name": "nanonets",
+      "variant": false,
+      "codepoint": 62679
+    },
+    {
+      "name": "nasm",
+      "variant": false,
+      "codepoint": 62680
+    },
+    {
+      "name": "nativescript",
+      "variant": false,
+      "codepoint": 62681
+    },
+    {
+      "name": "nats",
+      "variant": false,
+      "codepoint": 62682
+    },
+    {
+      "name": "nats-icon",
+      "variant": true,
+      "codepoint": 62683
+    },
+    {
+      "name": "neat",
+      "variant": false,
+      "codepoint": 62684
+    },
+    {
+      "name": "neo4j",
+      "variant": false,
+      "codepoint": 62685
+    },
+    {
+      "name": "neon",
+      "variant": false,
+      "codepoint": 62686
+    },
+    {
+      "name": "neon-icon",
+      "variant": true,
+      "codepoint": 62687
+    },
+    {
+      "name": "neovim",
+      "variant": false,
+      "codepoint": 62688
+    },
+    {
+      "name": "nestjs",
+      "variant": false,
+      "codepoint": 62689
+    },
+    {
+      "name": "netbeans",
+      "variant": false,
+      "codepoint": 62690
+    },
+    {
+      "name": "netlify",
+      "variant": false,
+      "codepoint": 62691
+    },
+    {
+      "name": "netlify-icon",
+      "variant": true,
+      "codepoint": 62692
+    },
+    {
+      "name": "new-relic",
+      "variant": false,
+      "codepoint": 62693
+    },
+    {
+      "name": "new-relic-icon",
+      "variant": true,
+      "codepoint": 62694
+    },
+    {
+      "name": "nextjs",
+      "variant": false,
+      "codepoint": 62695
+    },
+    {
+      "name": "nextjs-icon",
+      "variant": true,
+      "codepoint": 62696
+    },
+    {
+      "name": "nginx",
+      "variant": false,
+      "codepoint": 62697
+    },
+    {
+      "name": "ngrok",
+      "variant": false,
+      "codepoint": 62698
+    },
+    {
+      "name": "nhost",
+      "variant": false,
+      "codepoint": 62699
+    },
+    {
+      "name": "nhost-icon",
+      "variant": true,
+      "codepoint": 62700
+    },
+    {
+      "name": "nim-lang",
+      "variant": false,
+      "codepoint": 62701
+    },
+    {
+      "name": "nocodb",
+      "variant": false,
+      "codepoint": 62702
+    },
+    {
+      "name": "nodal",
+      "variant": false,
+      "codepoint": 62703
+    },
+    {
+      "name": "node-sass",
+      "variant": false,
+      "codepoint": 62704
+    },
+    {
+      "name": "nodebots",
+      "variant": false,
+      "codepoint": 62705
+    },
+    {
+      "name": "nodejs",
+      "variant": false,
+      "codepoint": 62706
+    },
+    {
+      "name": "nodejs-icon",
+      "variant": true,
+      "codepoint": 62707
+    },
+    {
+      "name": "nodemon",
+      "variant": false,
+      "codepoint": 62708
+    },
+    {
+      "name": "nodeos",
+      "variant": false,
+      "codepoint": 62709
+    },
+    {
+      "name": "nodewebkit",
+      "variant": false,
+      "codepoint": 62710
+    },
+    {
+      "name": "nomad",
+      "variant": false,
+      "codepoint": 62711
+    },
+    {
+      "name": "nomad-icon",
+      "variant": true,
+      "codepoint": 62712
+    },
+    {
+      "name": "notion",
+      "variant": false,
+      "codepoint": 62713
+    },
+    {
+      "name": "notion-icon",
+      "variant": true,
+      "codepoint": 62714
+    },
+    {
+      "name": "noysi",
+      "variant": false,
+      "codepoint": 62715
+    },
+    {
+      "name": "npm",
+      "variant": false,
+      "codepoint": 62716
+    },
+    {
+      "name": "npm-icon",
+      "variant": true,
+      "codepoint": 62717
+    },
+    {
+      "name": "nuclide",
+      "variant": false,
+      "codepoint": 62718
+    },
+    {
+      "name": "numpy",
+      "variant": false,
+      "codepoint": 62719
+    },
+    {
+      "name": "nuxt",
+      "variant": false,
+      "codepoint": 62720
+    },
+    {
+      "name": "nuxt-icon",
+      "variant": true,
+      "codepoint": 62721
+    },
+    {
+      "name": "nvidia",
+      "variant": false,
+      "codepoint": 62722
+    },
+    {
+      "name": "nvm",
+      "variant": false,
+      "codepoint": 62723
+    },
+    {
+      "name": "nx",
+      "variant": false,
+      "codepoint": 62724
+    },
+    {
+      "name": "oauth",
+      "variant": false,
+      "codepoint": 62725
+    },
+    {
+      "name": "observablehq",
+      "variant": false,
+      "codepoint": 62726
+    },
+    {
+      "name": "obsidian",
+      "variant": false,
+      "codepoint": 62727
+    },
+    {
+      "name": "obsidian-icon",
+      "variant": true,
+      "codepoint": 62728
+    },
+    {
+      "name": "ocaml",
+      "variant": false,
+      "codepoint": 62729
+    },
+    {
+      "name": "octodns",
+      "variant": false,
+      "codepoint": 62730
+    },
+    {
+      "name": "octopus-deploy",
+      "variant": false,
+      "codepoint": 62731
+    },
+    {
+      "name": "okta",
+      "variant": false,
+      "codepoint": 62732
+    },
+    {
+      "name": "okta-icon",
+      "variant": true,
+      "codepoint": 62733
+    },
+    {
+      "name": "olark",
+      "variant": false,
+      "codepoint": 62734
+    },
+    {
+      "name": "onesignal",
+      "variant": false,
+      "codepoint": 62735
+    },
+    {
+      "name": "open-graph",
+      "variant": false,
+      "codepoint": 62736
+    },
+    {
+      "name": "open-zeppelin",
+      "variant": false,
+      "codepoint": 62737
+    },
+    {
+      "name": "open-zeppelin-icon",
+      "variant": true,
+      "codepoint": 62738
+    },
+    {
+      "name": "openai",
+      "variant": false,
+      "codepoint": 62739
+    },
+    {
+      "name": "openai-icon",
+      "variant": true,
+      "codepoint": 62740
+    },
+    {
+      "name": "openapi",
+      "variant": false,
+      "codepoint": 62741
+    },
+    {
+      "name": "openapi-icon",
+      "variant": true,
+      "codepoint": 62742
+    },
+    {
+      "name": "opencart",
+      "variant": false,
+      "codepoint": 62743
+    },
+    {
+      "name": "openclaw",
+      "variant": false,
+      "codepoint": 62744
+    },
+    {
+      "name": "opencollective",
+      "variant": false,
+      "codepoint": 62745
+    },
+    {
+      "name": "opencv",
+      "variant": false,
+      "codepoint": 62746
+    },
+    {
+      "name": "openframeworks",
+      "variant": false,
+      "codepoint": 62747
+    },
+    {
+      "name": "opengl",
+      "variant": false,
+      "codepoint": 62748
+    },
+    {
+      "name": "openjs-foundation",
+      "variant": false,
+      "codepoint": 62749
+    },
+    {
+      "name": "openjs-foundation-icon",
+      "variant": true,
+      "codepoint": 62750
+    },
+    {
+      "name": "openlayers",
+      "variant": false,
+      "codepoint": 62751
+    },
+    {
+      "name": "opensearch",
+      "variant": false,
+      "codepoint": 62752
+    },
+    {
+      "name": "opensearch-icon",
+      "variant": true,
+      "codepoint": 62753
+    },
+    {
+      "name": "openshift",
+      "variant": false,
+      "codepoint": 62754
+    },
+    {
+      "name": "opensource",
+      "variant": false,
+      "codepoint": 62755
+    },
+    {
+      "name": "openstack",
+      "variant": false,
+      "codepoint": 62756
+    },
+    {
+      "name": "openstack-icon",
+      "variant": true,
+      "codepoint": 62757
+    },
+    {
+      "name": "opentelemetry",
+      "variant": false,
+      "codepoint": 62758
+    },
+    {
+      "name": "opentelemetry-icon",
+      "variant": true,
+      "codepoint": 62759
+    },
+    {
+      "name": "opera",
+      "variant": false,
+      "codepoint": 62760
+    },
+    {
+      "name": "opsgenie",
+      "variant": false,
+      "codepoint": 62761
+    },
+    {
+      "name": "optimizely",
+      "variant": false,
+      "codepoint": 62762
+    },
+    {
+      "name": "optimizely-icon",
+      "variant": true,
+      "codepoint": 62763
+    },
+    {
+      "name": "oracle",
+      "variant": false,
+      "codepoint": 62764
+    },
+    {
+      "name": "oreilly",
+      "variant": false,
+      "codepoint": 62765
+    },
+    {
+      "name": "origami",
+      "variant": false,
+      "codepoint": 62766
+    },
+    {
+      "name": "origin",
+      "variant": false,
+      "codepoint": 62767
+    },
+    {
+      "name": "orval",
+      "variant": false,
+      "codepoint": 62768
+    },
+    {
+      "name": "oshw",
+      "variant": false,
+      "codepoint": 62769
+    },
+    {
+      "name": "osquery",
+      "variant": false,
+      "codepoint": 62770
+    },
+    {
+      "name": "overloop",
+      "variant": false,
+      "codepoint": 62771
+    },
+    {
+      "name": "overloop-icon",
+      "variant": true,
+      "codepoint": 62772
+    },
+    {
+      "name": "p5js",
+      "variant": false,
+      "codepoint": 62773
+    },
+    {
+      "name": "packer",
+      "variant": false,
+      "codepoint": 62774
+    },
+    {
+      "name": "pagekit",
+      "variant": false,
+      "codepoint": 62775
+    },
+    {
+      "name": "pagekite",
+      "variant": false,
+      "codepoint": 62776
+    },
+    {
+      "name": "pagerduty",
+      "variant": false,
+      "codepoint": 62777
+    },
+    {
+      "name": "pagerduty-icon",
+      "variant": true,
+      "codepoint": 62778
+    },
+    {
+      "name": "panda",
+      "variant": false,
+      "codepoint": 62779
+    },
+    {
+      "name": "pandacss",
+      "variant": false,
+      "codepoint": 62780
+    },
+    {
+      "name": "pandacss-icon",
+      "variant": true,
+      "codepoint": 62781
+    },
+    {
+      "name": "pandas",
+      "variant": false,
+      "codepoint": 62782
+    },
+    {
+      "name": "pandas-icon",
+      "variant": true,
+      "codepoint": 62783
+    },
+    {
+      "name": "parcel",
+      "variant": false,
+      "codepoint": 62784
+    },
+    {
+      "name": "parcel-icon",
+      "variant": true,
+      "codepoint": 62785
+    },
+    {
+      "name": "parse",
+      "variant": false,
+      "codepoint": 62786
+    },
+    {
+      "name": "parsehub",
+      "variant": false,
+      "codepoint": 62787
+    },
+    {
+      "name": "partytown",
+      "variant": false,
+      "codepoint": 62788
+    },
+    {
+      "name": "partytown-icon",
+      "variant": true,
+      "codepoint": 62789
+    },
+    {
+      "name": "passbolt",
+      "variant": false,
+      "codepoint": 62790
+    },
+    {
+      "name": "passbolt-icon",
+      "variant": true,
+      "codepoint": 62791
+    },
+    {
+      "name": "passport",
+      "variant": false,
+      "codepoint": 62792
+    },
+    {
+      "name": "patreon",
+      "variant": false,
+      "codepoint": 62793
+    },
+    {
+      "name": "payload",
+      "variant": false,
+      "codepoint": 62794
+    },
+    {
+      "name": "paypal",
+      "variant": false,
+      "codepoint": 62795
+    },
+    {
+      "name": "peer5",
+      "variant": false,
+      "codepoint": 62796
+    },
+    {
+      "name": "percona",
+      "variant": false,
+      "codepoint": 62797
+    },
+    {
+      "name": "percy",
+      "variant": false,
+      "codepoint": 62798
+    },
+    {
+      "name": "percy-icon",
+      "variant": true,
+      "codepoint": 62799
+    },
+    {
+      "name": "perf-rocks",
+      "variant": false,
+      "codepoint": 62800
+    },
+    {
+      "name": "perl",
+      "variant": false,
+      "codepoint": 62801
+    },
+    {
+      "name": "phoenix",
+      "variant": false,
+      "codepoint": 62802
+    },
+    {
+      "name": "php",
+      "variant": false,
+      "codepoint": 62803
+    },
+    {
+      "name": "php-alt",
+      "variant": false,
+      "codepoint": 62804
+    },
+    {
+      "name": "phpstorm",
+      "variant": false,
+      "codepoint": 62805
+    },
+    {
+      "name": "pinecone",
+      "variant": false,
+      "codepoint": 62806
+    },
+    {
+      "name": "pinecone-icon",
+      "variant": true,
+      "codepoint": 62807
+    },
+    {
+      "name": "pinia",
+      "variant": false,
+      "codepoint": 62808
+    },
+    {
+      "name": "pinterest",
+      "variant": false,
+      "codepoint": 62809
+    },
+    {
+      "name": "pipedream",
+      "variant": false,
+      "codepoint": 62810
+    },
+    {
+      "name": "pipedrive",
+      "variant": false,
+      "codepoint": 62811
+    },
+    {
+      "name": "pipefy",
+      "variant": false,
+      "codepoint": 62812
+    },
+    {
+      "name": "pivotal_tracker",
+      "variant": false,
+      "codepoint": 62813
+    },
+    {
+      "name": "pixijs",
+      "variant": false,
+      "codepoint": 62814
+    },
+    {
+      "name": "pkg",
+      "variant": false,
+      "codepoint": 62815
+    },
+    {
+      "name": "planetscale",
+      "variant": false,
+      "codepoint": 62816
+    },
+    {
+      "name": "planless",
+      "variant": false,
+      "codepoint": 62817
+    },
+    {
+      "name": "planless-icon",
+      "variant": true,
+      "codepoint": 62818
+    },
+    {
+      "name": "plasmic",
+      "variant": false,
+      "codepoint": 62819
+    },
+    {
+      "name": "plastic-scm",
+      "variant": false,
+      "codepoint": 62820
+    },
+    {
+      "name": "platformio",
+      "variant": false,
+      "codepoint": 62821
+    },
+    {
+      "name": "play",
+      "variant": false,
+      "codepoint": 62822
+    },
+    {
+      "name": "playwright",
+      "variant": false,
+      "codepoint": 62823
+    },
+    {
+      "name": "pluralsight",
+      "variant": false,
+      "codepoint": 62824
+    },
+    {
+      "name": "pluralsight-icon",
+      "variant": true,
+      "codepoint": 62825
+    },
+    {
+      "name": "pm2",
+      "variant": false,
+      "codepoint": 62826
+    },
+    {
+      "name": "pm2-icon",
+      "variant": true,
+      "codepoint": 62827
+    },
+    {
+      "name": "pnpm",
+      "variant": false,
+      "codepoint": 62828
+    },
+    {
+      "name": "pocket-base",
+      "variant": false,
+      "codepoint": 62829
+    },
+    {
+      "name": "polymer",
+      "variant": false,
+      "codepoint": 62830
+    },
+    {
+      "name": "postcss",
+      "variant": false,
+      "codepoint": 62831
+    },
+    {
+      "name": "postgresql",
+      "variant": false,
+      "codepoint": 62832
+    },
+    {
+      "name": "posthog",
+      "variant": false,
+      "codepoint": 62833
+    },
+    {
+      "name": "posthog-icon",
+      "variant": true,
+      "codepoint": 62834
+    },
+    {
+      "name": "postman",
+      "variant": false,
+      "codepoint": 62835
+    },
+    {
+      "name": "postman-icon",
+      "variant": true,
+      "codepoint": 62836
+    },
+    {
+      "name": "pouchdb",
+      "variant": false,
+      "codepoint": 62837
+    },
+    {
+      "name": "preact",
+      "variant": false,
+      "codepoint": 62838
+    },
+    {
+      "name": "precursor",
+      "variant": false,
+      "codepoint": 62839
+    },
+    {
+      "name": "prerender",
+      "variant": false,
+      "codepoint": 62840
+    },
+    {
+      "name": "prerender-icon",
+      "variant": true,
+      "codepoint": 62841
+    },
+    {
+      "name": "presto",
+      "variant": false,
+      "codepoint": 62842
+    },
+    {
+      "name": "presto-icon",
+      "variant": true,
+      "codepoint": 62843
+    },
+    {
+      "name": "prettier",
+      "variant": false,
+      "codepoint": 62844
+    },
+    {
+      "name": "prisma",
+      "variant": false,
+      "codepoint": 62845
+    },
+    {
+      "name": "prismic",
+      "variant": false,
+      "codepoint": 62846
+    },
+    {
+      "name": "prismic-icon",
+      "variant": true,
+      "codepoint": 62847
+    },
+    {
+      "name": "processing",
+      "variant": false,
+      "codepoint": 62848
+    },
+    {
+      "name": "processwire",
+      "variant": false,
+      "codepoint": 62849
+    },
+    {
+      "name": "processwire-icon",
+      "variant": true,
+      "codepoint": 62850
+    },
+    {
+      "name": "productboard",
+      "variant": false,
+      "codepoint": 62851
+    },
+    {
+      "name": "productboard-icon",
+      "variant": true,
+      "codepoint": 62852
+    },
+    {
+      "name": "producthunt",
+      "variant": false,
+      "codepoint": 62853
+    },
+    {
+      "name": "prometheus",
+      "variant": false,
+      "codepoint": 62854
+    },
+    {
+      "name": "promises",
+      "variant": false,
+      "codepoint": 62855
+    },
+    {
+      "name": "proofy",
+      "variant": false,
+      "codepoint": 62856
+    },
+    {
+      "name": "protoio",
+      "variant": false,
+      "codepoint": 62857
+    },
+    {
+      "name": "protonet",
+      "variant": false,
+      "codepoint": 62858
+    },
+    {
+      "name": "protractor",
+      "variant": false,
+      "codepoint": 62859
+    },
+    {
+      "name": "pug",
+      "variant": false,
+      "codepoint": 62860
+    },
+    {
+      "name": "pulumi",
+      "variant": false,
+      "codepoint": 62861
+    },
+    {
+      "name": "pulumi-icon",
+      "variant": true,
+      "codepoint": 62862
+    },
+    {
+      "name": "puppet",
+      "variant": false,
+      "codepoint": 62863
+    },
+    {
+      "name": "puppet-icon",
+      "variant": true,
+      "codepoint": 62864
+    },
+    {
+      "name": "puppeteer",
+      "variant": false,
+      "codepoint": 62865
+    },
+    {
+      "name": "purescript",
+      "variant": false,
+      "codepoint": 62866
+    },
+    {
+      "name": "purescript-icon",
+      "variant": true,
+      "codepoint": 62867
+    },
+    {
+      "name": "pushbullet",
+      "variant": false,
+      "codepoint": 62868
+    },
+    {
+      "name": "pusher",
+      "variant": false,
+      "codepoint": 62869
+    },
+    {
+      "name": "pusher-icon",
+      "variant": true,
+      "codepoint": 62870
+    },
+    {
+      "name": "pwa",
+      "variant": false,
+      "codepoint": 62871
+    },
+    {
+      "name": "pycharm",
+      "variant": false,
+      "codepoint": 62872
+    },
+    {
+      "name": "pyscript",
+      "variant": false,
+      "codepoint": 62873
+    },
+    {
+      "name": "python",
+      "variant": false,
+      "codepoint": 62874
+    },
+    {
+      "name": "pytorch",
+      "variant": false,
+      "codepoint": 62875
+    },
+    {
+      "name": "pytorch-icon",
+      "variant": true,
+      "codepoint": 62876
+    },
+    {
+      "name": "pyup",
+      "variant": false,
+      "codepoint": 62877
+    },
+    {
+      "name": "q",
+      "variant": false,
+      "codepoint": 62878
+    },
+    {
+      "name": "qlik",
+      "variant": false,
+      "codepoint": 62879
+    },
+    {
+      "name": "qt",
+      "variant": false,
+      "codepoint": 62880
+    },
+    {
+      "name": "qualcomm",
+      "variant": false,
+      "codepoint": 62881
+    },
+    {
+      "name": "quarkus",
+      "variant": false,
+      "codepoint": 62882
+    },
+    {
+      "name": "quarkus-icon",
+      "variant": true,
+      "codepoint": 62883
+    },
+    {
+      "name": "quobyte",
+      "variant": false,
+      "codepoint": 62884
+    },
+    {
+      "name": "quora",
+      "variant": false,
+      "codepoint": 62885
+    },
+    {
+      "name": "qwik",
+      "variant": false,
+      "codepoint": 62886
+    },
+    {
+      "name": "qwik-icon",
+      "variant": true,
+      "codepoint": 62887
+    },
+    {
+      "name": "r-lang",
+      "variant": false,
+      "codepoint": 62888
+    },
+    {
+      "name": "rabbitmq",
+      "variant": false,
+      "codepoint": 62889
+    },
+    {
+      "name": "rabbitmq-icon",
+      "variant": true,
+      "codepoint": 62890
+    },
+    {
+      "name": "rackspace",
+      "variant": false,
+      "codepoint": 62891
+    },
+    {
+      "name": "rackspace-icon",
+      "variant": true,
+      "codepoint": 62892
+    },
+    {
+      "name": "radix-ui",
+      "variant": false,
+      "codepoint": 62893
+    },
+    {
+      "name": "rails",
+      "variant": false,
+      "codepoint": 62894
+    },
+    {
+      "name": "rails-icon",
+      "variant": true,
+      "codepoint": 62895
+    },
+    {
+      "name": "ramda",
+      "variant": false,
+      "codepoint": 62896
+    },
+    {
+      "name": "raml",
+      "variant": false,
+      "codepoint": 62897
+    },
+    {
+      "name": "rancher",
+      "variant": false,
+      "codepoint": 62898
+    },
+    {
+      "name": "rancher-icon",
+      "variant": true,
+      "codepoint": 62899
+    },
+    {
+      "name": "raphael",
+      "variant": false,
+      "codepoint": 62900
+    },
+    {
+      "name": "raspberry-pi",
+      "variant": false,
+      "codepoint": 62901
+    },
+    {
+      "name": "rax",
+      "variant": false,
+      "codepoint": 62902
+    },
+    {
+      "name": "react",
+      "variant": false,
+      "codepoint": 62903
+    },
+    {
+      "name": "react-query",
+      "variant": false,
+      "codepoint": 62904
+    },
+    {
+      "name": "react-query-icon",
+      "variant": true,
+      "codepoint": 62905
+    },
+    {
+      "name": "react-router",
+      "variant": false,
+      "codepoint": 62906
+    },
+    {
+      "name": "react-spring",
+      "variant": false,
+      "codepoint": 62907
+    },
+    {
+      "name": "reactivex",
+      "variant": false,
+      "codepoint": 62908
+    },
+    {
+      "name": "reapp",
+      "variant": false,
+      "codepoint": 62909
+    },
+    {
+      "name": "reasonml",
+      "variant": false,
+      "codepoint": 62910
+    },
+    {
+      "name": "reasonml-icon",
+      "variant": true,
+      "codepoint": 62911
+    },
+    {
+      "name": "recaptcha",
+      "variant": false,
+      "codepoint": 62912
+    },
+    {
+      "name": "recoil",
+      "variant": false,
+      "codepoint": 62913
+    },
+    {
+      "name": "recoil-icon",
+      "variant": true,
+      "codepoint": 62914
+    },
+    {
+      "name": "reddit",
+      "variant": false,
+      "codepoint": 62915
+    },
+    {
+      "name": "reddit-icon",
+      "variant": true,
+      "codepoint": 62916
+    },
+    {
+      "name": "redhat",
+      "variant": false,
+      "codepoint": 62917
+    },
+    {
+      "name": "redhat-icon",
+      "variant": true,
+      "codepoint": 62918
+    },
+    {
+      "name": "redis",
+      "variant": false,
+      "codepoint": 62919
+    },
+    {
+      "name": "redis-icon",
+      "variant": true,
+      "codepoint": 62920
+    },
+    {
+      "name": "redsmin",
+      "variant": false,
+      "codepoint": 62921
+    },
+    {
+      "name": "redux",
+      "variant": false,
+      "codepoint": 62922
+    },
+    {
+      "name": "redux-saga",
+      "variant": false,
+      "codepoint": 62923
+    },
+    {
+      "name": "redwoodjs",
+      "variant": false,
+      "codepoint": 62924
+    },
+    {
+      "name": "reindex",
+      "variant": false,
+      "codepoint": 62925
+    },
+    {
+      "name": "relay",
+      "variant": false,
+      "codepoint": 62926
+    },
+    {
+      "name": "release",
+      "variant": false,
+      "codepoint": 62927
+    },
+    {
+      "name": "remix",
+      "variant": false,
+      "codepoint": 62928
+    },
+    {
+      "name": "remix-icon",
+      "variant": true,
+      "codepoint": 62929
+    },
+    {
+      "name": "renovatebot",
+      "variant": false,
+      "codepoint": 62930
+    },
+    {
+      "name": "replay",
+      "variant": false,
+      "codepoint": 62931
+    },
+    {
+      "name": "replay-icon",
+      "variant": true,
+      "codepoint": 62932
+    },
+    {
+      "name": "replit",
+      "variant": false,
+      "codepoint": 62933
+    },
+    {
+      "name": "replit-icon",
+      "variant": true,
+      "codepoint": 62934
+    },
+    {
+      "name": "require",
+      "variant": false,
+      "codepoint": 62935
+    },
+    {
+      "name": "rescript",
+      "variant": false,
+      "codepoint": 62936
+    },
+    {
+      "name": "rescript-icon",
+      "variant": true,
+      "codepoint": 62937
+    },
+    {
+      "name": "rest-li",
+      "variant": false,
+      "codepoint": 62938
+    },
+    {
+      "name": "rethinkdb",
+      "variant": false,
+      "codepoint": 62939
+    },
+    {
+      "name": "retool",
+      "variant": false,
+      "codepoint": 62940
+    },
+    {
+      "name": "retool-icon",
+      "variant": true,
+      "codepoint": 62941
+    },
+    {
+      "name": "riak",
+      "variant": false,
+      "codepoint": 62942
+    },
+    {
+      "name": "rider",
+      "variant": false,
+      "codepoint": 62943
+    },
+    {
+      "name": "riot",
+      "variant": false,
+      "codepoint": 62944
+    },
+    {
+      "name": "risingwave",
+      "variant": false,
+      "codepoint": 62945
+    },
+    {
+      "name": "risingwave-icon",
+      "variant": true,
+      "codepoint": 62946
+    },
+    {
+      "name": "rocket-chat",
+      "variant": false,
+      "codepoint": 62947
+    },
+    {
+      "name": "rocket-chat-icon",
+      "variant": true,
+      "codepoint": 62948
+    },
+    {
+      "name": "rocksdb",
+      "variant": false,
+      "codepoint": 62949
+    },
+    {
+      "name": "rocky-linux",
+      "variant": false,
+      "codepoint": 62950
+    },
+    {
+      "name": "rocky-linux-icon",
+      "variant": true,
+      "codepoint": 62951
+    },
+    {
+      "name": "rollbar",
+      "variant": false,
+      "codepoint": 62952
+    },
+    {
+      "name": "rollbar-icon",
+      "variant": true,
+      "codepoint": 62953
+    },
+    {
+      "name": "rollupjs",
+      "variant": false,
+      "codepoint": 62954
+    },
+    {
+      "name": "rome",
+      "variant": false,
+      "codepoint": 62955
+    },
+    {
+      "name": "rome-icon",
+      "variant": true,
+      "codepoint": 62956
+    },
+    {
+      "name": "ros",
+      "variant": false,
+      "codepoint": 62957
+    },
+    {
+      "name": "rsa",
+      "variant": false,
+      "codepoint": 62958
+    },
+    {
+      "name": "rubocop",
+      "variant": false,
+      "codepoint": 62959
+    },
+    {
+      "name": "ruby",
+      "variant": false,
+      "codepoint": 62960
+    },
+    {
+      "name": "rubygems",
+      "variant": false,
+      "codepoint": 62961
+    },
+    {
+      "name": "rubymine",
+      "variant": false,
+      "codepoint": 62962
+    },
+    {
+      "name": "rum",
+      "variant": false,
+      "codepoint": 62963
+    },
+    {
+      "name": "runscope",
+      "variant": false,
+      "codepoint": 62964
+    },
+    {
+      "name": "rush",
+      "variant": false,
+      "codepoint": 62965
+    },
+    {
+      "name": "rush-icon",
+      "variant": true,
+      "codepoint": 62966
+    },
+    {
+      "name": "rust",
+      "variant": false,
+      "codepoint": 62967
+    },
+    {
+      "name": "rxdb",
+      "variant": false,
+      "codepoint": 62968
+    },
+    {
+      "name": "safari",
+      "variant": false,
+      "codepoint": 62969
+    },
+    {
+      "name": "sagui",
+      "variant": false,
+      "codepoint": 62970
+    },
+    {
+      "name": "sails",
+      "variant": false,
+      "codepoint": 62971
+    },
+    {
+      "name": "salesforce",
+      "variant": false,
+      "codepoint": 62972
+    },
+    {
+      "name": "sameroom",
+      "variant": false,
+      "codepoint": 62973
+    },
+    {
+      "name": "samsung",
+      "variant": false,
+      "codepoint": 62974
+    },
+    {
+      "name": "sanity",
+      "variant": false,
+      "codepoint": 62975
+    },
+    {
+      "name": "sap",
+      "variant": false,
+      "codepoint": 62976
+    },
+    {
+      "name": "sass",
+      "variant": false,
+      "codepoint": 62977
+    },
+    {
+      "name": "sass-doc",
+      "variant": false,
+      "codepoint": 62978
+    },
+    {
+      "name": "saucelabs",
+      "variant": false,
+      "codepoint": 62979
+    },
+    {
+      "name": "scala",
+      "variant": false,
+      "codepoint": 62980
+    },
+    {
+      "name": "scaledrone",
+      "variant": false,
+      "codepoint": 62981
+    },
+    {
+      "name": "scribd",
+      "variant": false,
+      "codepoint": 62982
+    },
+    {
+      "name": "scribd-icon",
+      "variant": true,
+      "codepoint": 62983
+    },
+    {
+      "name": "seaborn",
+      "variant": false,
+      "codepoint": 62984
+    },
+    {
+      "name": "seaborn-icon",
+      "variant": true,
+      "codepoint": 62985
+    },
+    {
+      "name": "section",
+      "variant": false,
+      "codepoint": 62986
+    },
+    {
+      "name": "section-icon",
+      "variant": true,
+      "codepoint": 62987
+    },
+    {
+      "name": "segment",
+      "variant": false,
+      "codepoint": 62988
+    },
+    {
+      "name": "segment-icon",
+      "variant": true,
+      "codepoint": 62989
+    },
+    {
+      "name": "selenium",
+      "variant": false,
+      "codepoint": 62990
+    },
+    {
+      "name": "semantic-release",
+      "variant": false,
+      "codepoint": 62991
+    },
+    {
+      "name": "semantic-ui",
+      "variant": false,
+      "codepoint": 62992
+    },
+    {
+      "name": "semantic-web",
+      "variant": false,
+      "codepoint": 62993
+    },
+    {
+      "name": "semaphoreci",
+      "variant": false,
+      "codepoint": 62994
+    },
+    {
+      "name": "sencha",
+      "variant": false,
+      "codepoint": 62995
+    },
+    {
+      "name": "sendgrid",
+      "variant": false,
+      "codepoint": 62996
+    },
+    {
+      "name": "sendgrid-icon",
+      "variant": true,
+      "codepoint": 62997
+    },
+    {
+      "name": "seneca",
+      "variant": false,
+      "codepoint": 62998
+    },
+    {
+      "name": "sensu",
+      "variant": false,
+      "codepoint": 62999
+    },
+    {
+      "name": "sensu-icon",
+      "variant": true,
+      "codepoint": 63000
+    },
+    {
+      "name": "sentry",
+      "variant": false,
+      "codepoint": 63001
+    },
+    {
+      "name": "sentry-icon",
+      "variant": true,
+      "codepoint": 63002
+    },
+    {
+      "name": "sequelize",
+      "variant": false,
+      "codepoint": 63003
+    },
+    {
+      "name": "serverless",
+      "variant": false,
+      "codepoint": 63004
+    },
+    {
+      "name": "sherlock",
+      "variant": false,
+      "codepoint": 63005
+    },
+    {
+      "name": "sherlock-icon",
+      "variant": true,
+      "codepoint": 63006
+    },
+    {
+      "name": "shields",
+      "variant": false,
+      "codepoint": 63007
+    },
+    {
+      "name": "shogun",
+      "variant": false,
+      "codepoint": 63008
+    },
+    {
+      "name": "shopify",
+      "variant": false,
+      "codepoint": 63009
+    },
+    {
+      "name": "shortcut",
+      "variant": false,
+      "codepoint": 63010
+    },
+    {
+      "name": "shortcut-icon",
+      "variant": true,
+      "codepoint": 63011
+    },
+    {
+      "name": "sidekiq",
+      "variant": false,
+      "codepoint": 63012
+    },
+    {
+      "name": "sidekiq-icon",
+      "variant": true,
+      "codepoint": 63013
+    },
+    {
+      "name": "signal",
+      "variant": false,
+      "codepoint": 63014
+    },
+    {
+      "name": "sigstore",
+      "variant": false,
+      "codepoint": 63015
+    },
+    {
+      "name": "sigstore-icon",
+      "variant": true,
+      "codepoint": 63016
+    },
+    {
+      "name": "sinatra",
+      "variant": false,
+      "codepoint": 63017
+    },
+    {
+      "name": "singlestore",
+      "variant": false,
+      "codepoint": 63018
+    },
+    {
+      "name": "singlestore-icon",
+      "variant": true,
+      "codepoint": 63019
+    },
+    {
+      "name": "sitepoint",
+      "variant": false,
+      "codepoint": 63020
+    },
+    {
+      "name": "sk-hynix",
+      "variant": false,
+      "codepoint": 63021
+    },
+    {
+      "name": "skaffolder",
+      "variant": false,
+      "codepoint": 63022
+    },
+    {
+      "name": "sketch",
+      "variant": false,
+      "codepoint": 63023
+    },
+    {
+      "name": "skylight",
+      "variant": false,
+      "codepoint": 63024
+    },
+    {
+      "name": "skype",
+      "variant": false,
+      "codepoint": 63025
+    },
+    {
+      "name": "slack",
+      "variant": false,
+      "codepoint": 63026
+    },
+    {
+      "name": "slack-icon",
+      "variant": true,
+      "codepoint": 63027
+    },
+    {
+      "name": "slides",
+      "variant": false,
+      "codepoint": 63028
+    },
+    {
+      "name": "slim",
+      "variant": false,
+      "codepoint": 63029
+    },
+    {
+      "name": "smartling",
+      "variant": false,
+      "codepoint": 63030
+    },
+    {
+      "name": "smashingmagazine",
+      "variant": false,
+      "codepoint": 63031
+    },
+    {
+      "name": "snap-svg",
+      "variant": false,
+      "codepoint": 63032
+    },
+    {
+      "name": "snaplet",
+      "variant": false,
+      "codepoint": 63033
+    },
+    {
+      "name": "snaplet-icon",
+      "variant": true,
+      "codepoint": 63034
+    },
+    {
+      "name": "snowflake",
+      "variant": false,
+      "codepoint": 63035
+    },
+    {
+      "name": "snowflake-icon",
+      "variant": true,
+      "codepoint": 63036
+    },
+    {
+      "name": "snowpack",
+      "variant": false,
+      "codepoint": 63037
+    },
+    {
+      "name": "snyk",
+      "variant": false,
+      "codepoint": 63038
+    },
+    {
+      "name": "socketio",
+      "variant": false,
+      "codepoint": 63039
+    },
+    {
+      "name": "solarwinds",
+      "variant": false,
+      "codepoint": 63040
+    },
+    {
+      "name": "solid",
+      "variant": false,
+      "codepoint": 63041
+    },
+    {
+      "name": "solidity",
+      "variant": false,
+      "codepoint": 63042
+    },
+    {
+      "name": "solidjs",
+      "variant": false,
+      "codepoint": 63043
+    },
+    {
+      "name": "solidjs-icon",
+      "variant": true,
+      "codepoint": 63044
+    },
+    {
+      "name": "solr",
+      "variant": false,
+      "codepoint": 63045
+    },
+    {
+      "name": "sonarcloud",
+      "variant": false,
+      "codepoint": 63046
+    },
+    {
+      "name": "sonarcloud-icon",
+      "variant": true,
+      "codepoint": 63047
+    },
+    {
+      "name": "sonarlint",
+      "variant": false,
+      "codepoint": 63048
+    },
+    {
+      "name": "sonarlint-icon",
+      "variant": true,
+      "codepoint": 63049
+    },
+    {
+      "name": "sonarqube",
+      "variant": false,
+      "codepoint": 63050
+    },
+    {
+      "name": "soundcloud",
+      "variant": false,
+      "codepoint": 63051
+    },
+    {
+      "name": "sourcegraph",
+      "variant": false,
+      "codepoint": 63052
+    },
+    {
+      "name": "sourcetree",
+      "variant": false,
+      "codepoint": 63053
+    },
+    {
+      "name": "sparkpost",
+      "variant": false,
+      "codepoint": 63054
+    },
+    {
+      "name": "speakerdeck",
+      "variant": false,
+      "codepoint": 63055
+    },
+    {
+      "name": "speedcurve",
+      "variant": false,
+      "codepoint": 63056
+    },
+    {
+      "name": "spidermonkey",
+      "variant": false,
+      "codepoint": 63057
+    },
+    {
+      "name": "spidermonkey-icon",
+      "variant": true,
+      "codepoint": 63058
+    },
+    {
+      "name": "spinnaker",
+      "variant": false,
+      "codepoint": 63059
+    },
+    {
+      "name": "splunk",
+      "variant": false,
+      "codepoint": 63060
+    },
+    {
+      "name": "spotify",
+      "variant": false,
+      "codepoint": 63061
+    },
+    {
+      "name": "spotify-icon",
+      "variant": true,
+      "codepoint": 63062
+    },
+    {
+      "name": "spree",
+      "variant": false,
+      "codepoint": 63063
+    },
+    {
+      "name": "spring",
+      "variant": false,
+      "codepoint": 63064
+    },
+    {
+      "name": "spring-icon",
+      "variant": true,
+      "codepoint": 63065
+    },
+    {
+      "name": "sqlite",
+      "variant": false,
+      "codepoint": 63066
+    },
+    {
+      "name": "sqlite-icon",
+      "variant": true,
+      "codepoint": 63067
+    },
+    {
+      "name": "square",
+      "variant": false,
+      "codepoint": 63068
+    },
+    {
+      "name": "squarespace",
+      "variant": false,
+      "codepoint": 63069
+    },
+    {
+      "name": "sst",
+      "variant": false,
+      "codepoint": 63070
+    },
+    {
+      "name": "sst-icon",
+      "variant": true,
+      "codepoint": 63071
+    },
+    {
+      "name": "stability-ai",
+      "variant": false,
+      "codepoint": 63072
+    },
+    {
+      "name": "stability-ai-icon",
+      "variant": true,
+      "codepoint": 63073
+    },
+    {
+      "name": "stackbit",
+      "variant": false,
+      "codepoint": 63074
+    },
+    {
+      "name": "stackbit-icon",
+      "variant": true,
+      "codepoint": 63075
+    },
+    {
+      "name": "stackblitz",
+      "variant": false,
+      "codepoint": 63076
+    },
+    {
+      "name": "stackblitz-icon",
+      "variant": true,
+      "codepoint": 63077
+    },
+    {
+      "name": "stackoverflow",
+      "variant": false,
+      "codepoint": 63078
+    },
+    {
+      "name": "stackoverflow-icon",
+      "variant": true,
+      "codepoint": 63079
+    },
+    {
+      "name": "stackshare",
+      "variant": false,
+      "codepoint": 63080
+    },
+    {
+      "name": "stately",
+      "variant": false,
+      "codepoint": 63081
+    },
+    {
+      "name": "stately-icon",
+      "variant": true,
+      "codepoint": 63082
+    },
+    {
+      "name": "statuspage",
+      "variant": false,
+      "codepoint": 63083
+    },
+    {
+      "name": "stdlib",
+      "variant": false,
+      "codepoint": 63084
+    },
+    {
+      "name": "stdlib-icon",
+      "variant": true,
+      "codepoint": 63085
+    },
+    {
+      "name": "steam",
+      "variant": false,
+      "codepoint": 63086
+    },
+    {
+      "name": "stenciljs",
+      "variant": false,
+      "codepoint": 63087
+    },
+    {
+      "name": "stenciljs-icon",
+      "variant": true,
+      "codepoint": 63088
+    },
+    {
+      "name": "stepsize",
+      "variant": false,
+      "codepoint": 63089
+    },
+    {
+      "name": "stepsize-icon",
+      "variant": true,
+      "codepoint": 63090
+    },
+    {
+      "name": "stetho",
+      "variant": false,
+      "codepoint": 63091
+    },
+    {
+      "name": "stickermule",
+      "variant": false,
+      "codepoint": 63092
+    },
+    {
+      "name": "stigg",
+      "variant": false,
+      "codepoint": 63093
+    },
+    {
+      "name": "stigg-icon",
+      "variant": true,
+      "codepoint": 63094
+    },
+    {
+      "name": "stimulus",
+      "variant": false,
+      "codepoint": 63095
+    },
+    {
+      "name": "stimulus-icon",
+      "variant": true,
+      "codepoint": 63096
+    },
+    {
+      "name": "stitch",
+      "variant": false,
+      "codepoint": 63097
+    },
+    {
+      "name": "stoplight",
+      "variant": false,
+      "codepoint": 63098
+    },
+    {
+      "name": "storyblocks",
+      "variant": false,
+      "codepoint": 63099
+    },
+    {
+      "name": "storyblocks-icon",
+      "variant": true,
+      "codepoint": 63100
+    },
+    {
+      "name": "storyblok",
+      "variant": false,
+      "codepoint": 63101
+    },
+    {
+      "name": "storyblok-icon",
+      "variant": true,
+      "codepoint": 63102
+    },
+    {
+      "name": "storybook",
+      "variant": false,
+      "codepoint": 63103
+    },
+    {
+      "name": "storybook-icon",
+      "variant": true,
+      "codepoint": 63104
+    },
+    {
+      "name": "strapi",
+      "variant": false,
+      "codepoint": 63105
+    },
+    {
+      "name": "strapi-icon",
+      "variant": true,
+      "codepoint": 63106
+    },
+    {
+      "name": "streamlit",
+      "variant": false,
+      "codepoint": 63107
+    },
+    {
+      "name": "strider",
+      "variant": false,
+      "codepoint": 63108
+    },
+    {
+      "name": "stripe",
+      "variant": false,
+      "codepoint": 63109
+    },
+    {
+      "name": "struts",
+      "variant": false,
+      "codepoint": 63110
+    },
+    {
+      "name": "styleci",
+      "variant": false,
+      "codepoint": 63111
+    },
+    {
+      "name": "stylefmt",
+      "variant": false,
+      "codepoint": 63112
+    },
+    {
+      "name": "stylelint",
+      "variant": false,
+      "codepoint": 63113
+    },
+    {
+      "name": "stylis",
+      "variant": false,
+      "codepoint": 63114
+    },
+    {
+      "name": "stylus",
+      "variant": false,
+      "codepoint": 63115
+    },
+    {
+      "name": "stytch",
+      "variant": false,
+      "codepoint": 63116
+    },
+    {
+      "name": "sublimetext",
+      "variant": false,
+      "codepoint": 63117
+    },
+    {
+      "name": "sublimetext-icon",
+      "variant": true,
+      "codepoint": 63118
+    },
+    {
+      "name": "subversion",
+      "variant": false,
+      "codepoint": 63119
+    },
+    {
+      "name": "supabase",
+      "variant": false,
+      "codepoint": 63120
+    },
+    {
+      "name": "supabase-icon",
+      "variant": true,
+      "codepoint": 63121
+    },
+    {
+      "name": "supertokens",
+      "variant": false,
+      "codepoint": 63122
+    },
+    {
+      "name": "supertokens-icon",
+      "variant": true,
+      "codepoint": 63123
+    },
+    {
+      "name": "surrealdb",
+      "variant": false,
+      "codepoint": 63124
+    },
+    {
+      "name": "surrealdb-icon",
+      "variant": true,
+      "codepoint": 63125
+    },
+    {
+      "name": "survicate",
+      "variant": false,
+      "codepoint": 63126
+    },
+    {
+      "name": "survicate-icon",
+      "variant": true,
+      "codepoint": 63127
+    },
+    {
+      "name": "suse",
+      "variant": false,
+      "codepoint": 63128
+    },
+    {
+      "name": "susy",
+      "variant": false,
+      "codepoint": 63129
+    },
+    {
+      "name": "svelte",
+      "variant": false,
+      "codepoint": 63130
+    },
+    {
+      "name": "svelte-icon",
+      "variant": true,
+      "codepoint": 63131
+    },
+    {
+      "name": "svelte-kit",
+      "variant": false,
+      "codepoint": 63132
+    },
+    {
+      "name": "svg",
+      "variant": false,
+      "codepoint": 63133
+    },
+    {
+      "name": "svgator",
+      "variant": false,
+      "codepoint": 63134
+    },
+    {
+      "name": "swagger",
+      "variant": false,
+      "codepoint": 63135
+    },
+    {
+      "name": "swc",
+      "variant": false,
+      "codepoint": 63136
+    },
+    {
+      "name": "swift",
+      "variant": false,
+      "codepoint": 63137
+    },
+    {
+      "name": "swiftype",
+      "variant": false,
+      "codepoint": 63138
+    },
+    {
+      "name": "swimm",
+      "variant": false,
+      "codepoint": 63139
+    },
+    {
+      "name": "swr",
+      "variant": false,
+      "codepoint": 63140
+    },
+    {
+      "name": "symfony",
+      "variant": false,
+      "codepoint": 63141
+    },
+    {
+      "name": "sysdig",
+      "variant": false,
+      "codepoint": 63142
+    },
+    {
+      "name": "sysdig-icon",
+      "variant": true,
+      "codepoint": 63143
+    },
+    {
+      "name": "t3",
+      "variant": false,
+      "codepoint": 63144
+    },
+    {
+      "name": "tableau",
+      "variant": false,
+      "codepoint": 63145
+    },
+    {
+      "name": "tableau-icon",
+      "variant": true,
+      "codepoint": 63146
+    },
+    {
+      "name": "tailwind",
+      "variant": false,
+      "codepoint": 63147
+    },
+    {
+      "name": "tailwind-icon",
+      "variant": true,
+      "codepoint": 63148
+    },
+    {
+      "name": "tapcart",
+      "variant": false,
+      "codepoint": 63149
+    },
+    {
+      "name": "tapcart-icon",
+      "variant": true,
+      "codepoint": 63150
+    },
+    {
+      "name": "taskade",
+      "variant": false,
+      "codepoint": 63151
+    },
+    {
+      "name": "taskade-icon",
+      "variant": true,
+      "codepoint": 63152
+    },
+    {
+      "name": "tauri",
+      "variant": false,
+      "codepoint": 63153
+    },
+    {
+      "name": "tealium",
+      "variant": false,
+      "codepoint": 63154
+    },
+    {
+      "name": "teamcity",
+      "variant": false,
+      "codepoint": 63155
+    },
+    {
+      "name": "teamgrid",
+      "variant": false,
+      "codepoint": 63156
+    },
+    {
+      "name": "teamwork",
+      "variant": false,
+      "codepoint": 63157
+    },
+    {
+      "name": "teamwork-icon",
+      "variant": true,
+      "codepoint": 63158
+    },
+    {
+      "name": "telegram",
+      "variant": false,
+      "codepoint": 63159
+    },
+    {
+      "name": "tensorflow",
+      "variant": false,
+      "codepoint": 63160
+    },
+    {
+      "name": "terminal",
+      "variant": false,
+      "codepoint": 63161
+    },
+    {
+      "name": "terraform",
+      "variant": false,
+      "codepoint": 63162
+    },
+    {
+      "name": "terraform-icon",
+      "variant": true,
+      "codepoint": 63163
+    },
+    {
+      "name": "terser",
+      "variant": false,
+      "codepoint": 63164
+    },
+    {
+      "name": "terser-icon",
+      "variant": true,
+      "codepoint": 63165
+    },
+    {
+      "name": "testcafe",
+      "variant": false,
+      "codepoint": 63166
+    },
+    {
+      "name": "testing-library",
+      "variant": false,
+      "codepoint": 63167
+    },
+    {
+      "name": "testlodge",
+      "variant": false,
+      "codepoint": 63168
+    },
+    {
+      "name": "threejs",
+      "variant": false,
+      "codepoint": 63169
+    },
+    {
+      "name": "thymeleaf",
+      "variant": false,
+      "codepoint": 63170
+    },
+    {
+      "name": "thymeleaf-icon",
+      "variant": true,
+      "codepoint": 63171
+    },
+    {
+      "name": "tidal",
+      "variant": false,
+      "codepoint": 63172
+    },
+    {
+      "name": "tidal-icon",
+      "variant": true,
+      "codepoint": 63173
+    },
+    {
+      "name": "tiktok",
+      "variant": false,
+      "codepoint": 63174
+    },
+    {
+      "name": "tiktok-icon",
+      "variant": true,
+      "codepoint": 63175
+    },
+    {
+      "name": "tnw",
+      "variant": false,
+      "codepoint": 63176
+    },
+    {
+      "name": "todoist",
+      "variant": false,
+      "codepoint": 63177
+    },
+    {
+      "name": "todoist-icon",
+      "variant": true,
+      "codepoint": 63178
+    },
+    {
+      "name": "todomvc",
+      "variant": false,
+      "codepoint": 63179
+    },
+    {
+      "name": "together",
+      "variant": false,
+      "codepoint": 63180
+    },
+    {
+      "name": "tomcat",
+      "variant": false,
+      "codepoint": 63181
+    },
+    {
+      "name": "toml",
+      "variant": false,
+      "codepoint": 63182
+    },
+    {
+      "name": "tor",
+      "variant": false,
+      "codepoint": 63183
+    },
+    {
+      "name": "tor-browser",
+      "variant": false,
+      "codepoint": 63184
+    },
+    {
+      "name": "traackr",
+      "variant": false,
+      "codepoint": 63185
+    },
+    {
+      "name": "trac",
+      "variant": false,
+      "codepoint": 63186
+    },
+    {
+      "name": "travis-ci",
+      "variant": false,
+      "codepoint": 63187
+    },
+    {
+      "name": "treasuredata",
+      "variant": false,
+      "codepoint": 63188
+    },
+    {
+      "name": "treasuredata-icon",
+      "variant": true,
+      "codepoint": 63189
+    },
+    {
+      "name": "treehouse",
+      "variant": false,
+      "codepoint": 63190
+    },
+    {
+      "name": "treehouse-icon",
+      "variant": true,
+      "codepoint": 63191
+    },
+    {
+      "name": "trello",
+      "variant": false,
+      "codepoint": 63192
+    },
+    {
+      "name": "trpc",
+      "variant": false,
+      "codepoint": 63193
+    },
+    {
+      "name": "tsnode",
+      "variant": false,
+      "codepoint": 63194
+    },
+    {
+      "name": "tsuru",
+      "variant": false,
+      "codepoint": 63195
+    },
+    {
+      "name": "tumblr",
+      "variant": false,
+      "codepoint": 63196
+    },
+    {
+      "name": "tumblr-icon",
+      "variant": true,
+      "codepoint": 63197
+    },
+    {
+      "name": "tunein",
+      "variant": false,
+      "codepoint": 63198
+    },
+    {
+      "name": "tuple",
+      "variant": false,
+      "codepoint": 63199
+    },
+    {
+      "name": "turbopack",
+      "variant": false,
+      "codepoint": 63200
+    },
+    {
+      "name": "turbopack-icon",
+      "variant": true,
+      "codepoint": 63201
+    },
+    {
+      "name": "turborepo",
+      "variant": false,
+      "codepoint": 63202
+    },
+    {
+      "name": "turborepo-icon",
+      "variant": true,
+      "codepoint": 63203
+    },
+    {
+      "name": "turret",
+      "variant": false,
+      "codepoint": 63204
+    },
+    {
+      "name": "twilio",
+      "variant": false,
+      "codepoint": 63205
+    },
+    {
+      "name": "twilio-icon",
+      "variant": true,
+      "codepoint": 63206
+    },
+    {
+      "name": "twitch",
+      "variant": false,
+      "codepoint": 63207
+    },
+    {
+      "name": "twitter",
+      "variant": false,
+      "codepoint": 63208
+    },
+    {
+      "name": "typeform",
+      "variant": false,
+      "codepoint": 63209
+    },
+    {
+      "name": "typeform-icon",
+      "variant": true,
+      "codepoint": 63210
+    },
+    {
+      "name": "typeorm",
+      "variant": false,
+      "codepoint": 63211
+    },
+    {
+      "name": "typescript",
+      "variant": false,
+      "codepoint": 63212
+    },
+    {
+      "name": "typescript-icon",
+      "variant": true,
+      "codepoint": 63213
+    },
+    {
+      "name": "typescript-icon-round",
+      "variant": false,
+      "codepoint": 63214
+    },
+    {
+      "name": "typesense",
+      "variant": false,
+      "codepoint": 63215
+    },
+    {
+      "name": "typesense-icon",
+      "variant": true,
+      "codepoint": 63216
+    },
+    {
+      "name": "typo3",
+      "variant": false,
+      "codepoint": 63217
+    },
+    {
+      "name": "typo3-icon",
+      "variant": true,
+      "codepoint": 63218
+    },
+    {
+      "name": "ubuntu",
+      "variant": false,
+      "codepoint": 63219
+    },
+    {
+      "name": "udacity",
+      "variant": false,
+      "codepoint": 63220
+    },
+    {
+      "name": "udacity-icon",
+      "variant": true,
+      "codepoint": 63221
+    },
+    {
+      "name": "udemy",
+      "variant": false,
+      "codepoint": 63222
+    },
+    {
+      "name": "udemy-icon",
+      "variant": true,
+      "codepoint": 63223
+    },
+    {
+      "name": "uikit",
+      "variant": false,
+      "codepoint": 63224
+    },
+    {
+      "name": "unbounce",
+      "variant": false,
+      "codepoint": 63225
+    },
+    {
+      "name": "unbounce-icon",
+      "variant": true,
+      "codepoint": 63226
+    },
+    {
+      "name": "undertow",
+      "variant": false,
+      "codepoint": 63227
+    },
+    {
+      "name": "unitjs",
+      "variant": false,
+      "codepoint": 63228
+    },
+    {
+      "name": "unito",
+      "variant": false,
+      "codepoint": 63229
+    },
+    {
+      "name": "unito-icon",
+      "variant": true,
+      "codepoint": 63230
+    },
+    {
+      "name": "unity",
+      "variant": false,
+      "codepoint": 63231
+    },
+    {
+      "name": "unocss",
+      "variant": false,
+      "codepoint": 63232
+    },
+    {
+      "name": "unrealengine",
+      "variant": false,
+      "codepoint": 63233
+    },
+    {
+      "name": "unrealengine-icon",
+      "variant": true,
+      "codepoint": 63234
+    },
+    {
+      "name": "upcase",
+      "variant": false,
+      "codepoint": 63235
+    },
+    {
+      "name": "upstash",
+      "variant": false,
+      "codepoint": 63236
+    },
+    {
+      "name": "upstash-icon",
+      "variant": true,
+      "codepoint": 63237
+    },
+    {
+      "name": "upwork",
+      "variant": false,
+      "codepoint": 63238
+    },
+    {
+      "name": "user-testing",
+      "variant": false,
+      "codepoint": 63239
+    },
+    {
+      "name": "user-testing-icon",
+      "variant": true,
+      "codepoint": 63240
+    },
+    {
+      "name": "uservoice",
+      "variant": false,
+      "codepoint": 63241
+    },
+    {
+      "name": "uservoice-icon",
+      "variant": true,
+      "codepoint": 63242
+    },
+    {
+      "name": "uwsgi",
+      "variant": false,
+      "codepoint": 63243
+    },
+    {
+      "name": "v8",
+      "variant": false,
+      "codepoint": 63244
+    },
+    {
+      "name": "vaadin",
+      "variant": false,
+      "codepoint": 63245
+    },
+    {
+      "name": "vaddy",
+      "variant": false,
+      "codepoint": 63246
+    },
+    {
+      "name": "vagrant",
+      "variant": false,
+      "codepoint": 63247
+    },
+    {
+      "name": "vagrant-icon",
+      "variant": true,
+      "codepoint": 63248
+    },
+    {
+      "name": "vault",
+      "variant": false,
+      "codepoint": 63249
+    },
+    {
+      "name": "vault-icon",
+      "variant": true,
+      "codepoint": 63250
+    },
+    {
+      "name": "vector",
+      "variant": false,
+      "codepoint": 63251
+    },
+    {
+      "name": "vercel",
+      "variant": false,
+      "codepoint": 63252
+    },
+    {
+      "name": "vercel-icon",
+      "variant": true,
+      "codepoint": 63253
+    },
+    {
+      "name": "verdaccio",
+      "variant": false,
+      "codepoint": 63254
+    },
+    {
+      "name": "verdaccio-icon",
+      "variant": true,
+      "codepoint": 63255
+    },
+    {
+      "name": "vernemq",
+      "variant": false,
+      "codepoint": 63256
+    },
+    {
+      "name": "vim",
+      "variant": false,
+      "codepoint": 63257
+    },
+    {
+      "name": "vimeo",
+      "variant": false,
+      "codepoint": 63258
+    },
+    {
+      "name": "vimeo-icon",
+      "variant": true,
+      "codepoint": 63259
+    },
+    {
+      "name": "visa",
+      "variant": false,
+      "codepoint": 63260
+    },
+    {
+      "name": "visaelectron",
+      "variant": false,
+      "codepoint": 63261
+    },
+    {
+      "name": "visual-studio",
+      "variant": false,
+      "codepoint": 63262
+    },
+    {
+      "name": "visual-studio-code",
+      "variant": false,
+      "codepoint": 63263
+    },
+    {
+      "name": "vite",
+      "variant": false,
+      "codepoint": 63264
+    },
+    {
+      "name": "vitess",
+      "variant": false,
+      "codepoint": 63265
+    },
+    {
+      "name": "vitest",
+      "variant": false,
+      "codepoint": 63266
+    },
+    {
+      "name": "vivaldi",
+      "variant": false,
+      "codepoint": 63267
+    },
+    {
+      "name": "vivaldi-icon",
+      "variant": true,
+      "codepoint": 63268
+    },
+    {
+      "name": "vlang",
+      "variant": false,
+      "codepoint": 63269
+    },
+    {
+      "name": "vue",
+      "variant": false,
+      "codepoint": 63270
+    },
+    {
+      "name": "vuetify",
+      "variant": false,
+      "codepoint": 63271
+    },
+    {
+      "name": "vueuse",
+      "variant": false,
+      "codepoint": 63272
+    },
+    {
+      "name": "vulkan",
+      "variant": false,
+      "codepoint": 63273
+    },
+    {
+      "name": "vultr",
+      "variant": false,
+      "codepoint": 63274
+    },
+    {
+      "name": "vultr-icon",
+      "variant": true,
+      "codepoint": 63275
+    },
+    {
+      "name": "vwo",
+      "variant": false,
+      "codepoint": 63276
+    },
+    {
+      "name": "w3c",
+      "variant": false,
+      "codepoint": 63277
+    },
+    {
+      "name": "waffle",
+      "variant": false,
+      "codepoint": 63278
+    },
+    {
+      "name": "wagtail",
+      "variant": false,
+      "codepoint": 63279
+    },
+    {
+      "name": "wakatime",
+      "variant": false,
+      "codepoint": 63280
+    },
+    {
+      "name": "walkme",
+      "variant": false,
+      "codepoint": 63281
+    },
+    {
+      "name": "watchman",
+      "variant": false,
+      "codepoint": 63282
+    },
+    {
+      "name": "waypoint",
+      "variant": false,
+      "codepoint": 63283
+    },
+    {
+      "name": "waypoint-icon",
+      "variant": true,
+      "codepoint": 63284
+    },
+    {
+      "name": "wayscript",
+      "variant": false,
+      "codepoint": 63285
+    },
+    {
+      "name": "wayscript-icon",
+      "variant": true,
+      "codepoint": 63286
+    },
+    {
+      "name": "wearos",
+      "variant": false,
+      "codepoint": 63287
+    },
+    {
+      "name": "weave",
+      "variant": false,
+      "codepoint": 63288
+    },
+    {
+      "name": "web3js",
+      "variant": false,
+      "codepoint": 63289
+    },
+    {
+      "name": "webassembly",
+      "variant": false,
+      "codepoint": 63290
+    },
+    {
+      "name": "webcomponents",
+      "variant": false,
+      "codepoint": 63291
+    },
+    {
+      "name": "webdev",
+      "variant": false,
+      "codepoint": 63292
+    },
+    {
+      "name": "webdev-icon",
+      "variant": true,
+      "codepoint": 63293
+    },
+    {
+      "name": "webdriverio",
+      "variant": false,
+      "codepoint": 63294
+    },
+    {
+      "name": "webflow",
+      "variant": false,
+      "codepoint": 63295
+    },
+    {
+      "name": "webgpu",
+      "variant": false,
+      "codepoint": 63296
+    },
+    {
+      "name": "webhint",
+      "variant": false,
+      "codepoint": 63297
+    },
+    {
+      "name": "webhint-icon",
+      "variant": true,
+      "codepoint": 63298
+    },
+    {
+      "name": "webhooks",
+      "variant": false,
+      "codepoint": 63299
+    },
+    {
+      "name": "webix",
+      "variant": false,
+      "codepoint": 63300
+    },
+    {
+      "name": "webix-icon",
+      "variant": true,
+      "codepoint": 63301
+    },
+    {
+      "name": "webkit",
+      "variant": false,
+      "codepoint": 63302
+    },
+    {
+      "name": "webmin",
+      "variant": false,
+      "codepoint": 63303
+    },
+    {
+      "name": "webpack",
+      "variant": false,
+      "codepoint": 63304
+    },
+    {
+      "name": "webplatform",
+      "variant": false,
+      "codepoint": 63305
+    },
+    {
+      "name": "webrtc",
+      "variant": false,
+      "codepoint": 63306
+    },
+    {
+      "name": "websocket",
+      "variant": false,
+      "codepoint": 63307
+    },
+    {
+      "name": "webstorm",
+      "variant": false,
+      "codepoint": 63308
+    },
+    {
+      "name": "webtorrent",
+      "variant": false,
+      "codepoint": 63309
+    },
+    {
+      "name": "weebly",
+      "variant": false,
+      "codepoint": 63310
+    },
+    {
+      "name": "whalar",
+      "variant": false,
+      "codepoint": 63311
+    },
+    {
+      "name": "whalar-icon",
+      "variant": true,
+      "codepoint": 63312
+    },
+    {
+      "name": "whatsapp",
+      "variant": false,
+      "codepoint": 63313
+    },
+    {
+      "name": "whatsapp-icon",
+      "variant": true,
+      "codepoint": 63314
+    },
+    {
+      "name": "whatwg",
+      "variant": false,
+      "codepoint": 63315
+    },
+    {
+      "name": "wicket",
+      "variant": false,
+      "codepoint": 63316
+    },
+    {
+      "name": "wicket-icon",
+      "variant": true,
+      "codepoint": 63317
+    },
+    {
+      "name": "wifi",
+      "variant": false,
+      "codepoint": 63318
+    },
+    {
+      "name": "wildfly",
+      "variant": false,
+      "codepoint": 63319
+    },
+    {
+      "name": "windi-css",
+      "variant": false,
+      "codepoint": 63320
+    },
+    {
+      "name": "winglang",
+      "variant": false,
+      "codepoint": 63321
+    },
+    {
+      "name": "winglang-icon",
+      "variant": true,
+      "codepoint": 63322
+    },
+    {
+      "name": "wire",
+      "variant": false,
+      "codepoint": 63323
+    },
+    {
+      "name": "wix",
+      "variant": false,
+      "codepoint": 63324
+    },
+    {
+      "name": "woocommerce",
+      "variant": false,
+      "codepoint": 63325
+    },
+    {
+      "name": "woocommerce-icon",
+      "variant": true,
+      "codepoint": 63326
+    },
+    {
+      "name": "woopra",
+      "variant": false,
+      "codepoint": 63327
+    },
+    {
+      "name": "wordpress",
+      "variant": false,
+      "codepoint": 63328
+    },
+    {
+      "name": "wordpress-icon",
+      "variant": true,
+      "codepoint": 63329
+    },
+    {
+      "name": "wordpress-icon-alt",
+      "variant": false,
+      "codepoint": 63330
+    },
+    {
+      "name": "workboard",
+      "variant": false,
+      "codepoint": 63331
+    },
+    {
+      "name": "workos",
+      "variant": false,
+      "codepoint": 63332
+    },
+    {
+      "name": "workos-icon",
+      "variant": true,
+      "codepoint": 63333
+    },
+    {
+      "name": "workplace",
+      "variant": false,
+      "codepoint": 63334
+    },
+    {
+      "name": "workplace-icon",
+      "variant": true,
+      "codepoint": 63335
+    },
+    {
+      "name": "wpengine",
+      "variant": false,
+      "codepoint": 63336
+    },
+    {
+      "name": "wufoo",
+      "variant": false,
+      "codepoint": 63337
+    },
+    {
+      "name": "xai",
+      "variant": false,
+      "codepoint": 63338
+    },
+    {
+      "name": "xamarin",
+      "variant": false,
+      "codepoint": 63339
+    },
+    {
+      "name": "xampp",
+      "variant": false,
+      "codepoint": 63340
+    },
+    {
+      "name": "xata",
+      "variant": false,
+      "codepoint": 63341
+    },
+    {
+      "name": "xata-icon",
+      "variant": true,
+      "codepoint": 63342
+    },
+    {
+      "name": "xcart",
+      "variant": false,
+      "codepoint": 63343
+    },
+    {
+      "name": "xcode",
+      "variant": false,
+      "codepoint": 63344
+    },
+    {
+      "name": "xero",
+      "variant": false,
+      "codepoint": 63345
+    },
+    {
+      "name": "xray",
+      "variant": false,
+      "codepoint": 63346
+    },
+    {
+      "name": "xstate",
+      "variant": false,
+      "codepoint": 63347
+    },
+    {
+      "name": "xtend",
+      "variant": false,
+      "codepoint": 63348
+    },
+    {
+      "name": "xwiki",
+      "variant": false,
+      "codepoint": 63349
+    },
+    {
+      "name": "xwiki-icon",
+      "variant": true,
+      "codepoint": 63350
+    },
+    {
+      "name": "yahoo",
+      "variant": false,
+      "codepoint": 63351
+    },
+    {
+      "name": "yaml",
+      "variant": false,
+      "codepoint": 63352
+    },
+    {
+      "name": "yammer",
+      "variant": false,
+      "codepoint": 63353
+    },
+    {
+      "name": "yandex",
+      "variant": false,
+      "codepoint": 63354
+    },
+    {
+      "name": "yarn",
+      "variant": false,
+      "codepoint": 63355
+    },
+    {
+      "name": "ycombinator",
+      "variant": false,
+      "codepoint": 63356
+    },
+    {
+      "name": "yii",
+      "variant": false,
+      "codepoint": 63357
+    },
+    {
+      "name": "youtrack",
+      "variant": false,
+      "codepoint": 63358
+    },
+    {
+      "name": "youtube",
+      "variant": false,
+      "codepoint": 63359
+    },
+    {
+      "name": "youtube-icon",
+      "variant": true,
+      "codepoint": 63360
+    },
+    {
+      "name": "yugabyte",
+      "variant": false,
+      "codepoint": 63361
+    },
+    {
+      "name": "yugabyte-icon",
+      "variant": true,
+      "codepoint": 63362
+    },
+    {
+      "name": "zabbix",
+      "variant": false,
+      "codepoint": 63363
+    },
+    {
+      "name": "zai",
+      "variant": false,
+      "codepoint": 63364
+    },
+    {
+      "name": "zapier",
+      "variant": false,
+      "codepoint": 63365
+    },
+    {
+      "name": "zend-framework",
+      "variant": false,
+      "codepoint": 63366
+    },
+    {
+      "name": "zendesk",
+      "variant": false,
+      "codepoint": 63367
+    },
+    {
+      "name": "zendesk-icon",
+      "variant": true,
+      "codepoint": 63368
+    },
+    {
+      "name": "zenhub",
+      "variant": false,
+      "codepoint": 63369
+    },
+    {
+      "name": "zenhub-icon",
+      "variant": true,
+      "codepoint": 63370
+    },
+    {
+      "name": "zeroheight",
+      "variant": false,
+      "codepoint": 63371
+    },
+    {
+      "name": "zeroheight-icon",
+      "variant": true,
+      "codepoint": 63372
+    },
+    {
+      "name": "zig",
+      "variant": false,
+      "codepoint": 63373
+    },
+    {
+      "name": "zod",
+      "variant": false,
+      "codepoint": 63374
+    },
+    {
+      "name": "zoom",
+      "variant": false,
+      "codepoint": 63375
+    },
+    {
+      "name": "zoom-icon",
+      "variant": true,
+      "codepoint": 63376
+    },
+    {
+      "name": "zorin-os",
+      "variant": false,
+      "codepoint": 63377
+    },
+    {
+      "name": "zsh",
+      "variant": false,
+      "codepoint": 63378
+    },
+    {
+      "name": "zube",
+      "variant": false,
+      "codepoint": 63379
+    },
+    {
+      "name": "zulip",
+      "variant": false,
+      "codepoint": 63380
+    },
+    {
+      "name": "zulip-icon",
+      "variant": true,
+      "codepoint": 63381
+    },
+    {
+      "name": "zwave",
+      "variant": false,
+      "codepoint": 63382
+    },
+    {
+      "name": "claude-icon",
+      "variant": true,
+      "codepoint": 63383
+    },
+    {
+      "name": "claude",
+      "variant": false,
+      "codepoint": 63384
+    },
+    {
+      "name": "cursor-icon",
+      "variant": true,
+      "codepoint": 63385
+    },
+    {
+      "name": "cursor",
+      "variant": false,
+      "codepoint": 63386
+    },
+    {
+      "name": "aws-bedrock-icon",
+      "variant": true,
+      "codepoint": 63388
+    },
+    {
+      "name": "aws-bedrock",
+      "variant": false,
+      "codepoint": 63389
+    },
+    {
+      "name": "cohere-icon",
+      "variant": true,
+      "codepoint": 63390
+    },
+    {
+      "name": "cohere",
+      "variant": false,
+      "codepoint": 63391
+    },
+    {
+      "name": "crewai-icon",
+      "variant": true,
+      "codepoint": 63392
+    },
+    {
+      "name": "crewai",
+      "variant": false,
+      "codepoint": 63393
+    },
+    {
+      "name": "dify-icon",
+      "variant": true,
+      "codepoint": 63394
+    },
+    {
+      "name": "dify",
+      "variant": false,
+      "codepoint": 63395
+    },
+    {
+      "name": "elevenlabs-icon",
+      "variant": true,
+      "codepoint": 63396
+    },
+    {
+      "name": "elevenlabs",
+      "variant": false,
+      "codepoint": 63397
+    },
+    {
+      "name": "google-gemini-icon",
+      "variant": true,
+      "codepoint": 63398
+    },
+    {
+      "name": "grok-icon",
+      "variant": true,
+      "codepoint": 63399
+    },
+    {
+      "name": "grok",
+      "variant": false,
+      "codepoint": 63400
+    },
+    {
+      "name": "langgraph-icon",
+      "variant": true,
+      "codepoint": 63401
+    },
+    {
+      "name": "llamaindex-icon",
+      "variant": true,
+      "codepoint": 63402
+    },
+    {
+      "name": "llamaindex",
+      "variant": false,
+      "codepoint": 63403
+    },
+    {
+      "name": "lm-studio-icon",
+      "variant": true,
+      "codepoint": 63404
+    },
+    {
+      "name": "lm-studio",
+      "variant": false,
+      "codepoint": 63405
+    },
+    {
+      "name": "lovable-icon",
+      "variant": true,
+      "codepoint": 63406
+    },
+    {
+      "name": "lovable",
+      "variant": false,
+      "codepoint": 63407
+    },
+    {
+      "name": "macOS",
+      "variant": false,
+      "codepoint": 63408
+    },
+    {
+      "name": "mcp-icon",
+      "variant": true,
+      "codepoint": 63409
+    },
+    {
+      "name": "mcp",
+      "variant": false,
+      "codepoint": 63410
+    },
+    {
+      "name": "meta",
+      "variant": false,
+      "codepoint": 63411
+    },
+    {
+      "name": "n8n-icon",
+      "variant": true,
+      "codepoint": 63412
+    },
+    {
+      "name": "n8n",
+      "variant": false,
+      "codepoint": 63413
+    },
+    {
+      "name": "ollama-icon",
+      "variant": true,
+      "codepoint": 63414
+    },
+    {
+      "name": "ollama",
+      "variant": false,
+      "codepoint": 63415
+    },
+    {
+      "name": "perplexity-icon",
+      "variant": true,
+      "codepoint": 63416
+    },
+    {
+      "name": "perplexity",
+      "variant": false,
+      "codepoint": 63417
+    },
+    {
+      "name": "runway-icon",
+      "variant": true,
+      "codepoint": 63418
+    },
+    {
+      "name": "runway",
+      "variant": false,
+      "codepoint": 63419
+    },
+    {
+      "name": "sora-icon",
+      "variant": true,
+      "codepoint": 63420
+    },
+    {
+      "name": "sora",
+      "variant": false,
+      "codepoint": 63421
+    },
+    {
+      "name": "v0",
+      "variant": false,
+      "codepoint": 63422
+    },
+    {
+      "name": "windsurf-icon",
+      "variant": true,
+      "codepoint": 63423
+    },
+    {
+      "name": "windsurf",
+      "variant": false,
+      "codepoint": 63424
+    },
+    {
+      "name": "adobe-icon",
+      "variant": true,
+      "codepoint": 63425
+    },
+    {
+      "name": "adobe",
+      "variant": false,
+      "codepoint": 63426
+    },
+    {
+      "name": "ai360-icon",
+      "variant": true,
+      "codepoint": 63427
+    },
+    {
+      "name": "ai360",
+      "variant": false,
+      "codepoint": 63428
+    },
+    {
+      "name": "alibaba-cloud-icon",
+      "variant": true,
+      "codepoint": 63429
+    },
+    {
+      "name": "alibaba-cloud",
+      "variant": false,
+      "codepoint": 63430
+    },
+    {
+      "name": "alibaba-icon",
+      "variant": true,
+      "codepoint": 63431
+    },
+    {
+      "name": "alibaba",
+      "variant": false,
+      "codepoint": 63432
+    },
+    {
+      "name": "automatic1111",
+      "variant": false,
+      "codepoint": 63433
+    },
+    {
+      "name": "baidu-icon",
+      "variant": true,
+      "codepoint": 63434
+    },
+    {
+      "name": "baidu",
+      "variant": false,
+      "codepoint": 63435
+    },
+    {
+      "name": "bilibili-icon",
+      "variant": true,
+      "codepoint": 63436
+    },
+    {
+      "name": "bilibili",
+      "variant": false,
+      "codepoint": 63437
+    },
+    {
+      "name": "bytedance-icon",
+      "variant": true,
+      "codepoint": 63438
+    },
+    {
+      "name": "bytedance",
+      "variant": false,
+      "codepoint": 63439
+    },
+    {
+      "name": "capcut-icon",
+      "variant": true,
+      "codepoint": 63440
+    },
+    {
+      "name": "capcut",
+      "variant": false,
+      "codepoint": 63441
+    },
+    {
+      "name": "codex-icon",
+      "variant": true,
+      "codepoint": 63442
+    },
+    {
+      "name": "codex",
+      "variant": false,
+      "codepoint": 63443
+    },
+    {
+      "name": "comfyui-icon",
+      "variant": true,
+      "codepoint": 63444
+    },
+    {
+      "name": "comfyui",
+      "variant": false,
+      "codepoint": 63445
+    },
+    {
+      "name": "dall-e-icon",
+      "variant": true,
+      "codepoint": 63446
+    },
+    {
+      "name": "dall-e",
+      "variant": false,
+      "codepoint": 63447
+    },
+    {
+      "name": "deepl-icon",
+      "variant": true,
+      "codepoint": 63448
+    },
+    {
+      "name": "deepl",
+      "variant": false,
+      "codepoint": 63449
+    },
+    {
+      "name": "doubao-icon",
+      "variant": true,
+      "codepoint": 63450
+    },
+    {
+      "name": "doubao",
+      "variant": false,
+      "codepoint": 63451
+    },
+    {
+      "name": "google-deepmind-icon",
+      "variant": true,
+      "codepoint": 63452
+    },
+    {
+      "name": "google-deepmind",
+      "variant": false,
+      "codepoint": 63453
+    },
+    {
+      "name": "google-vertex-ai-icon",
+      "variant": true,
+      "codepoint": 63454
+    },
+    {
+      "name": "google-vertex-ai",
+      "variant": false,
+      "codepoint": 63455
+    },
+    {
+      "name": "huawei-cloud-icon",
+      "variant": true,
+      "codepoint": 63456
+    },
+    {
+      "name": "huawei-cloud",
+      "variant": false,
+      "codepoint": 63457
+    },
+    {
+      "name": "huawei-icon",
+      "variant": true,
+      "codepoint": 63458
+    },
+    {
+      "name": "huawei",
+      "variant": false,
+      "codepoint": 63459
+    },
+    {
+      "name": "manus-icon",
+      "variant": true,
+      "codepoint": 63460
+    },
+    {
+      "name": "manus",
+      "variant": false,
+      "codepoint": 63461
+    },
+    {
+      "name": "opencode-icon",
+      "variant": true,
+      "codepoint": 63462
+    },
+    {
+      "name": "opencode",
+      "variant": false,
+      "codepoint": 63463
+    },
+    {
+      "name": "openrouter-icon",
+      "variant": true,
+      "codepoint": 63464
+    },
+    {
+      "name": "openrouter",
+      "variant": false,
+      "codepoint": 63465
+    },
+    {
+      "name": "qwen-icon",
+      "variant": true,
+      "codepoint": 63466
+    },
+    {
+      "name": "qwen",
+      "variant": false,
+      "codepoint": 63467
+    },
+    {
+      "name": "tencent-icon",
+      "variant": true,
+      "codepoint": 63468
+    },
+    {
+      "name": "tencent",
+      "variant": false,
+      "codepoint": 63469
+    },
+    {
+      "name": "vllm-icon",
+      "variant": true,
+      "codepoint": 63470
+    },
+    {
+      "name": "vllm",
+      "variant": false,
+      "codepoint": 63471
+    },
+    {
+      "name": "wenxin-icon",
+      "variant": true,
+      "codepoint": 63472
+    },
+    {
+      "name": "wenxin",
+      "variant": false,
+      "codepoint": 63473
+    },
+    {
+      "name": "adobe-firefly-icon",
+      "variant": true,
+      "codepoint": 63474
+    },
+    {
+      "name": "adobe-firefly",
+      "variant": false,
+      "codepoint": 63475
+    },
+    {
+      "name": "algolia-docsearch-icon",
+      "variant": true,
+      "codepoint": 63476
+    },
+    {
+      "name": "algolia-docsearch",
+      "variant": false,
+      "codepoint": 63477
+    },
+    {
+      "name": "amazon-nova-icon",
+      "variant": true,
+      "codepoint": 63478
+    },
+    {
+      "name": "amazon-nova",
+      "variant": false,
+      "codepoint": 63479
+    },
+    {
+      "name": "baidu-cloud-icon",
+      "variant": true,
+      "codepoint": 63480
+    },
+    {
+      "name": "baidu-cloud",
+      "variant": false,
+      "codepoint": 63481
+    },
+    {
+      "name": "chatglm-icon",
+      "variant": true,
+      "codepoint": 63482
+    },
+    {
+      "name": "chatglm",
+      "variant": false,
+      "codepoint": 63483
+    },
+    {
+      "name": "civitai-icon",
+      "variant": true,
+      "codepoint": 63484
+    },
+    {
+      "name": "civitai",
+      "variant": false,
+      "codepoint": 63485
+    },
+    {
+      "name": "cohere-aya-icon",
+      "variant": true,
+      "codepoint": 63486
+    },
+    {
+      "name": "cohere-aya",
+      "variant": false,
+      "codepoint": 63487
+    },
+    {
+      "name": "coqui-icon",
+      "variant": true,
+      "codepoint": 63488
+    },
+    {
+      "name": "coqui",
+      "variant": false,
+      "codepoint": 63489
+    },
+    {
+      "name": "deepai",
+      "variant": false,
+      "codepoint": 63490
+    },
+    {
+      "name": "devin-icon",
+      "variant": true,
+      "codepoint": 63491
+    },
+    {
+      "name": "devin",
+      "variant": false,
+      "codepoint": 63492
+    },
+    {
+      "name": "fish-audio-icon",
+      "variant": true,
+      "codepoint": 63493
+    },
+    {
+      "name": "fish-audio",
+      "variant": false,
+      "codepoint": 63494
+    },
+    {
+      "name": "google-ai-studio-icon",
+      "variant": true,
+      "codepoint": 63495
+    },
+    {
+      "name": "google-ai-studio",
+      "variant": false,
+      "codepoint": 63496
+    },
+    {
+      "name": "google-colab-icon",
+      "variant": true,
+      "codepoint": 63497
+    },
+    {
+      "name": "google-colab",
+      "variant": false,
+      "codepoint": 63498
+    },
+    {
+      "name": "google-gemma-icon",
+      "variant": true,
+      "codepoint": 63499
+    },
+    {
+      "name": "google-gemma",
+      "variant": false,
+      "codepoint": 63500
+    },
+    {
+      "name": "google-notebooklm-icon",
+      "variant": true,
+      "codepoint": 63501
+    },
+    {
+      "name": "google-notebooklm",
+      "variant": false,
+      "codepoint": 63502
+    },
+    {
+      "name": "goose-icon",
+      "variant": true,
+      "codepoint": 63503
+    },
+    {
+      "name": "goose",
+      "variant": false,
+      "codepoint": 63504
+    },
+    {
+      "name": "hailuo-icon",
+      "variant": true,
+      "codepoint": 63505
+    },
+    {
+      "name": "hailuo",
+      "variant": false,
+      "codepoint": 63506
+    },
+    {
+      "name": "ideogram-icon",
+      "variant": true,
+      "codepoint": 63507
+    },
+    {
+      "name": "ideogram",
+      "variant": false,
+      "codepoint": 63508
+    },
+    {
+      "name": "iflytek-cloud-icon",
+      "variant": true,
+      "codepoint": 63509
+    },
+    {
+      "name": "iflytek-cloud",
+      "variant": false,
+      "codepoint": 63510
+    },
+    {
+      "name": "iflytek-spark-icon",
+      "variant": true,
+      "codepoint": 63511
+    },
+    {
+      "name": "iflytek-spark",
+      "variant": false,
+      "codepoint": 63512
+    },
+    {
+      "name": "junie-icon",
+      "variant": true,
+      "codepoint": 63513
+    },
+    {
+      "name": "junie",
+      "variant": false,
+      "codepoint": 63514
+    },
+    {
+      "name": "kagi-icon",
+      "variant": true,
+      "codepoint": 63515
+    },
+    {
+      "name": "kagi",
+      "variant": false,
+      "codepoint": 63516
+    },
+    {
+      "name": "kimi-icon",
+      "variant": true,
+      "codepoint": 63517
+    },
+    {
+      "name": "kimi",
+      "variant": false,
+      "codepoint": 63518
+    },
+    {
+      "name": "kiro-icon",
+      "variant": true,
+      "codepoint": 63519
+    },
+    {
+      "name": "kiro",
+      "variant": false,
+      "codepoint": 63520
+    },
+    {
+      "name": "kling-icon",
+      "variant": true,
+      "codepoint": 63521
+    },
+    {
+      "name": "kling",
+      "variant": false,
+      "codepoint": 63522
+    },
+    {
+      "name": "krea",
+      "variant": false,
+      "codepoint": 63523
+    },
+    {
+      "name": "lovart-icon",
+      "variant": true,
+      "codepoint": 63524
+    },
+    {
+      "name": "lovart",
+      "variant": false,
+      "codepoint": 63525
+    },
+    {
+      "name": "luma-dream-machine",
+      "variant": false,
+      "codepoint": 63526
+    },
+    {
+      "name": "luma-icon",
+      "variant": true,
+      "codepoint": 63527
+    },
+    {
+      "name": "luma",
+      "variant": false,
+      "codepoint": 63528
+    },
+    {
+      "name": "make-icon",
+      "variant": true,
+      "codepoint": 63529
+    },
+    {
+      "name": "make",
+      "variant": false,
+      "codepoint": 63530
+    },
+    {
+      "name": "meshy-icon",
+      "variant": true,
+      "codepoint": 63531
+    },
+    {
+      "name": "meshy",
+      "variant": false,
+      "codepoint": 63532
+    },
+    {
+      "name": "metagpt-icon",
+      "variant": true,
+      "codepoint": 63533
+    },
+    {
+      "name": "metagpt",
+      "variant": false,
+      "codepoint": 63534
+    },
+    {
+      "name": "microsoft-azure-ai",
+      "variant": false,
+      "codepoint": 63535
+    },
+    {
+      "name": "minimax-icon",
+      "variant": true,
+      "codepoint": 63536
+    },
+    {
+      "name": "minimax",
+      "variant": false,
+      "codepoint": 63537
+    },
+    {
+      "name": "monica-icon",
+      "variant": true,
+      "codepoint": 63538
+    },
+    {
+      "name": "monica",
+      "variant": false,
+      "codepoint": 63539
+    },
+    {
+      "name": "moonshot-icon",
+      "variant": true,
+      "codepoint": 63540
+    },
+    {
+      "name": "moonshot",
+      "variant": false,
+      "codepoint": 63541
+    },
+    {
+      "name": "nous-research-icon",
+      "variant": true,
+      "codepoint": 63542
+    },
+    {
+      "name": "nous-research",
+      "variant": false,
+      "codepoint": 63543
+    },
+    {
+      "name": "novelai-icon",
+      "variant": true,
+      "codepoint": 63544
+    },
+    {
+      "name": "novelai",
+      "variant": false,
+      "codepoint": 63545
+    },
+    {
+      "name": "pika-icon",
+      "variant": true,
+      "codepoint": 63546
+    },
+    {
+      "name": "pika",
+      "variant": false,
+      "codepoint": 63547
+    },
+    {
+      "name": "pixverse-icon",
+      "variant": true,
+      "codepoint": 63548
+    },
+    {
+      "name": "pixverse",
+      "variant": false,
+      "codepoint": 63549
+    },
+    {
+      "name": "poe-icon",
+      "variant": true,
+      "codepoint": 63550
+    },
+    {
+      "name": "poe",
+      "variant": false,
+      "codepoint": 63551
+    },
+    {
+      "name": "qiniu-icon",
+      "variant": true,
+      "codepoint": 63552
+    },
+    {
+      "name": "qiniu",
+      "variant": false,
+      "codepoint": 63553
+    },
+    {
+      "name": "railway-icon",
+      "variant": true,
+      "codepoint": 63554
+    },
+    {
+      "name": "railway",
+      "variant": false,
+      "codepoint": 63555
+    },
+    {
+      "name": "sillytavern-icon",
+      "variant": true,
+      "codepoint": 63556
+    },
+    {
+      "name": "sillytavern",
+      "variant": false,
+      "codepoint": 63557
+    },
+    {
+      "name": "statecloud-icon",
+      "variant": true,
+      "codepoint": 63558
+    },
+    {
+      "name": "statecloud",
+      "variant": false,
+      "codepoint": 63559
+    },
+    {
+      "name": "suno",
+      "variant": false,
+      "codepoint": 63560
+    },
+    {
+      "name": "trae-icon",
+      "variant": true,
+      "codepoint": 63561
+    },
+    {
+      "name": "trae",
+      "variant": false,
+      "codepoint": 63562
+    },
+    {
+      "name": "tripo-icon",
+      "variant": true,
+      "codepoint": 63563
+    },
+    {
+      "name": "tripo",
+      "variant": false,
+      "codepoint": 63564
+    },
+    {
+      "name": "venice-icon",
+      "variant": true,
+      "codepoint": 63565
+    },
+    {
+      "name": "venice",
+      "variant": false,
+      "codepoint": 63566
+    },
+    {
+      "name": "volcengine-icon",
+      "variant": true,
+      "codepoint": 63567
+    },
+    {
+      "name": "volcengine",
+      "variant": false,
+      "codepoint": 63568
+    },
+    {
+      "name": "fennel",
+      "variant": false,
+      "codepoint": 63569
+    },
+    {
+      "name": "ferris",
+      "variant": false,
+      "codepoint": 63570
+    },
+    {
+      "name": "adobe-illustrator",
+      "variant": false,
+      "codepoint": 63571
+    },
+    {
+      "name": "adobe-photoshop",
+      "variant": false,
+      "codepoint": 63572
+    },
+    {
+      "name": "airbnb-icon",
+      "variant": true,
+      "codepoint": 63573
+    },
+    {
+      "name": "airbnb",
+      "variant": false,
+      "codepoint": 63574
+    },
+    {
+      "name": "alacritty",
+      "variant": false,
+      "codepoint": 63575
+    },
+    {
+      "name": "aliexpress-icon",
+      "variant": true,
+      "codepoint": 63576
+    },
+    {
+      "name": "aliexpress",
+      "variant": false,
+      "codepoint": 63577
+    },
+    {
+      "name": "binance",
+      "variant": false,
+      "codepoint": 63578
+    },
+    {
+      "name": "canva",
+      "variant": false,
+      "codepoint": 63579
+    },
+    {
+      "name": "chromium",
+      "variant": false,
+      "codepoint": 63580
+    },
+    {
+      "name": "cisco",
+      "variant": false,
+      "codepoint": 63581
+    },
+    {
+      "name": "coinbase-icon",
+      "variant": true,
+      "codepoint": 63582
+    },
+    {
+      "name": "coinbase",
+      "variant": false,
+      "codepoint": 63583
+    },
+    {
+      "name": "dogecoin",
+      "variant": false,
+      "codepoint": 63584
+    },
+    {
+      "name": "ebay",
+      "variant": false,
+      "codepoint": 63585
+    },
+    {
+      "name": "firecrawl-icon",
+      "variant": true,
+      "codepoint": 63586
+    },
+    {
+      "name": "firecrawl",
+      "variant": false,
+      "codepoint": 63587
+    },
+    {
+      "name": "ghostty-icon",
+      "variant": true,
+      "codepoint": 63588
+    },
+    {
+      "name": "ghostty",
+      "variant": false,
+      "codepoint": 63589
+    },
+    {
+      "name": "gimp",
+      "variant": false,
+      "codepoint": 63590
+    },
+    {
+      "name": "godaddy-icon",
+      "variant": true,
+      "codepoint": 63591
+    },
+    {
+      "name": "godaddy",
+      "variant": false,
+      "codepoint": 63592
+    },
+    {
+      "name": "google-antigravity-icon",
+      "variant": true,
+      "codepoint": 63593
+    },
+    {
+      "name": "google-antigravity",
+      "variant": false,
+      "codepoint": 63594
+    },
+    {
+      "name": "google-classroom",
+      "variant": false,
+      "codepoint": 63595
+    },
+    {
+      "name": "google-maps",
+      "variant": false,
+      "codepoint": 63596
+    },
+    {
+      "name": "google-meet",
+      "variant": false,
+      "codepoint": 63597
+    },
+    {
+      "name": "google-sheets",
+      "variant": false,
+      "codepoint": 63598
+    },
+    {
+      "name": "google-slides",
+      "variant": false,
+      "codepoint": 63599
+    },
+    {
+      "name": "home-assistant-icon",
+      "variant": true,
+      "codepoint": 63600
+    },
+    {
+      "name": "home-assistant",
+      "variant": false,
+      "codepoint": 63601
+    },
+    {
+      "name": "hoppscotch",
+      "variant": false,
+      "codepoint": 63602
+    },
+    {
+      "name": "matlab",
+      "variant": false,
+      "codepoint": 63603
+    },
+    {
+      "name": "mermaid",
+      "variant": false,
+      "codepoint": 63604
+    },
+    {
+      "name": "microsoft-access",
+      "variant": false,
+      "codepoint": 63605
+    },
+    {
+      "name": "microsoft-copilot",
+      "variant": false,
+      "codepoint": 63606
+    },
+    {
+      "name": "microsoft-excel",
+      "variant": false,
+      "codepoint": 63607
+    },
+    {
+      "name": "microsoft-office",
+      "variant": false,
+      "codepoint": 63608
+    },
+    {
+      "name": "microsoft-outlook",
+      "variant": false,
+      "codepoint": 63609
+    },
+    {
+      "name": "microsoft-powerpoint",
+      "variant": false,
+      "codepoint": 63610
+    },
+    {
+      "name": "microsoft-powertoys",
+      "variant": false,
+      "codepoint": 63611
+    },
+    {
+      "name": "microsoft-sharepoint",
+      "variant": false,
+      "codepoint": 63612
+    },
+    {
+      "name": "microsoft-word",
+      "variant": false,
+      "codepoint": 63613
+    },
+    {
+      "name": "obs-studio",
+      "variant": false,
+      "codepoint": 63614
+    },
+    {
+      "name": "open-webui",
+      "variant": false,
+      "codepoint": 63615
+    },
+    {
+      "name": "pdf",
+      "variant": false,
+      "codepoint": 63616
+    },
+    {
+      "name": "powershell",
+      "variant": false,
+      "codepoint": 63617
+    },
+    {
+      "name": "proton-mail-icon",
+      "variant": true,
+      "codepoint": 63618
+    },
+    {
+      "name": "proton-mail",
+      "variant": false,
+      "codepoint": 63619
+    },
+    {
+      "name": "proton-vpn-icon",
+      "variant": true,
+      "codepoint": 63620
+    },
+    {
+      "name": "proton-vpn",
+      "variant": false,
+      "codepoint": 63621
+    },
+    {
+      "name": "remotion",
+      "variant": false,
+      "codepoint": 63622
+    },
+    {
+      "name": "shadcn-ui",
+      "variant": false,
+      "codepoint": 63623
+    },
+    {
+      "name": "solana",
+      "variant": false,
+      "codepoint": 63624
+    },
+    {
+      "name": "tabby",
+      "variant": false,
+      "codepoint": 63625
+    },
+    {
+      "name": "tether",
+      "variant": false,
+      "codepoint": 63626
+    },
+    {
+      "name": "uber",
+      "variant": false,
+      "codepoint": 63627
+    },
+    {
+      "name": "uv",
+      "variant": false,
+      "codepoint": 63628
+    },
+    {
+      "name": "warp",
+      "variant": false,
+      "codepoint": 63629
+    },
+    {
+      "name": "zed",
+      "variant": false,
+      "codepoint": 63630
+    },
+    {
+      "name": "adobe-acrobat",
+      "variant": false,
+      "codepoint": 63631
+    },
+    {
+      "name": "adobe-after-effects",
+      "variant": false,
+      "codepoint": 63632
+    },
+    {
+      "name": "adobe-animate",
+      "variant": false,
+      "codepoint": 63633
+    },
+    {
+      "name": "adobe-premiere-pro",
+      "variant": false,
+      "codepoint": 63634
+    },
+    {
+      "name": "affinity-photo",
+      "variant": false,
+      "codepoint": 63635
+    },
+    {
+      "name": "asana-icon",
+      "variant": true,
+      "codepoint": 63636
+    },
+    {
+      "name": "asana",
+      "variant": false,
+      "codepoint": 63637
+    },
+    {
+      "name": "babel",
+      "variant": false,
+      "codepoint": 63638
+    },
+    {
+      "name": "bitwarden-icon",
+      "variant": true,
+      "codepoint": 63639
+    },
+    {
+      "name": "bitwarden",
+      "variant": false,
+      "codepoint": 63640
+    },
+    {
+      "name": "cal-com",
+      "variant": false,
+      "codepoint": 63641
+    },
+    {
+      "name": "calendly-icon",
+      "variant": true,
+      "codepoint": 63642
+    },
+    {
+      "name": "calendly",
+      "variant": false,
+      "codepoint": 63643
+    },
+    {
+      "name": "cerebras-icon",
+      "variant": true,
+      "codepoint": 63644
+    },
+    {
+      "name": "cerebras",
+      "variant": false,
+      "codepoint": 63645
+    },
+    {
+      "name": "chakra-ui-icon",
+      "variant": true,
+      "codepoint": 63646
+    },
+    {
+      "name": "chakra-ui",
+      "variant": false,
+      "codepoint": 63647
+    },
+    {
+      "name": "directus",
+      "variant": false,
+      "codepoint": 63648
+    },
+    {
+      "name": "hostgator",
+      "variant": false,
+      "codepoint": 63649
+    },
+    {
+      "name": "matrix",
+      "variant": false,
+      "codepoint": 63650
+    },
+    {
+      "name": "mediawiki-icon",
+      "variant": true,
+      "codepoint": 63651
+    },
+    {
+      "name": "mediawiki",
+      "variant": false,
+      "codepoint": 63652
+    },
+    {
+      "name": "mercado-libre-icon",
+      "variant": true,
+      "codepoint": 63653
+    },
+    {
+      "name": "mercado-libre",
+      "variant": false,
+      "codepoint": 63654
+    },
+    {
+      "name": "microsoft-onenote",
+      "variant": false,
+      "codepoint": 63655
+    },
+    {
+      "name": "microsoft-sql-server",
+      "variant": false,
+      "codepoint": 63656
+    },
+    {
+      "name": "penpot",
+      "variant": false,
+      "codepoint": 63657
+    },
+    {
+      "name": "polars",
+      "variant": false,
+      "codepoint": 63658
+    },
+    {
+      "name": "styled-components",
+      "variant": false,
+      "codepoint": 63659
+    },
+    {
+      "name": "tanstack-icon",
+      "variant": true,
+      "codepoint": 63660
+    },
+    {
+      "name": "tanstack",
+      "variant": false,
+      "codepoint": 63661
+    },
+    {
+      "name": "trustpilot-icon",
+      "variant": true,
+      "codepoint": 63662
+    },
+    {
+      "name": "trustpilot",
+      "variant": false,
+      "codepoint": 63663
+    },
+    {
+      "name": "zen-browser-icon",
+      "variant": true,
+      "codepoint": 63664
+    },
+    {
+      "name": "zen-browser",
+      "variant": false,
+      "codepoint": 63665
+    }
+  ]
+}
