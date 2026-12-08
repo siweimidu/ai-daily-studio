@@ -1,0 +1,253 @@
+/* Page 1: 1:1 Swarm-Cursors Layout + Unified Physical Transparent Liquid Glass Material */
+
+.lg-intro-layer {
+  position: absolute;
+  inset: 52px 0 56px 0;
+  z-index: 12;
+  overflow: hidden;
+}
+
+/* 1:1 Top coordinate ruler bar */
+.lg-ruler-bar {
+  position: absolute;
+  top: 0;
+  left: 72px;
+  right: 72px;
+  height: 22px;
+  background: #262524;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lg-ruler-svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+}
+
+/* Vertical center snap alignment guide */
+.lg-align-guide {
+  position: absolute;
+  left: 960px;
+  top: 22px;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(200, 80, 50, 0.55) 0%,
+    rgba(200, 80, 50, 0.36) 75%,
+    rgba(200, 80, 50, 0.08) 100%
+  );
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Centered MM-DD AI资讯 Headline + Physical Liquid Glass Selection Frame */
+.lg-headline-wrap {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+}
+
+.lg-glass-box {
+  position: relative;
+  border-radius: 10px;
+  background: var(--lg-glass-fill);
+  backdrop-filter: blur(8px) saturate(160%) brightness(1.04);
+  -webkit-backdrop-filter: blur(8px) saturate(160%) brightness(1.04);
+  border: 1.5px solid var(--lg-glass-rim);
+  box-shadow: var(--lg-glass-shadow);
+  padding: 6px 26px;
+}
+
+.lg-glass-sheen-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lg-glass-sheen {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.78) 48%,
+    rgba(255, 255, 255, 0.14) 56%,
+    transparent 76%
+  );
+  transform: translateX(-160%);
+  pointer-events: none;
+}
+
+/* 4 crystal glass corner handles on selection boxes */
+.lg-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2.5px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(226, 234, 244, 0.72));
+  border: 1px solid rgba(90, 104, 120, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 3px rgba(30, 24, 18, 0.18);
+  pointer-events: none;
+}
+.lg-handle.tl { top: -5px; left: -5px; }
+.lg-handle.tr { top: -5px; right: -5px; }
+.lg-handle.bl { bottom: -5px; left: -5px; }
+.lg-handle.br { bottom: -5px; right: -5px; }
+
+.lg-headline-text {
+  position: relative;
+  z-index: 1;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--fm-terracotta);
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.lg-dim-pill {
+  margin-top: 8px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-family: var(--fm-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #2B2623;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(235, 240, 247, 0.45));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(88, 102, 118, 0.22),
+    0 4px 12px rgba(35, 28, 22, 0.10);
+}
+
+/* 1:1 Overview Grid (2 columns matching ref_intro_cursors.png) */
+.lg-cards-grid {
+  position: absolute;
+  top: 152px;
+  left: 72px;
+  right: 72px;
+  bottom: 84px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+  align-content: start;
+  z-index: 5;
+}
+
+.lg-cat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lg-cat-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 22px 26px 22px 26px;
+  background: var(--fm-card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 26px rgba(45, 35, 25, 0.075);
+  will-change: transform, opacity;
+}
+
+.lg-cat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lg-cat-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.lg-row-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+/* Active physical Liquid Glass selection box around typed bullet row */
+.lg-row-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(225, 236, 248, 0.10) 75%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(6px) saturate(155%);
+  -webkit-backdrop-filter: blur(6px) saturate(155%);
+  border: 1.2px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 0 0 1px rgba(88, 102, 118, 0.22),
+    0 4px 14px rgba(35, 28, 22, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lg-row-text {
+  position: relative;
+  z-index: 1;
+  font-size: 21px;
+  line-height: 1.42;
+  color: var(--fm-ink-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg-row-bullet {
+  color: #5C534C;
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+/* Unified Liquid Glass Swarm Cursor Overlay SVG */
+.lg-cursor-overlay {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 972px;
+  pointer-events: none;
+  z-index: 10;
+  overflow: visible;
+}

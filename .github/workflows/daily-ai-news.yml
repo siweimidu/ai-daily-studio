@@ -1,0 +1,119 @@
+name: Feimao AI Daily Cloud Auto-Pipeline
+
+on:
+  schedule:
+    # 07:00 CST (23:00 UTC previous day)
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Episode date (YYYY-MM-DD, leave empty for today Asia/Shanghai)"
+        required: false
+        default: ""
+      publish_mode:
+        description: "Publish mode"
+        type: choice
+        options: ["dry-run", "private", "public", "skip"]
+        default: "dry-run"
+      fps:
+        description: "Render FPS"
+        type: choice
+        options: ["30", "60"]
+        default: "30"
+      limit:
+        description: "Max news items"
+        default: "12"
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 & Node 20
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install system deps (FFmpeg, Chromium, Noto CJK fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg chromium-browser fonts-noto-cjk curl tar
+
+      - name: Install Linux biliupR binary
+        run: |
+          mkdir -p tools/biliup
+          curl -L https://github.com/biliup/biliup-rs/releases/download/v0.2.4/biliupR-v0.2.4-x86_64-linux.tar.xz -o /tmp/biliup.tar.xz || true
+          if [ -s /tmp/biliup.tar.xz ]; then
+            tar -xf /tmp/biliup.tar.xz -C /tmp
+            find /tmp -name "biliup" -type f -exec cp {} tools/biliup/biliup \;
+            chmod +x tools/biliup/biliup || true
+          fi
+
+      - name: Install Python dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Restore seen_history cache
+        uses: actions/cache@v4
+        with:
+          path: episodes/seen_history.json
+          key: seen-history-${{ github.run_number }}
+          restore-keys: seen-history-
+
+      - name: Run full AI Daily automated workflow
+        env:
+          CHROME_PATH: /usr/bin/chromium-browser
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          BAILIAN_API_KEY: ${{ secrets.BAILIAN_API_KEY }}
+          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+          BILI_COOKIES_JSON: ${{ secrets.BILI_COOKIES_JSON }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          YOU_API_KEY: ${{ secrets.YOU_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          BRAVE_ANSWERS_API_KEY: ${{ secrets.BRAVE_ANSWERS_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          FEEDCOOP_API_KEY: ${{ secrets.FEEDCOOP_API_KEY }}
+          ANYSEARCH_API_KEY: ${{ secrets.ANYSEARCH_API_KEY }}
+          KEENABLE_API_KEY: ${{ secrets.KEENABLE_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          SERPBASE_API_KEY: ${{ secrets.SERPBASE_API_KEY }}
+          SERPLY_API_KEY: ${{ secrets.SERPLY_API_KEY }}
+          OUTCRAWL_API_KEY: ${{ secrets.OUTCRAWL_API_KEY }}
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
+          ZHIHU_API_KEY: ${{ secrets.ZHIHU_API_KEY }}
+        run: |
+          DATE_ARG=""
+          if [ -n "${{ inputs.date }}" ]; then
+            DATE_ARG="--date ${{ inputs.date }}"
+          fi
+          python -m feimao_daily run $DATE_ARG \
+            --limit "${{ inputs.limit || '12' }}" \
+            --fps "${{ inputs.fps || '30' }}" \
+            --workers 4 \
+            --publish "${{ inputs.publish_mode || 'dry-run' }}"
+
+      - name: Upload video, covers, QA, and review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feimao-ai-daily-output
+          path: |
+            episodes/*/out/renders/成片.mp4
+            episodes/*/out/covers/*.png
+            episodes/*/out/qa.json
+            episodes/*/out/qc/qa_contact_sheet.jpg
+            episodes/*/out/交付/*
+            episodes/*/out/publish_state.json
+          retention-days: 14

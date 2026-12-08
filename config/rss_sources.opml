@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>AI 资讯 RSS 全集（2026-11-30 验证）</title>
+    <dateCreated>Sun, 30 Nov 2026 03:55:00 GMT</dateCreated>
+  </head>
+  <body>
+    <outline text="单 feed 站点（6）" title="单 feed 站点（6）">
+      <outline text="AI News Log" title="AI News Log" type="rss" xmlUrl="https://www.ainewslog.com/rss.xml" htmlUrl="https://www.ainewslog.com/" description="每日 AI 资讯聚合" />
+      <outline text="橘鸦AI早报" title="橘鸦AI早报" type="rss" xmlUrl="https://daily.juya.uk/rss.xml" htmlUrl="https://daily.juya.uk/" description="AI 早报" />
+      <outline text="何夕2077 - Blog" title="何夕2077 - Blog" type="rss" xmlUrl="https://hex2077.dev/rss.xml" htmlUrl="https://hex2077.dev/" description="AI 深度信号周报与技术随笔；/rss-zh-CN.xml 为同一 feed" />
+      <outline text="AI 日报 - AI225" title="AI 日报 - AI225" type="rss" xmlUrl="https://daily.ai225.com/rss.xml" htmlUrl="https://daily.ai225.com/" description="AI 日报" />
+      <outline text="AI 科技每日早报" title="AI 科技每日早报" type="rss" xmlUrl="https://unclejoeyao666.github.io/ai-daily-news/rss.xml" htmlUrl="https://unclejoeyao666.github.io/ai-daily-news/" description="AI 科技每日早报" />
+      <outline text="DeepSeek 观测站 · 全部信号" title="DeepSeek 观测站 · 全部信号" type="rss" xmlUrl="https://deepseek-watch.pages.dev/feed.xml" htmlUrl="https://deepseek-watch.pages.dev/" description="DeepSeek 相关信号汇总" />
+    </outline>
+    <outline text="AIHOT 中文（18）" title="AIHOT 中文（18）">
+      <outline text="AIHOT — 精选" title="AIHOT — 精选" type="rss" xmlUrl="https://aihot.news/feed.xml" htmlUrl="https://aihot.news/" description="最新 50 条精选摘要" />
+      <outline text="AIHOT — 精选全文" title="AIHOT — 精选全文" type="rss" xmlUrl="https://aihot.news/feed/full.xml" htmlUrl="https://aihot.news/" description="精选 50 条，可转载来源附全文" />
+      <outline text="AIHOT — 全部 AI 动态" title="AIHOT — 全部 AI 动态" type="rss" xmlUrl="https://aihot.news/feed/all.xml" htmlUrl="https://aihot.news/" description="最近 7 天全部公开动态" />
+      <outline text="AIHOT — 日报" title="AIHOT — 日报" type="rss" xmlUrl="https://aihot.news/feed/daily.xml" htmlUrl="https://aihot.news/" description="每日 08:00 一期，保留 30 期" />
+      <outline text="AIHOT — 周报" title="AIHOT — 周报" type="rss" xmlUrl="https://aihot.news/feed/weekly.xml" htmlUrl="https://aihot.news/" description="每周一 10:00，保留 12 期" />
+      <outline text="AIHOT — 月报" title="AIHOT — 月报" type="rss" xmlUrl="https://aihot.news/feed/monthly.xml" htmlUrl="https://aihot.news/" description="每月 1 日 10:30，保留 12 期" />
+      <outline text="AIHOT — AI 模型" title="AIHOT — AI 模型" type="rss" xmlUrl="https://aihot.news/feed/category/ai-models.xml" htmlUrl="https://aihot.news/" description="AI 模型 分类摘要" />
+      <outline text="AIHOT — AI 模型全文" title="AIHOT — AI 模型全文" type="rss" xmlUrl="https://aihot.news/feed/full/category/ai-models.xml" htmlUrl="https://aihot.news/" description="AI 模型 分类全文" />
+      <outline text="AIHOT — AI 产品" title="AIHOT — AI 产品" type="rss" xmlUrl="https://aihot.news/feed/category/ai-products.xml" htmlUrl="https://aihot.news/" description="AI 产品 分类摘要" />
+      <outline text="AIHOT — AI 产品全文" title="AIHOT — AI 产品全文" type="rss" xmlUrl="https://aihot.news/feed/full/category/ai-products.xml" htmlUrl="https://aihot.news/" description="AI 产品 分类全文" />
+      <outline text="AIHOT — 行业动态" title="AIHOT — 行业动态" type="rss" xmlUrl="https://aihot.news/feed/category/industry.xml" htmlUrl="https://aihot.news/" description="行业动态 分类摘要" />
+      <outline text="AIHOT — 行业动态全文" title="AIHOT — 行业动态全文" type="rss" xmlUrl="https://aihot.news/feed/full/category/industry.xml" htmlUrl="https://aihot.news/" description="行业动态 分类全文" />
+      <outline text="AIHOT — 论文" title="AIHOT — 论文" type="rss" xmlUrl="https://aihot.news/feed/category/paper.xml" htmlUrl="https://aihot.news/" description="论文 分类摘要" />
+      <outline text="AIHOT — 论文全文" title="AIHOT — 论文全文" type="rss" xmlUrl="https://aihot.news/feed/full/category/paper.xml" htmlUrl="https://aihot.news/" description="论文 分类全文" />
+      <outline text="AIHOT — 教程" title="AIHOT — 教程" type="rss" xmlUrl="https://aihot.news/feed/category/tip.xml" htmlUrl="https://aihot.news/" description="教程 分类摘要" />
+      <outline text="AIHOT — 教程全文" title="AIHOT — 教程全文" type="rss" xmlUrl="https://aihot.news/feed/full/category/tip.xml" htmlUrl="https://aihot.news/" description="教程 分类全文" />
+      <outline text="AIHOT — 观点" title="AIHOT — 观点" type="rss" xmlUrl="https://aihot.news/feed/category/opinion.xml" htmlUrl="https://aihot.news/" description="观点 分类摘要" />
+      <outline text="AIHOT — 观点全文" title="AIHOT — 观点全文" type="rss" xmlUrl="https://aihot.news/feed/full/category/opinion.xml" htmlUrl="https://aihot.news/" description="观点 分类全文" />
+    </outline>
+    <outline text="AIHOT English mirror（18）" title="AIHOT English mirror（18）">
+      <outline text="AIHOT — Top Picks" title="AIHOT — Top Picks" type="rss" xmlUrl="https://aihot.news/en/feed.xml" htmlUrl="https://aihot.news/en" description="AIHOT — Top Picks" />
+      <outline text="AIHOT — Top Picks Full" title="AIHOT — Top Picks Full" type="rss" xmlUrl="https://aihot.news/en/feed/full.xml" htmlUrl="https://aihot.news/en" description="AIHOT — Top Picks Full" />
+      <outline text="AIHOT — All Updates" title="AIHOT — All Updates" type="rss" xmlUrl="https://aihot.news/en/feed/all.xml" htmlUrl="https://aihot.news/en" description="AIHOT — All Updates" />
+      <outline text="AIHOT — Daily" title="AIHOT — Daily" type="rss" xmlUrl="https://aihot.news/en/feed/daily.xml" htmlUrl="https://aihot.news/en" description="AIHOT — Daily" />
+      <outline text="AIHOT — Weekly" title="AIHOT — Weekly" type="rss" xmlUrl="https://aihot.news/en/feed/weekly.xml" htmlUrl="https://aihot.news/en" description="AIHOT — Weekly" />
+      <outline text="AIHOT — Monthly" title="AIHOT — Monthly" type="rss" xmlUrl="https://aihot.news/en/feed/monthly.xml" htmlUrl="https://aihot.news/en" description="AIHOT — Monthly" />
+      <outline text="AIHOT EN — AI 模型" title="AIHOT EN — AI 模型" type="rss" xmlUrl="https://aihot.news/en/feed/category/ai-models.xml" htmlUrl="https://aihot.news/en" description="AI 模型 (EN) summary" />
+      <outline text="AIHOT EN — AI 模型 Full" title="AIHOT EN — AI 模型 Full" type="rss" xmlUrl="https://aihot.news/en/feed/full/category/ai-models.xml" htmlUrl="https://aihot.news/en" description="AI 模型 (EN) full text" />
+      <outline text="AIHOT EN — AI 产品" title="AIHOT EN — AI 产品" type="rss" xmlUrl="https://aihot.news/en/feed/category/ai-products.xml" htmlUrl="https://aihot.news/en" description="AI 产品 (EN) summary" />
+      <outline text="AIHOT EN — AI 产品 Full" title="AIHOT EN — AI 产品 Full" type="rss" xmlUrl="https://aihot.news/en/feed/full/category/ai-products.xml" htmlUrl="https://aihot.news/en" description="AI 产品 (EN) full text" />
+      <outline text="AIHOT EN — 行业动态" title="AIHOT EN — 行业动态" type="rss" xmlUrl="https://aihot.news/en/feed/category/industry.xml" htmlUrl="https://aihot.news/en" description="行业动态 (EN) summary" />
+      <outline text="AIHOT EN — 行业动态 Full" title="AIHOT EN — 行业动态 Full" type="rss" xmlUrl="https://aihot.news/en/feed/full/category/industry.xml" htmlUrl="https://aihot.news/en" description="行业动态 (EN) full text" />
+      <outline text="AIHOT EN — 论文" title="AIHOT EN — 论文" type="rss" xmlUrl="https://aihot.news/en/feed/category/paper.xml" htmlUrl="https://aihot.news/en" description="论文 (EN) summary" />
+      <outline text="AIHOT EN — 论文 Full" title="AIHOT EN — 论文 Full" type="rss" xmlUrl="https://aihot.news/en/feed/full/category/paper.xml" htmlUrl="https://aihot.news/en" description="论文 (EN) full text" />
+      <outline text="AIHOT EN — 教程" title="AIHOT EN — 教程" type="rss" xmlUrl="https://aihot.news/en/feed/category/tip.xml" htmlUrl="https://aihot.news/en" description="教程 (EN) summary" />
+      <outline text="AIHOT EN — 教程 Full" title="AIHOT EN — 教程 Full" type="rss" xmlUrl="https://aihot.news/en/feed/full/category/tip.xml" htmlUrl="https://aihot.news/en" description="教程 (EN) full text" />
+      <outline text="AIHOT EN — 观点" title="AIHOT EN — 观点" type="rss" xmlUrl="https://aihot.news/en/feed/category/opinion.xml" htmlUrl="https://aihot.news/en" description="观点 (EN) summary" />
+      <outline text="AIHOT EN — 观点 Full" title="AIHOT EN — 观点 Full" type="rss" xmlUrl="https://aihot.news/en/feed/full/category/opinion.xml" htmlUrl="https://aihot.news/en" description="观点 (EN) full text" />
+    </outline>
+  </body>
+</opml>

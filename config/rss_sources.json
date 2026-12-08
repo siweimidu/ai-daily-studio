@@ -1,0 +1,16 @@
+{
+  "manual_and_screenshot_sources": [
+    {"id": "ainewslog", "name": "AI News Log", "type": "rss", "url": "https://www.ainewslog.com/rss.xml", "enabled": true},
+    {"id": "aibase", "name": "AIBase Daily", "type": "html_daily", "url": "https://news.aibase.cn/daily", "enabled": true},
+    {"id": "juya", "name": "橘鸦AI早报", "type": "rss", "url": "https://daily.juya.uk/rss.xml", "enabled": true},
+    {"id": "hex2077", "name": "何夕2077", "type": "rss_autodiscover", "url": "https://hex2077.dev/rss.xml", "fallback_url": "https://hex2077.dev/docs/", "enabled": true},
+    {"id": "aihot_agent", "name": "AIHOT Agent RSS", "type": "rss", "url": "https://aihot.news/feed.xml", "agent_url": "https://aihot.news/agent?tab=rss", "enabled": true},
+    {"id": "bili_toy_aidaily", "name": "B站 AI Daily", "type": "html_daily", "url": "https://www.bilibili.com/toy/AI-Daily/index.html", "enabled": true},
+    {"id": "ai225", "name": "AI 日报 - AI225", "type": "rss", "url": "https://daily.ai225.com/rss.xml", "enabled": true},
+    {"id": "unclejoeyao", "name": "AI 科技每日早报", "type": "rss", "url": "https://unclejoeyao666.github.io/ai-daily-news/rss.xml", "html_url": "https://unclejoeyao666.github.io/ai-daily-news/", "enabled": true},
+    {"id": "deepseek_watch", "name": "DeepSeek 观测站", "type": "rss", "url": "https://deepseek-watch.pages.dev/feed.xml", "enabled": true},
+    {"id": "xmon_rss", "name": "AI Daily XMon RSS", "type": "rss", "url": "https://siweimidu.github.io/ai-daily-xmon/feed.xml", "agent_url": "https://siweimidu.github.io/ai-daily-xmon/agent.html", "enabled": true},
+    {"id": "todayforai", "name": "Today for AI", "type": "json_api", "url": "https://todayforai.com/api/v1/agent/latest", "enabled": true},
+    {"id": "todayai", "name": "TodayAI", "type": "json_api", "url": "https://todayai.news/api/public/daily/latest", "enabled": true}
+  ]
+}

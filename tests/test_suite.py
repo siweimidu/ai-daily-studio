@@ -1,0 +1,158 @@
+"""Automated verification suite for Feimao AI Daily Studio."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from feimao_daily.config import load_config, load_search_keys
+from feimao_daily.contracts import validate_episode
+from feimao_daily.collect.dedup_rank import classify_category, dedup_and_rank, pick_mood
+from feimao_daily.collect.leaderboard import fetch_intelligence_index
+from feimao_daily.collect.rss_collector import load_feed_list
+from feimao_daily.render.build_deck import build_standalone_deck
+from feimao_daily.publish.bili_pub import _split_comment_chunks, publish_episode
+from feimao_daily.script.lint import lint_episode, normalize_spoken_text
+from feimao_daily.search.multi_search import configured_providers
+
+
+def test_config_and_feeds():
+    cfg = load_config(ROOT)
+    assert cfg.get("mix.target_lufs") == -16.0
+    feeds = load_feed_list(ROOT)
+    assert len(feeds) >= 47, f"Expected >=47 RSS/Agent feeds, got {len(feeds)}"
+    urls = {f["url"] for f in feeds}
+    assert "https://www.ainewslog.com/rss.xml" in urls
+    assert "https://daily.juya.uk/rss.xml" in urls
+    assert "https://siweimidu.github.io/ai-daily-xmon/feed.xml" in urls
+
+
+def test_all_17_search_providers_configured():
+    status = configured_providers(ROOT)
+    assert len(status) == 17
+    keys = load_search_keys(ROOT)
+    assert len(keys) >= 17
+
+
+def test_audio_kit_wavs_valid():
+    bgm = ROOT / "audio_kit" / "bgm" / "morning_lofi_110bpm_loop.wav"
+    assert bgm.exists()
+    with wave.open(str(bgm), "rb") as w:
+        assert w.getnchannels() == 2
+        assert w.getframerate() == 48000
+        assert w.getnframes() > 48000 * 60
+    sfx_files = list((ROOT / "audio_kit" / "sfx").glob("*.wav"))
+    assert len(sfx_files) == 8
+
+
+def test_mascot_kit_presets_and_sprites():
+    presets = json.loads((ROOT / "mascot_kit" / "presets.json").read_text(encoding="utf-8"))
+    assert len(presets["moods"]) == 9
+    assert len(presets["festivals"]) == 7
+    for m, spec in presets["moods"].items():
+        sp = ROOT / "mascot_kit" / spec["sprite"]
+        assert sp.exists(), f"Missing mood sprite {sp}"
+        im = Image.open(sp)
+        assert im.mode == "RGBA"
+        assert im.size == (240 * spec["frames"], 240)
+    for f, spec in presets["festivals"].items():
+        sp = ROOT / "mascot_kit" / spec["sprite"]
+        assert sp.exists(), f"Missing festival sprite {sp}"
+
+
+def test_script_linter_and_spoken_normalization():
+    assert "百分之71.8" in normalize_spoken_text("通过率 71.8%")
+    assert "3.7倍" in normalize_spoken_text("达到 3.7x")
+    bad_ep = {
+        "date": "2026-12-09",
+        "news": [{"id": "n1", "headline": "测试", "cues": [{"text": "首先，这个模型杀疯了！"}]}],
+    }
+    res = lint_episode(bad_ep)
+    assert not res["ok"]
+    assert len(res["issues"]) >= 2
+
+
+def test_dedup_rank_and_mood():
+    assert classify_category("OpenAI Codex Agent 新增功能") == "智能体"
+    assert pick_mood("Antigravity 额度收紧天塌了", root=ROOT) == "shock_gasp"
+    ranked = dedup_and_rank(
+        [
+            {"title": "OpenAI 发布 Codex Cloud 新版", "url": "https://a.com/1", "source": "A", "images": []},
+            {"title": "OpenAI 发布 Codex Cloud 新版本上线", "url": "https://b.com/1", "source": "B", "images": ["https://b.com/i.png"]},
+        ],
+        top_n=5,
+        seen_days=0,
+        root=ROOT,
+    )
+    assert len(ranked) == 1
+    assert len(ranked[0]["sources"]) == 2
+
+
+def test_comment_chunk_splitting():
+    lines = [f"{i:02d}:00 " + ("测试标题占位文字" * 6) for i in range(40)]
+    chunks = _split_comment_chunks(lines, limit=1000)
+    assert len(chunks) >= 2
+    assert all(len("\n".join(c)) <= 1000 for c in chunks)
+
+
+def test_leaderboard_live_fetch():
+    lb = fetch_intelligence_index(top_n=10, root=ROOT)
+    models = lb.get("models") or []
+    assert len(models) == 10, f"Expected 10 leaderboard models, got {len(models)}"
+    scores = [float(m["intelligenceIndex"]) for m in models]
+    assert all(s > 0 for s in scores)
+    assert scores == sorted(scores, reverse=True), "Leaderboard scores must be descending"
+    assert all(m.get("name") and m.get("creator") for m in models)
+
+
+def test_motion_kit_files_and_leaderboard_scene():
+    required = [
+        ROOT / "motion_kit" / "core" / "tokens.css",
+        ROOT / "motion_kit" / "core" / "spring.js",
+        ROOT / "motion_kit" / "components" / "chrome.js",
+        ROOT / "motion_kit" / "components" / "liquid-glass.css",
+        ROOT / "motion_kit" / "components" / "liquid-glass-intro.js",
+        ROOT / "motion_kit" / "components" / "bento-grid.js",
+        ROOT / "motion_kit" / "components" / "evidence-popup.js",
+        ROOT / "motion_kit" / "components" / "leaderboard.js",
+        ROOT / "motion_kit" / "deck-runtime.js",
+    ]
+    for p in required:
+        assert p.exists(), f"Missing motion_kit file: {p}"
+    ep_dir = ROOT / "episodes" / "2026-12-09-demo"
+    built = json.loads((ep_dir / "out" / "episode.built.json").read_text(encoding="utf-8"))
+    assert len((built.get("leaderboard") or {}).get("models") or []) >= 5
+    html_text = (ep_dir / "out" / "index.html").read_text(encoding="utf-8")
+    assert "LeaderboardScene" in html_text
+    assert "Artificial Analysis" in html_text
+
+
+def test_demo_episode_artifacts_and_qa():
+    ep_dir = ROOT / "episodes" / "2026-12-09-demo"
+    ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+    assert validate_episode(ep) == []
+
+    qa_path = ep_dir / "out" / "qa.json"
+    if qa_path.exists():
+        qa = json.loads(qa_path.read_text(encoding="utf-8"))
+        assert qa["ok"] is True, f"QA failed: {qa}"
+        pub = publish_episode(ep_dir, dry_run=True, root=ROOT)
+        assert pub["ok"] is True
+        assert pub["cover43_size"][0] / pub["cover43_size"][1] >= 1.2
+
+
+if __name__ == "__main__":
+    passed = 0
+    for name, fn in sorted(list(globals().items())):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print(f"PASS  {name}")
+            passed += 1
+    print(f"\nALL {passed} TESTS PASSED!")

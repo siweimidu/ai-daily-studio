@@ -1,0 +1,105 @@
+/* Feimao AI Daily Motion Library — Strict 1:1 Editorial Tokens + Physical Liquid Glass */
+:root {
+  --fm-bg-parchment: #EDE7DA;
+  --fm-bg-parchment-deep: #EAE2D3;
+  --fm-card-bg: #FAF8F3;
+  --fm-bar-bg: #EAE2D3;
+  --fm-bar-border: #D5CBB9;
+  --fm-ink-primary: #2B2623;
+  --fm-ink-secondary: #58504A;
+  --fm-ink-muted: #787068;
+
+  /* Exact 猫Feimao 4-column Bento color palette */
+  --fm-terracotta: #C85032;
+  --fm-col-0: #C85032;
+  --fm-col-1: #3A506B;
+  --fm-col-2: #7B5E3B;
+  --fm-col-3: #3E6B5C;
+
+  --fm-pill-bg: rgba(200, 80, 50, 0.09);
+  --fm-pill-ink: #8C3420;
+
+  /* Physical Transparent Liquid Glass Tokens (unified crystal glass, zero rainbow) */
+  --lg-glass-fill: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(255, 255, 255, 0.10) 42%,
+    rgba(220, 232, 245, 0.08) 68%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  --lg-glass-rim: rgba(255, 255, 255, 0.90);
+  --lg-glass-refract: rgba(88, 102, 118, 0.24);
+  --lg-glass-shadow:
+    0 0 0 1px rgba(88, 102, 118, 0.22),
+    0 10px 26px rgba(38, 30, 24, 0.11),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(115, 130, 148, 0.22);
+  --lg-sub-bg: rgba(114, 110, 106, 0.86);
+
+  /* Fonts */
+  --fm-font-sans: "MiSans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --fm-font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+
+  /* Safe Zones (1920x1080 exact) */
+  --fm-stage-w: 1920px;
+  --fm-stage-h: 1080px;
+  --fm-topbar-h: 52px;
+  --fm-bottombar-h: 56px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--fm-bg-parchment);
+  color: var(--fm-ink-primary);
+  font-family: var(--fm-font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.fm-stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background-color: var(--fm-bg-parchment);
+  background-image: radial-gradient(ellipse at 50% 44%, #F2EDE2 0%, #EAE2D3 100%);
+}
+
+.fm-bg-arcs {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fm-corner-mark {
+  position: absolute;
+  top: 78px;
+  right: 26px;
+  pointer-events: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(95, 84, 72, 0.30);
+  user-select: none;
+  z-index: 38;
+}
+
+/* Soft-terracotta inline highlight pill matching 1:1 猫Feimao Bento typography */
+.fm-hl {
+  display: inline;
+  background: var(--fm-pill-bg);
+  color: var(--fm-pill-ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}

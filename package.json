@@ -1,0 +1,10 @@
+{
+  "name": "feimao-ai-daily-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "1:1 猫Feimao AI Daily video replication, Liquid Glass intro, Claude大小姐 animated mascot, and cloud automation pipeline.",
+  "type": "module",
+  "scripts": {
+    "test": "pytest tests/"
+  }
+}

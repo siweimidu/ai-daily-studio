@@ -1,0 +1,33 @@
+services:
+  feimao-daily:
+    build: .
+    container_name: feimao-ai-daily
+    environment:
+      - CHROME_PATH=/usr/bin/chromium
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-bareweight/google/gemini-4-neon}
+      - BAILIAN_API_KEY=${BAILIAN_API_KEY:-}
+      - BILI_COOKIES_JSON=${BILI_COOKIES_JSON:-}
+      - TAVILY_API_KEY=${TAVILY_API_KEY:-}
+      - EXA_API_KEY=${EXA_API_KEY:-}
+      - YOU_API_KEY=${YOU_API_KEY:-}
+      - FIRECRAWL_API_KEY=${FIRECRAWL_API_KEY:-}
+      - BRAVE_SEARCH_API_KEY=${BRAVE_SEARCH_API_KEY:-}
+      - BRAVE_ANSWERS_API_KEY=${BRAVE_ANSWERS_API_KEY:-}
+      - JINA_API_KEY=${JINA_API_KEY:-}
+      - GOOGLE_CSE_CX=${GOOGLE_CSE_CX:-}
+      - GOOGLE_CSE_API_KEY=${GOOGLE_CSE_API_KEY:-}
+      - FEEDCOOP_API_KEY=${FEEDCOOP_API_KEY:-}
+      - ANYSEARCH_API_KEY=${ANYSEARCH_API_KEY:-}
+      - KEENABLE_API_KEY=${KEENABLE_API_KEY:-}
+      - PARALLEL_API_KEY=${PARALLEL_API_KEY:-}
+      - SERPBASE_API_KEY=${SERPBASE_API_KEY:-}
+      - SERPLY_API_KEY=${SERPLY_API_KEY:-}
+      - OUTCRAWL_API_KEY=${OUTCRAWL_API_KEY:-}
+      - TINYFISH_API_KEY=${TINYFISH_API_KEY:-}
+      - ZHIHU_API_KEY=${ZHIHU_API_KEY:-}
+    volumes:
+      - ./episodes:/app/episodes
+      - ./secrets:/app/secrets:ro
+    command: ["run", "--workers", "4", "--publish", "dry-run"]

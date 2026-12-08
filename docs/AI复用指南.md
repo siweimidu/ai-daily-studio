@@ -1,0 +1,93 @@
+# AI Agent 复用指南（供 Claude / Gemini / Codex / Cursor 直接读取调用）
+
+如果你是一名正在辅助用户制作新视频、改版或集成此仓库能力的 AI 编程助手，请严格遵循以下协议，可 **100% 免试错** 直接调用全部动效、人物、音频与视频生成管道。
+
+---
+
+## 一、快速接入总览
+
+1. **只生成一期新日报视频**：直接构造符合下方规范的 `episode.json` 文件，然后运行：
+   ```bash
+   python -m feimao_daily run --episode-json path/to/episode.json --fps 30 --workers 4 --publish dry-run
+   ```
+   > 系统会自动拉取当天的 Artificial Analysis Intelligence Index Top 10 写入最后一页（除非你手动提供了 `episode.leaderboard`）。
+
+2. **只复用前端动效引擎 (`motion_kit` + `mascot_kit`)**：
+   按顺序加载以下 7 个文件：
+   - CSS：`motion_kit/core/tokens.css`, `motion_kit/components/liquid-glass.css`
+   - JS：`motion_kit/core/spring.js`, `mascot_kit/kelaode-rig.js`, `motion_kit/components/liquid-glass-intro.js`, `motion_kit/components/bento-grid.js`, `motion_kit/components/evidence-popup.js`, `motion_kit/components/chrome.js`, `motion_kit/components/leaderboard.js`, `motion_kit/deck-runtime.js`
+   调用 `const tl = window.FeimaoDeck.init(episodeData, { mascotBasePath: ".../mascot_kit" })`，随后每一帧只需调用 `window.FeimaoDeck.seek(tMs)`。
+
+---
+
+## 二、`episode.json` 权威数据结构
+
+```json
+{
+  "date": "2026-12-09",
+  "dateBadge": "12-09 AI资讯",
+  "todayLabel": "12月9日 周三",
+  "tomorrowLabel": "12月10日 周四",
+  "channelTitle": "AI 日报",
+  "watermark": "Claude Daily",
+  "festival": "auto",
+  "introCues": [
+    { "text": "字幕原文（无感叹号）", "spokenText": "把百分号与小数点展开后的配音文稿" }
+  ],
+  "outroCues": [],
+  "news": [
+    {
+      "id": "news_01",
+      "brand": "OpenAI",
+      "shortLabel": "OpenAI",
+      "category": "智能体",
+      "mood": "happy_thumbs",
+      "headline": "页面主标题（克制客观，无营销号词汇）",
+      "coverLines": ["第一行大字", "第二行亮点"],
+      "tocSummary": "用于第一页要点速览玻璃打字的单句摘要（<=38字）",
+      "layout": "4x2",
+      "cards": [
+        { "label": "核心", "body": "..." },
+        { "label": "数据", "body": "..." }
+      ],
+      "cues": [
+        { "text": "字幕句子", "spokenText": "读音句子", "cardIndex": 0 }
+      ],
+      "popups": [
+        {
+          "evidence": {
+            "kind": "x_tweet | benchmark_chart | dark_cli_log | official_docs | web_article | image",
+            "author": "OpenAI Developers",
+            "handle": "OpenAIDevs",
+            "timestamp": "上午 6:49 · 2026-12-09",
+            "body": "正文",
+            "highlightText": "会自动同步扫过黄色荧光高亮的精确子串"
+          }
+        }
+      ]
+    }
+  ],
+  "titles": [
+    { "kind": "daily", "label": "日报式", "text": "..." }
+  ]
+}
+```
+
+### 强校验枚举清单（来自 `feimao_daily/contracts.py`）
+- `layout`: `"4x2"`, `"4+3"`, `"3x2"`, `"3+2+1"`, `"3+2"`, `"2x2"`, `"2+1"`, `"3x1"`, `"2x1"`, `"wide_table"`, `"checklist"`
+- `mood`: `"idle_tea"`, `"talk_nod"`, `"happy_thumbs"`, `"study_book"`, `"proud_smug"`, `"pout_angry"`, `"shock_gasp"`, `"think_point"`, `"outro_bye"`
+- `festival`: `null`, `"auto"`, `"spring_festival"`, `"new_year"`, `"valentine"`, `"mid_autumn"`, `"coder_1024"`, `"halloween"`, `"christmas"`
+- **口播规范**：禁用「首先/其次/此外/值得一提的是/毫无疑问/总而言之/杀疯/重磅来袭/史诗级/震惊」，严禁使用中文或英文感叹号 `!` / `！`。
+
+---
+
+## 三、给 AI 助手的即用系统提示词（直接复制）
+
+```text
+请读取当前项目的 `docs/AI复用指南.md` 与 `feimao_daily/contracts.py`。
+帮我搜集今天最新的 AI 领域重要动态（优先第一手官方公告/X/GitHub），严格遵守以下规范：
+1. 生成 4~8 条高信息密度快讯，按「智能体 / 模型发布 / 开发生态 / 产品应用 / 行业动态 / 前瞻与传闻」分类；
+2. 完全杜绝 AI 腔与感叹号，spokenText 需把 %、x、版本号转为自然中文读法；
+3. 为每条新闻匹配恰当的 mood（如高兴happy_thumbs、惊呼shock_gasp、吐槽pout_angry、看书study_book）和 1:1 Bento 卡片布局（2x2/3x2/4x2/wide_table）；
+4. 写好 episodes/<今天日期>/episode.json（outroCues 可留空由程序自动写入当天 Artificial Analysis 智能指数榜首播报），然后调用 `python -m feimao_daily run --episode-json episodes/<今天日期>/episode.json --fps 30 --workers 4 --publish dry-run` 完成全流程渲染与 9 项质检。
+```

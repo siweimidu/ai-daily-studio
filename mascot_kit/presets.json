@@ -1,0 +1,244 @@
+{
+  "frame_size": 240,
+  "moods": {
+    "idle_tea": {
+      "sprite": "sprites/idle_tea.png",
+      "sticker": "sprites/idle_tea_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "待机呼吸",
+      "emote": "☕"
+    },
+    "talk_nod": {
+      "sprite": "sprites/talk_nod.png",
+      "sticker": "sprites/talk_nod_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "轻快记录",
+      "emote": "✨"
+    },
+    "happy_thumbs": {
+      "sprite": "sprites/happy_thumbs.png",
+      "sticker": "sprites/happy_thumbs_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "开心跃动",
+      "emote": "🌟"
+    },
+    "study_book": {
+      "sprite": "sprites/study_book.png",
+      "sticker": "sprites/study_book_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "清点归档",
+      "emote": "📖"
+    },
+    "proud_smug": {
+      "sprite": "sprites/proud_smug.png",
+      "sticker": "sprites/proud_smug_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "优雅致意",
+      "emote": "💫"
+    },
+    "pout_angry": {
+      "sprite": "sprites/pout_angry.png",
+      "sticker": "sprites/pout_angry_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "傲娇叉腰",
+      "emote": "💢"
+    },
+    "shock_gasp": {
+      "sprite": "sprites/shock_gasp.png",
+      "sticker": "sprites/shock_gasp_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "震惊吃惊",
+      "emote": "❗"
+    },
+    "think_point": {
+      "sprite": "sprites/think_point.png",
+      "sticker": "sprites/think_point_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "思考冒泡",
+      "emote": "💭"
+    },
+    "outro_bye": {
+      "sprite": "sprites/outro_bye.png",
+      "sticker": "sprites/outro_bye_sticker.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "谢幕拜拜",
+      "emote": "👋"
+    }
+  },
+  "festivals": {
+    "spring_festival": {
+      "sprite": "festivals/spring_festival.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "春节快乐",
+      "dates": [
+        "01-28",
+        "02-17"
+      ],
+      "accent": "#D9381E",
+      "badge": "🏮"
+    },
+    "new_year": {
+      "sprite": "festivals/new_year.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "元旦新年",
+      "dates": [
+        "01-01",
+        "01-03"
+      ],
+      "accent": "#E09F3E",
+      "badge": "🎉"
+    },
+    "valentine": {
+      "sprite": "festivals/valentine.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "情人节",
+      "dates": [
+        "02-14",
+        "02-14"
+      ],
+      "accent": "#E85D75",
+      "badge": "💝"
+    },
+    "mid_autumn": {
+      "sprite": "festivals/mid_autumn.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "中秋赏月",
+      "dates": [
+        "09-15",
+        "09-25"
+      ],
+      "accent": "#E6A832",
+      "badge": "🥮"
+    },
+    "coder_1024": {
+      "sprite": "festivals/coder_1024.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "1024程序员节",
+      "dates": [
+        "10-24",
+        "10-24"
+      ],
+      "accent": "#2E7D6B",
+      "badge": "💻"
+    },
+    "halloween": {
+      "sprite": "festivals/halloween.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "万圣夜",
+      "dates": [
+        "10-31",
+        "11-01"
+      ],
+      "accent": "#E87A24",
+      "badge": "🎃"
+    },
+    "christmas": {
+      "sprite": "festivals/christmas.png",
+      "frames": 24,
+      "fps": 12,
+      "label": "圣诞快乐",
+      "dates": [
+        "12-24",
+        "12-26"
+      ],
+      "accent": "#C0392B",
+      "badge": "🎄"
+    }
+  },
+  "keyword_rules": [
+    {
+      "mood": "shock_gasp",
+      "keywords": [
+        "地震",
+        "天塌",
+        "收紧",
+        "暴跌",
+        "突发",
+        "删库",
+        "泄漏",
+        "禁止",
+        "蓄意",
+        "封号"
+      ]
+    },
+    {
+      "mood": "pout_angry",
+      "keywords": [
+        "涨价",
+        "4倍",
+        "四倍",
+        "限额",
+        "砍半",
+        "翻倍计费",
+        "Bug",
+        "吐槽",
+        "排队"
+      ]
+    },
+    {
+      "mood": "happy_thumbs",
+      "keywords": [
+        "开源",
+        "免费",
+        "第一",
+        "突破",
+        "回归",
+        "重置额度",
+        "回退",
+        "福利",
+        "上线"
+      ]
+    },
+    {
+      "mood": "study_book",
+      "keywords": [
+        "论文",
+        "证明",
+        "基准",
+        "测试",
+        "报告",
+        "数据",
+        "源码",
+        "架构"
+      ]
+    },
+    {
+      "mood": "think_point",
+      "keywords": [
+        "传闻",
+        "灰度",
+        "检测",
+        "痕迹",
+        "预测",
+        "或将",
+        "疑似",
+        "前瞻"
+      ]
+    },
+    {
+      "mood": "proud_smug",
+      "keywords": [
+        "Claude",
+        "Anthropic",
+        "Opus",
+        "Sonnet",
+        "大小姐"
+      ]
+    }
+  ]
+}

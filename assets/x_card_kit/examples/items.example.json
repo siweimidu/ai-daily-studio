@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Qwen4-35B-A3B 双平台正式开源：Apache-2.0，原生 1M 上下文",
+    "keywords": ["Qwen4", "35B", "A3B", "Apache"],
+    "official_handles": ["Alibaba_Qwen"]
+  },
+  {
+    "title": "Google 发布开放医疗模型 MedGemma 2，手机可完全离线运行",
+    "keywords": ["MedGemma", "医疗模型"],
+    "official_handles": ["GoogleDeepMind", "GoogleAI"]
+  },
+  {
+    "title": "MiniMax M4 上线 OpenCodeGo",
+    "keywords": ["MiniMax M4", "OpenCodeGo", "OpenCode"],
+    "official_handles": ["MiniMax_AI", "MiniMax_Code"]
+  }
+]

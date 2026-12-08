@@ -1,0 +1,30 @@
+# Secrets & Credentials (NEVER commit live keys or cookies)
+secrets/*.json
+!secrets/*.example.json
+assets/x_card_kit/config/keys.json
+**/*cookies*.json
+!**/*.example.json
+
+# Large binary assets / raw downloaded caches / runtime tools
+mascot_kit/raw/
+tools/biliup/biliup.exe
+tools/biliup/biliup
+episodes/*/out/
+episodes/*/renders/
+episodes/*/.cache/
+*.mp4
+*.wav
+*.mp3
+# Always include reusable audio_kit WAVs!
+!audio_kit/
+!audio_kit/bgm/
+!audio_kit/bgm/*.wav
+!audio_kit/sfx/
+!audio_kit/sfx/*.wav
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db

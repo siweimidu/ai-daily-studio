@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-09",
+  "stats": {
+    "rss_feeds_total": 47,
+    "rss_feeds_ok": 6,
+    "rss_items": 42,
+    "bili_items": 0,
+    "ranked_count": 8
+  },
+  "items": [
+    {
+      "title": "豆包 ### AI日报：豆包独家接入剪映；腾讯混元发布",
+      "brand": "豆包",
+      "category": "模型发布",
+      "mood": "talk_nod",
+      "url": "https://news.aibase.cn/daily",
+      "all_urls": [
+        "https://news.aibase.cn/daily"
+      ],
+      "summary": "豆包 ### AI日报：豆包独家接入剪映；腾讯混元发布",
+      "publishedAt": "",
+      "sources": [
+        "AIBase Daily"
+      ],
+      "images": [
+        "https://upload.chinaz.com/2026/1208/6393231923462251048078129.png",
+        "https://pic.chinaz.com/picmap/201907082355012039_3.jpg"
+      ],
+      "score": 50.8
+    },
+    {
+      "title": "蚂蚁百灵 ### AI日报：蚂蚁百灵开源Ling-3.2-air；上海AI",
+      "brand": "AI",
+      "category": "模型发布",
+      "mood": "happy_thumbs",
+      "url": "https://news.aibase.cn/daily",
+      "all_urls": [
+        "https://news.aibase.cn/daily"
+      ],
+      "summary": "蚂蚁百灵 ### AI日报：蚂蚁百灵开源Ling-3.2-air；上海AI",
+      "publishedAt": "",
+      "sources": [
+        "AIBase Daily"
+      ],
+      "images": [
+        "https://upload.chinaz.com/2026/1208/6393231923462251048078129.png",
+        "https://pic.chinaz.com/picmap/201907082355012039_3.jpg"
+      ],
+      "score": 50.8
+    },
+    {
+      "title": "商汤 ### AI日报：商汤开源SenseNova",
+      "brand": "AI",
+      "category": "模型发布",
+      "mood": "happy_thumbs",
+      "url": "https://news.aibase.cn/daily",
+      "all_urls": [
+        "https://news.aibase.cn/daily"
+      ],
+      "summary": "商汤 ### AI日报：商汤开源SenseNova",
+      "publishedAt": "",
+      "sources": [
+        "AIBase Daily"
+      ],
+      "images": [
+        "https://upload.chinaz.com/2026/1208/6393231923462251048078129.png",
+        "https://pic.chinaz.com/picmap/201907082355012039_3.jpg"
+      ],
+      "score": 50.8
+    },
+    {
+      "title": "火山引擎 ### AI日报：火山上线SeedRealtime",
+      "brand": "AI",
+      "category": "产品应用",
+      "mood": "happy_thumbs",
+      "url": "https://news.aibase.cn/daily",
+      "all_urls": [
+        "https://news.aibase.cn/daily"
+      ],
+      "summary": "火山引擎 ### AI日报：火山上线SeedRealtime",
+      "publishedAt": "",
+      "sources": [
+        "AIBase Daily"
+      ],
+      "images": [
+        "https://upload.chinaz.com/2026/1208/6393231923462251048078129.png",
+        "https://pic.chinaz.com/picmap/201907082355012039_3.jpg"
+      ],
+      "score": 50.8
+    },
+    {
+      "title": "腾讯混元 ### AI日报：腾讯Hy4",
+      "brand": "腾讯",
+      "category": "行业动态",
+      "mood": "talk_nod",
+      "url": "https://news.aibase.cn/daily",
+      "all_urls": [
+        "https://news.aibase.cn/daily"
+      ],
+      "summary": "腾讯混元 ### AI日报：腾讯Hy4",
+      "publishedAt": "",
+      "sources": [
+        "AIBase Daily"
+      ],
+      "images": [
+        "https://upload.chinaz.com/2026/1208/6393231923462251048078129.png",
+        "https://pic.chinaz.com/picmap/201907082355012039_3.jpg"
+      ],
+      "score": 50.8
+    },
+    {
+      "title": "英伟达 ### AI日报：星火语音大模型SparkAudio",
+      "brand": "AI",
+      "category": "模型发布",
+      "mood": "talk_nod",
+      "url": "https://news.aibase.cn/daily",
+      "all_urls": [
+        "https://news.aibase.cn/daily"
+      ],
+      "summary": "英伟达 ### AI日报：星火语音大模型SparkAudio",
+      "publishedAt": "",
+      "sources": [
+        "AIBase Daily"
+      ],
+      "images": [
+        "https://upload.chinaz.com/2026/1208/6393231923462251048078129.png",
+        "https://pic.chinaz.com/picmap/201907082355012039_3.jpg"
+      ],
+      "score": 50.8
+    },
+    {
+      "title": "Lund 大学提出前向适应方法，无需反向传播，已被 NeurIPS 2026 接收",
+      "brand": "Lund",
+      "category": "行业动态",
+      "mood": "study_book",
+      "url": "https://x.com/jiqizhixin/status/2130171514272268748",
+      "all_urls": [
+        "https://x.com/jiqizhixin/status/2130171514272268748"
+      ],
+      "summary": "Lund 大学提出前向适应方法，无需反向传播，已被 NeurIPS 2026 接收 @jiqizhixin Lund University 与 Google DeepMind 合作提出一种无需反向传播的前向适应方法，该论文已被 NeurIPS 2026 接收。 原文",
+      "publishedAt": "Tue, 08 Dec 2026 05:24:00 GMT",
+      "sources": [
+        "AI Daily XMon RSS"
+      ],
+      "images": [
+        "https://pbs.twimg.com/media/HXxp9krb0AAw92a.jpg?name=large"
+      ],
+      "score": 43.04
+    },
+    {
+      "title": "腾讯云发布边缘 AI 推理产品 EdgeOne Booster，强调低延迟优势。",
+      "brand": "腾讯",
+      "category": "模型发布",
+      "mood": "talk_nod",
+      "url": "https://x.com/tencentcloud/status/2130147786662592949",
+      "all_urls": [
+        "https://x.com/tencentcloud/status/2130147786662592949"
+      ],
+      "summary": "腾讯云发布边缘 AI 推理产品 EdgeOne Booster，强调低延迟优势。 @tencentcloud 腾讯云 EdgeOne Booster 边缘 AI 推理产品介绍：在靠近用户的云基础设施上运行推理以降低网络延迟，支持从模型上传到首次 API 调用全流程。 原文",
+      "publishedAt": "Tue, 08 Dec 2026 03:49:43 GMT",
+      "sources": [
+        "AI Daily XMon RSS"
+      ],
+      "images": [
+        "https://pbs.twimg.com/amplify_video_thumb/2130140255626137600/img/fNE8TG7fwf3fyCUG.jpg"
+      ],
+      "score": 42.1
+    }
+  ]
+}

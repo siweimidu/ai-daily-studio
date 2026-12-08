@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feimao AI Daily Motion Library · 60fps Interactive Showcase</title>
+  <link rel="stylesheet" href="core/tokens.css" />
+  <link rel="stylesheet" href="components/liquid-glass.css" />
+  <style>
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1B1816; }
+    .sc-viewport { position: relative; width: 1280px; height: 720px; border-radius: 16px; overflow: hidden; box-shadow: 0 28px 80px rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.12); }
+    .sc-scale { width: 1920px; height: 1080px; transform: scale(0.666667); transform-origin: top left; }
+    .sc-controls {
+      width: 1280px; margin-top: 14px; padding: 12px 18px; border-radius: 14px;
+      background: rgba(255,253,249,0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; gap: 14px; color: #F5F0E6; font-size: 14px;
+    }
+    .sc-btn { padding: 7px 16px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2); background: #B83B28; color: #fff; font-weight: 700; cursor: pointer; }
+    .sc-btn.sec { background: rgba(255,255,255,0.10); }
+    .sc-range { flex: 1; accent-color: #D97757; cursor: pointer; }
+    select { padding: 6px 10px; border-radius: 8px; background: #2B2623; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+  <div class="sc-viewport">
+    <div class="sc-scale"><div id="fm-stage" class="fm-stage"></div></div>
+  </div>
+  <div class="sc-controls">
+    <button id="btnPlay" class="sc-btn">⏸ 暂停</button>
+    <input id="scrubber" class="sc-range" type="range" min="0" max="1000" value="0" />
+    <span id="timeLabel" style="font-family:monospace;min-width:110px;">00.0 / 00.0s</span>
+    <select id="festSelect">
+      <option value="auto">节日装扮：自动</option>
+      <option value="">日常模式</option>
+      <option value="spring_festival">春节</option>
+      <option value="new_year">元旦</option>
+      <option value="valentine">情人节</option>
+      <option value="mid_autumn">中秋</option>
+      <option value="coder_1024">1024程序员节</option>
+      <option value="halloween">万圣节</option>
+      <option value="christmas">圣诞节</option>
+    </select>
+    <button id="btnIntro" class="sc-btn sec">开场</button>
+    <button id="btnOutro" class="sc-btn sec">片尾</button>
+  </div>
+
+  <script src="core/spring.js"></script>
+  <script src="../mascot_kit/kelaode-rig.js"></script>
+  <script src="components/liquid-glass-intro.js"></script>
+  <script src="components/bento-grid.js"></script>
+  <script src="components/evidence-popup.js"></script>
+  <script src="components/chrome.js"></script>
+  <script src="components/leaderboard.js"></script>
+  <script src="components/outro.js"></script>
+  <script src="deck-runtime.js"></script>
+  <script>
+    const SAMPLE_EPISODE = {
+      date: "2026-12-09",
+      dateBadge: "12-09 AI资讯",
+      todayLabel: "12月9日 周三",
+      tomorrowLabel: "12月10日 周四",
+      watermark: "CLAUDE DAILY",
+      festival: "auto",
+      news: [
+        {
+          id: "n1", brand: "OpenAI", shortLabel: "OpenAI", category: "智能体", mood: "happy_thumbs",
+          headline: "OpenAI 总结 Codex Cloud 多项改进与用量数据",
+          tocSummary: "Codex Cloud 活跃线程 token 用量中位数达本地 3.7 倍",
+          layout: "4x2",
+          cards: [
+            { label: "核心", body: "活跃线程每日 token 用量中位数达本地 3.7 倍。" },
+            { label: "数据", body: "Oct 13 仅 2.7 倍，Nov 17 当周迅速升至 3.7 倍。" },
+            { label: "要点", body: "云端拥有独立桌面与浏览器，可直接点击操作并复现 bug。" },
+            { label: "可用范围", body: "默认环境免配置即开即用，手机端亦可直接管理任务。" },
+            { label: "性能", body: "初始连接耗时中位数从 2.54s 降至 1.52s，降幅达 40%。" },
+            { label: "接入", body: "支持通过 OIDC 使用短期凭证，并扩展 Tailscale 私有网络。" },
+            { label: "委托假设", body: "把复杂工作委托给后台 Agent，外出再回来验收结果。" },
+            { label: "背景", body: "智能体只在授予的权限范围内运行，无需担心越权操作。" }
+          ],
+          cues: [
+            { startMs: 100, endMs: 2600, text: "OpenAI 发布 Codex Cloud 最新数据，云端活跃用量已达本地 3.7 倍", cardIndex: 0 },
+            { startMs: 2700, endMs: 5600, text: "初始连接耗时从 2.54 秒降到 1.52 秒，整整快了 40%", cardIndex: 4 },
+            { startMs: 5700, endMs: 8500, text: "官方推特也晒出了详细增长曲线与 OIDC 短期凭证支持", cardIndex: 5 }
+          ],
+          popups: [
+            {
+              startMs: 3600, endMs: 8200,
+              evidence: {
+                kind: "x_tweet", author: "OpenAI Developers", handle: "OpenAIDevs",
+                timestamp: "上午 6:49 · 2026-12-08", metrics: "1.4K 回复 · 8.2K 喜欢",
+                body: "Codex Cloud 现已全面升级浏览器与桌面操作能力。\n连接耗时中位数从 2.54s 降至 1.52s，支持 GitHub / GitLab 与 Tailscale 私有网络直连。",
+                highlightText: "连接耗时中位数从 2.54s 降至 1.52s"
+              }
+            }
+          ]
+        },
+        {
+          id: "n2", brand: "Google", shortLabel: "Gemini", category: "模型发布", mood: "study_book",
+          headline: "Gemini 4 Neon 基准实测领先对比模型 24.9 个百分点",
+          tocSummary: "Neon 推理链实测胜率 71.8%，成本降幅显著",
+          layout: "2x2",
+          cards: [
+            { label: "核心", body: "Gemini 4 Neon 在真实长程工程测试中取得 71.8% 通过率。" },
+            { label: "对比", body: "较基线模型 46.9% 提升 +24.9 pts，逻辑链稳定性大幅增强。" },
+            { label: "定价", body: "输出与缓存命中计费进一步下探，适合高并发自动化流水线。" },
+            { label: "可用范围", body: "已向 Pro 与 Ultra 订阅及 API 网关开放调用。" }
+          ],
+          cues: [
+            { startMs: 100, endMs: 2800, text: "再来看模型发布，Gemini 4 Neon 实测拿下 71.8% 的高分", cardIndex: 0 },
+            { startMs: 2900, endMs: 6500, text: "对比基准模型足足拉开了 24.9 个百分点的差距", cardIndex: 1 }
+          ],
+          popups: [
+            {
+              startMs: 2600, endMs: 6400,
+              evidence: {
+                kind: "benchmark_chart", domain: "BENCHMARK · VERIFIED RUN", title: "真实工程任务长程评测通过率对比",
+                bars: [
+                  { label: "Gemini 4 Neon (High Reasoning)", value: 71.8, displayValue: "71.8%", highlight: true },
+                  { label: "Baseline Frontier Model", value: 46.9, displayValue: "46.9%", highlight: false },
+                  { label: "Previous Generation", value: 38.4, displayValue: "38.4%", highlight: false }
+                ],
+                deltaNote: "+24.9 pts 净提升 · 连续 5 次运行零崩溃"
+              }
+            }
+          ]
+        },
+        {
+          id: "n3", brand: "Anthropic", shortLabel: "Claude", category: "开发生态", mood: "pout_angry",
+          headline: "开发者热议自定义 Agent 倍率计费与上下文规则",
+          tocSummary: "Issue #1890 公布 4 档测试场景实测消耗倍率",
+          layout: "wide_table",
+          table: {
+            caption: "来源：GitHub Issue 实测统计表（4 档测试对比）",
+            headers: ["测试场景", "运行版本", "等效 API 成本 / 每 1% 周额度", "实测消耗倍率"],
+            rows: [
+              ["单文件重构", "v2.35", "$0.42", "1.0x"],
+              ["多智能体并发", "v2.36", "$1.68", "4.0x"],
+              ["长链缓存复用", "v2.36 (Opt)", "$0.58", "1.3x"]
+            ]
+          },
+          cues: [
+            { startMs: 100, endMs: 5500, text: "开发生态方面，大家讨论最多的还是多智能体并发时的 4 倍额度消耗", cardIndex: 0 }
+          ]
+        }
+      ],
+      leaderboard: {
+        fetchedAt: "2026-12-09",
+        models: [
+          { rank: 1, name: "Claude Fable 5.2 (max)", creator: "Anthropic", creatorColor: "#cc785c", intelligenceIndex: 64.8 },
+          { rank: 2, name: "Claude Fable 5.2 (xhigh)", creator: "Anthropic", creatorColor: "#cc785c", intelligenceIndex: 62.2 },
+          { rank: 3, name: "GPT-6.2 Astra (max)", creator: "OpenAI", creatorColor: "#1f1f1f", intelligenceIndex: 62.2 },
+          { rank: 4, name: "Gemini 4 Neon (xhigh)", creator: "Google", creatorColor: "#34A853", intelligenceIndex: 61.5 },
+          { rank: 5, name: "Gemini 4 Carbon (high)", creator: "Google", creatorColor: "#34A853", intelligenceIndex: 60.1 },
+          { rank: 6, name: "Claude Opus 5.5 (max)", creator: "Anthropic", creatorColor: "#cc785c", intelligenceIndex: 59.1 },
+          { rank: 7, name: "GPT-6.2 Sol (high)", creator: "OpenAI", creatorColor: "#1f1f1f", intelligenceIndex: 57.3 },
+          { rank: 8, name: "Claude Sonnet 5.5", creator: "Anthropic", creatorColor: "#cc785c", intelligenceIndex: 54.7 }
+        ]
+      }
+    };
+
+    async function boot() {
+      let presets = null;
+      try {
+        const res = await fetch("../mascot_kit/presets.json");
+        if (res.ok) presets = await res.json();
+      } catch {}
+      SAMPLE_EPISODE.mascotPresets = presets;
+      const tl = window.FeimaoDeck.init(SAMPLE_EPISODE, { mascotBasePath: "../mascot_kit" });
+      const total = tl.totalMs;
+      const scrubber = document.getElementById("scrubber");
+      scrubber.max = String(total);
+      let playing = true;
+      let curMs = 0;
+      let lastTs = performance.now();
+
+      function tick(now) {
+        const dt = now - lastTs;
+        lastTs = now;
+        if (playing) {
+          curMs = (curMs + dt) % total;
+          scrubber.value = String(Math.round(curMs));
+        }
+        window.FeimaoDeck.seek(curMs);
+        document.getElementById("timeLabel").textContent = `${(curMs/1000).toFixed(1)} / ${(total/1000).toFixed(1)}s`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      document.getElementById("btnPlay").onclick = (e) => {
+        playing = !playing;
+        e.target.textContent = playing ? "⏸ 暂停" : "▶ 播放";
+      };
+      scrubber.oninput = (e) => { curMs = Number(e.target.value); window.FeimaoDeck.seek(curMs); };
+      document.getElementById("festSelect").onchange = (e) => {
+        SAMPLE_EPISODE.festival = e.target.value || null;
+        window.FeimaoDeck.seek(curMs);
+      };
+      document.getElementById("btnIntro").onclick = () => { curMs = 2500; };
+      document.getElementById("btnOutro").onclick = () => { curMs = total - 2800; };
+    }
+    boot();
+  </script>
+</body>
+</html>

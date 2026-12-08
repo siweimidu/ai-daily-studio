@@ -1,0 +1,9 @@
+{
+  "style": "Warm Morning Tech Lo-Fi / Chillhop Instrumental",
+  "bpm": 110,
+  "key": "D Major",
+  "chord_progression": "Gmaj7 - A6 - Bm7 - Dmaj7",
+  "suno_prompt_en": "Warm morning chillhop lo-fi instrumental, 110 BPM, D major, cozy Rhodes electric piano chords (Gmaj7 - A6 - Bm7 - Dmaj7), gentle muted nylon guitar plucks, soft brushed lo-fi drums, round warm sub bass, broadcast podcast underscore, clean midrange space for voiceover, zero vocals, seamless loopable groove",
+  "seed_music_prompt_zh": "纯音乐无人声，110 BPM，D大调晨间轻科技感 Lo-Fi Chillhop 背景音乐；温暖电钢琴 Rhodes 爵士和弦铺底，点缀柔和原声拨弦与轻柔鼓刷律动，圆润低频，中频通透留白不抢口播人声，积极明亮、干净高级、支持无缝循环。",
+  "negative_tags": "vocals, singing, heavy distortion, harsh hi-hats, aggressive EDM drop, brass"
+}

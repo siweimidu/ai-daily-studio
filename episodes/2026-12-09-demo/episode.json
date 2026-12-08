@@ -1,0 +1,472 @@
+{
+  "date": "2026-12-09",
+  "dateBadge": "12-09 AI资讯",
+  "todayLabel": "12月9日 周三",
+  "tomorrowLabel": "12月10日 周四",
+  "channelTitle": "AI 日报",
+  "watermark": "CLAUDE DAILY",
+  "festival": "auto",
+  "liquidGlassIntensity": 0.88,
+  "introCues": [
+    {
+      "text": "各位观众早上好，今天是 12 月 9 日周三，欢迎收看 AI 资讯日报",
+      "spokenText": "各位观众早上好，今天是十二月九日周三，欢迎收看 AI 资讯日报"
+    },
+    {
+      "text": "本期聚焦四条核心动态，覆盖智能体、模型发布与开发生态，请看详细报道",
+      "spokenText": "本期聚焦四条核心动态，覆盖智能体、模型发布与开发生态，请看详细报道"
+    }
+  ],
+  "outroCues": [
+    {
+      "text": "最后看 Artificial Analysis 最新智能指数榜，Claude Fable 5.2 (max) 以 64.8 分位居榜首",
+      "spokenText": "最后看 Artificial Analysis 最新智能指数榜，Claude Fable 5.2 (max) 以 64.8 分位居榜首"
+    },
+    {
+      "text": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见",
+      "spokenText": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见"
+    }
+  ],
+  "news": [
+    {
+      "id": "news_01",
+      "brand": "OpenAI",
+      "shortLabel": "OpenAI",
+      "category": "智能体",
+      "mood": "happy_thumbs",
+      "headline": "OpenAI 总结 Codex Cloud 多项改进与连接耗时下降 40%",
+      "coverLines": [
+        "OpenAI Codex",
+        "连接耗时降 40%"
+      ],
+      "tocSummary": "活跃线程用量达本地 3.7 倍，初始连接缩短至 1.52 秒",
+      "layout": "4x2",
+      "cards": [
+        {
+          "label": "核心",
+          "body": "云端活跃线程每日 token 用量中位数已达到本地环境 3.7 倍。"
+        },
+        {
+          "label": "数据",
+          "body": "十月中旬仅 2.7 倍，十一月下旬周均稳步提升至 3.7 倍。"
+        },
+        {
+          "label": "性能",
+          "body": "初始连接耗时中位数从 2.54s 降至 1.52s，整体提速 40%。"
+        },
+        {
+          "label": "要点",
+          "body": "Agent 在云端自带桌面与浏览器，可直接点击复现界面 bug。"
+        },
+        {
+          "label": "接入",
+          "body": "现已支持通过 OIDC 使用短期凭证，并扩展 Tailscale 私有网络。"
+        },
+        {
+          "label": "可用范围",
+          "body": "默认容器免配置即开即用，支持 GitHub 与 GitLab 私有仓库。"
+        },
+        {
+          "label": "委托假设",
+          "body": "复杂工程任务可放手给后台智能体异步推进，完成后统一验收。"
+        },
+        {
+          "label": "安全",
+          "body": "所有操作均限定在明确授权的沙箱边界内，支持手机端随时监管。"
+        }
+      ],
+      "cues": [
+        {
+          "text": "先看智能体板块，OpenAI 总结了 Codex Cloud 的近期工程改进",
+          "spokenText": "先看智能体板块，OpenAI 总结了 Codex Cloud 的近期工程改进",
+          "cardIndex": 0
+        },
+        {
+          "text": "云端活跃用量中位数达本地 3.7 倍，初始连接耗时降到 1.52 秒",
+          "spokenText": "云端活跃用量中位数达本地三点七倍，初始连接耗时降到一点五二秒",
+          "cardIndex": 2
+        },
+        {
+          "text": "官方开发者账号也同步确认已接入 OIDC 短期凭证与私有网络支持",
+          "spokenText": "官方开发者账号也同步确认已接入 OIDC 短期凭证与私有网络支持",
+          "cardIndex": 4
+        }
+      ],
+      "popups": [
+        {
+          "evidence": {
+            "kind": "x_tweet",
+            "author": "OpenAI Developers",
+            "handle": "OpenAIDevs",
+            "timestamp": "上午 6:49 · 2026-12-09",
+            "metrics": "1.2K 回复 · 7.9K 喜欢",
+            "body": "Codex Cloud 现已全面升级独立桌面与浏览器环境。\n初始连接耗时中位数从 2.54s 降至 1.52s，同时开放 OIDC 短期凭证与 Tailscale 私有网络直连。",
+            "highlightText": "初始连接耗时中位数从 2.54s 降至 1.52s",
+            "focus": {
+              "scale": 1.09,
+              "panX": 0,
+              "panY": -12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "news_02",
+      "brand": "Google",
+      "shortLabel": "Gemini",
+      "category": "模型发布",
+      "mood": "study_book",
+      "headline": "Gemini 4 Neon 长程推理实测通过率达 71.8%",
+      "coverLines": [
+        "Gemini 4 Neon",
+        "长程评测 71.8%"
+      ],
+      "tocSummary": "长程工程任务胜率领先基线 24.9 个百分点",
+      "layout": "2x2",
+      "cards": [
+        {
+          "label": "核心",
+          "body": "Gemini 4 Neon 在长程多文件工程评测中取得 71.8% 通过率。"
+        },
+        {
+          "label": "对比",
+          "body": "相比上一代基线模型 46.9% 净提升 +24.9 pts。"
+        },
+        {
+          "label": "特性",
+          "body": "支持多档推理深度调节，长上下文工具调用稳定性大幅增强。"
+        },
+        {
+          "label": "可用范围",
+          "body": "Pro 与 Ultra 档位及 API 网关均已开放调用入口。"
+        }
+      ],
+      "cues": [
+        {
+          "text": "模型发布方面，Gemini 4 Neon 在长程工程评测拿下 71.8% 通过率",
+          "spokenText": "模型发布方面，Gemini 4 Neon 在长程工程评测拿下百分之七十一点八通过率",
+          "cardIndex": 0
+        },
+        {
+          "text": "对比基线模型 46.9% 拉开了 24.9 个百分点的明显优势",
+          "spokenText": "对比基线模型百分之四十六点九拉开了二十四点九个百分点的明显优势",
+          "cardIndex": 1
+        }
+      ],
+      "popups": [
+        {
+          "evidence": {
+            "kind": "benchmark_chart",
+            "domain": "BENCHMARK · LONG-HORIZON SUITE",
+            "title": "多文件工程任务自动化评测通过率对比",
+            "bars": [
+              {
+                "label": "Gemini 4 Neon (High)",
+                "value": 71.8,
+                "displayValue": "71.8%",
+                "highlight": true
+              },
+              {
+                "label": "Baseline Frontier",
+                "value": 46.9,
+                "displayValue": "46.9%",
+                "highlight": false
+              },
+              {
+                "label": "Previous Gen",
+                "value": 38.4,
+                "displayValue": "38.4%",
+                "highlight": false
+              }
+            ],
+            "deltaNote": "+24.9 pts 净提升 · 工具调用零幻觉漂移"
+          }
+        }
+      ]
+    },
+    {
+      "id": "news_03",
+      "brand": "Anthropic",
+      "shortLabel": "Claude",
+      "category": "开发生态",
+      "mood": "pout_angry",
+      "headline": "社区追踪自定义 Agent 计费倍率与缓存命中优化方案",
+      "tocSummary": "多智能体并发曾达 4 倍计费，开启提示词缓存可压回 1.3 倍",
+      "layout": "wide_table",
+      "table": {
+        "caption": "来源：GitHub Issue 社区实测统计表（单次长任务对比）",
+        "headers": [
+          "运行场景",
+          "工具模式",
+          "等效 API 成本 / 每 1% 额度",
+          "实际消耗倍率"
+        ],
+        "rows": [
+          [
+            "单文件重构",
+            "默认单 Agent",
+            "$0.42",
+            "1.0x"
+          ],
+          [
+            "多智能体并发",
+            "未开启缓存",
+            "$1.68",
+            "4.0x"
+          ],
+          [
+            "分段缓存复用",
+            "v2.36 优化模式",
+            "$0.55",
+            "1.3x"
+          ]
+        ]
+      },
+      "cues": [
+        {
+          "text": "开发生态这边，社区实测了自定义智能体的额度消耗差异",
+          "spokenText": "开发生态这边，社区实测了自定义智能体的额度消耗差异",
+          "cardIndex": 0
+        },
+        {
+          "text": "关闭缓存的多智能体并发会达到 4 倍消耗，启用优化后可压回 1.3 倍",
+          "spokenText": "关闭缓存的多智能体并发会达到四倍消耗，启用优化后可压回一点三倍",
+          "cardIndex": 0
+        }
+      ],
+      "popups": [
+        {
+          "evidence": {
+            "kind": "dark_cli_log",
+            "domain": "github.com · agent-runtime-trace",
+            "title": "Agent Token Cache Hit & Multiplier Trace",
+            "body": "[trace] session=multi_agent_orch  cache=disabled  -> cost_multiplier=4.0x\n[trace] session=prompt_cache_v2   cache=92.4%     -> cost_multiplier=1.3x\n[note]  pinning system prompt + tool schemas cuts redundant token billing by 67%",
+            "highlightText": "cache=92.4%     -> cost_multiplier=1.3x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "news_04",
+      "brand": "DeepSeek",
+      "shortLabel": "DeepSeek",
+      "category": "行业动态",
+      "mood": "shock_gasp",
+      "headline": "DeepSeek 开源推理引擎优化细节与高吞吐部署参数",
+      "tocSummary": "Apache-2.0 许可开源，解码吞吐提升并支持双端架构",
+      "layout": "3x2",
+      "cards": [
+        {
+          "label": "核心",
+          "body": "开源生产级低延迟推理代码，聚焦极致经济性与高并发。"
+        },
+        {
+          "label": "性能",
+          "body": "平均输入 98K tokens 下首字时延 277ms，尾延迟稳控在 459ms。"
+        },
+        {
+          "label": "数据",
+          "body": "单卡解码吞吐实测达 7.4K tps，显著降低每百万 token 推理成本。"
+        },
+        {
+          "label": "原理",
+          "body": "重点优化核心算子、通信重叠与 KV 内存动态调度机制。"
+        },
+        {
+          "label": "对比",
+          "body": "单流输出速度 138 tokens/s，高负载下保持吞吐平稳不掉帧。"
+        },
+        {
+          "label": "可用范围",
+          "body": "仓库采用 Apache-2.0 协议开放，已适配主流服务端集群。"
+        }
+      ],
+      "cues": [
+        {
+          "text": "最后看行业动态，DeepSeek 公开了生产级低延迟推理框架细节",
+          "spokenText": "最后看行业动态，DeepSeek 公开了生产级低延迟推理框架细节",
+          "cardIndex": 0
+        },
+        {
+          "text": "长输入下首字时延低至 277 毫秒，仓库已按 Apache 2.0 协议完全开源",
+          "spokenText": "长输入下首字时延低至两百七十七毫秒，仓库已按 Apache 二点零协议完全开源",
+          "cardIndex": 1
+        }
+      ],
+      "popups": [
+        {
+          "evidence": {
+            "kind": "official_docs",
+            "domain": "github.com/deepseek-ai",
+            "date": "2026-12-09",
+            "title": "Production Low-Latency Inference Architecture",
+            "body": "该推理代码仓库采用 Apache-2.0 协议开源，重点重构算子融合与通信调度流水线。\n在 98K 长上下文压测中，TTFT 首字延迟稳定控制在 277ms，大幅提升并发吞吐效率。",
+            "highlightText": "TTFT 首字延迟稳定控制在 277ms"
+          }
+        }
+      ]
+    }
+  ],
+  "titles": [
+    {
+      "kind": "daily",
+      "label": "日报式",
+      "text": "Codex Cloud提速40%、Gemini 4 Neon实测71.8%、DeepSeek开源推理 | AI日报1209"
+    },
+    {
+      "kind": "headline",
+      "label": "头条式",
+      "text": "Codex连接降40%与Gemini 4 Neon长程评测 | AI资讯12-09"
+    },
+    {
+      "kind": "concise",
+      "label": "极简式",
+      "text": "12-09 AI早报：OpenAI、Gemini、Claude、DeepSeek 四大动态"
+    },
+    {
+      "kind": "question",
+      "label": "提问式",
+      "text": "多智能体并发4倍额度怎么省回1.3倍，今日 AI 关键进展速览"
+    },
+    {
+      "kind": "builder",
+      "label": "开发者式",
+      "text": "一线开发生态更新：Codex Cloud、Neon、Agent缓存、DeepSeek"
+    },
+    {
+      "kind": "digest",
+      "label": "合集式",
+      "text": "12月9日 AI 行业早报（共 4 条）"
+    }
+  ],
+  "leaderboard": {
+    "title": "模型榜 · 智能指数",
+    "subtitle": "Artificial Analysis Intelligence Index",
+    "source": "artificialanalysis.ai/leaderboards/models",
+    "sourceMethod": "official_live_scrape",
+    "fetchedAt": "2026-12-09",
+    "models": [
+      {
+        "name": "Claude Fable 5.2 (max)",
+        "fullName": "Claude Fable 5.2 (Max, Default Fallback)",
+        "creator": "Anthropic",
+        "creatorColor": "#cc785c",
+        "intelligenceIndex": 64.8,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 1
+      },
+      {
+        "name": "Claude Fable 5.2 (xhigh)",
+        "fullName": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+        "creator": "Anthropic",
+        "creatorColor": "#cc785c",
+        "intelligenceIndex": 62.2,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 2
+      },
+      {
+        "name": "GPT-6.2 Astra (max)",
+        "fullName": "GPT-6.2 Astra (Max)",
+        "creator": "OpenAI",
+        "creatorColor": "#1f1f1f",
+        "intelligenceIndex": 62.2,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 3
+      },
+      {
+        "name": "Claude Fable 5.2 (high)",
+        "fullName": "Claude Fable 5.2 (High, Default Fallback)",
+        "creator": "Anthropic",
+        "creatorColor": "#cc785c",
+        "intelligenceIndex": 61.9,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 4
+      },
+      {
+        "name": "GPT-6.2 Astra (xhigh)",
+        "fullName": "GPT-6.2 Astra (Xhigh)",
+        "creator": "OpenAI",
+        "creatorColor": "#1f1f1f",
+        "intelligenceIndex": 61.8,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 5
+      },
+      {
+        "name": "Gemini 4 Neon (xhigh)",
+        "fullName": "Gemini 4 Neon (Xhigh)",
+        "creator": "Google",
+        "creatorColor": "#34A853",
+        "intelligenceIndex": 61.5,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 6
+      },
+      {
+        "name": "GPT-6.2 Astra (high)",
+        "fullName": "GPT-6.2 Astra (High)",
+        "creator": "OpenAI",
+        "creatorColor": "#1f1f1f",
+        "intelligenceIndex": 60.3,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 7
+      },
+      {
+        "name": "Gemini 4 Carbon (high)",
+        "fullName": "Gemini 4 Carbon (High)",
+        "creator": "Google",
+        "creatorColor": "#34A853",
+        "intelligenceIndex": 60.1,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 8
+      },
+      {
+        "name": "Gemini 4 Neon (high)",
+        "fullName": "Gemini 4 Neon (High)",
+        "creator": "Google",
+        "creatorColor": "#34A853",
+        "intelligenceIndex": 59.8,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 9
+      },
+      {
+        "name": "Claude Opus 5.5 (max)",
+        "fullName": "Claude Opus 5.5 (Max, Default Fallback)",
+        "creator": "Anthropic",
+        "creatorColor": "#cc785c",
+        "intelligenceIndex": 59.1,
+        "isOpenWeights": false,
+        "isReasoning": true,
+        "contextWindowTokens": 1000000,
+        "slug": "",
+        "rank": 10
+      }
+    ]
+  }
+}

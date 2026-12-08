@@ -1,0 +1,72 @@
+# Feimao AI Daily Studio — Master Config
+
+[paths]
+episodes = "episodes"
+assets = "assets"
+motion_kit = "motion_kit"
+mascot_kit = "mascot_kit"
+audio_kit = "audio_kit"
+
+[collect]
+window_hours = 24
+max_window_hours = 36
+top_n = 16
+min_news = 4
+seen_days = 4
+rss_opml = "config/rss_sources.opml"
+rss_extra = "config/rss_sources.json"
+bili_ups = "config/bili_ups.json"
+
+[llm]
+base_url = "http://127.0.0.1:3425/v1"
+model = "bareweight/google/gemini-4-neon"
+fallback_models = ["modelscope/deepseek-ai/DeepSeek-V4.1-Flash-1017", "eazydata-2126418568/gemini-3.1-flash-lite"]
+timeout = 90
+
+[tts]
+order = ["bailian", "edge"]
+
+[bailian]
+model = "qwen-audio-3.1-tts-flash"
+voice = "longanlingxin_v3.1"
+rate = 1.35
+volume = 100
+concurrency = 4
+
+[edge]
+voice = "zh-CN-YunyangNeural"
+rate = "+32%"
+volume = "+100%"
+concurrency = 12
+
+[mix]
+target_lufs = -16.0
+target_tp = -1.8
+bgm_loop = "audio_kit/bgm/morning_lofi_110bpm_loop.wav"
+bgm_under_voice_db = -24.0
+bgm_pause_db = -14.0
+
+[render]
+width = 1920
+height = 1080
+fps = 30
+workers = 4
+jpeg_quality = 88
+encoder = "auto"
+nvenc_preset = "p1"
+x264_preset = "veryfast"
+crf = 19
+liquid_glass = true
+liquid_glass_intensity = 0.85
+
+[cover]
+style = "duo"
+theme = "17-skeuomorphism"
+ratios = ["169", "43"]
+scale = 1.5
+
+[publish]
+visibility = "private"
+tid = 231
+tid_v2 = 1011
+tags = ["AI", "大模型", "人工智能", "DeepSeek", "Gemini", "Claude", "OpenAI", "AI日报", "Agent", "科技"]
