@@ -1,40 +1,23 @@
-/* Feimao AI Daily Motion Library — Strict 1:1 Editorial Tokens + Physical Liquid Glass */
+/* Feimao AI Daily Motion Library — Strict 1:1 Pixel-Verified Palette & Tokens */
 :root {
-  --fm-bg-parchment: #EDE7DA;
-  --fm-bg-parchment-deep: #EAE2D3;
+  --fm-bg-parchment: #ECE3D1;
+  --fm-bg-parchment-light: #F1E9D9;
   --fm-card-bg: #FAF8F3;
-  --fm-bar-bg: #EAE2D3;
-  --fm-bar-border: #D5CBB9;
+  --fm-bar-bg: #E5DCCB;
+  --fm-bar-border: #D2C7B5;
   --fm-ink-primary: #2B2623;
   --fm-ink-secondary: #58504A;
   --fm-ink-muted: #787068;
 
-  /* Exact 猫Feimao 4-column Bento color palette */
-  --fm-terracotta: #C85032;
-  --fm-col-0: #C85032;
+  /* Exact pixel-sampled 猫Feimao 4-column Bento color palette */
+  --fm-terracotta: #CD5632;
+  --fm-col-0: #CD5632;
   --fm-col-1: #3A506B;
   --fm-col-2: #7B5E3B;
   --fm-col-3: #3E6B5C;
 
-  --fm-pill-bg: rgba(200, 80, 50, 0.09);
-  --fm-pill-ink: #8C3420;
-
-  /* Physical Transparent Liquid Glass Tokens (unified crystal glass, zero rainbow) */
-  --lg-glass-fill: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.50) 0%,
-    rgba(255, 255, 255, 0.10) 42%,
-    rgba(220, 232, 245, 0.08) 68%,
-    rgba(255, 255, 255, 0.34) 100%
-  );
-  --lg-glass-rim: rgba(255, 255, 255, 0.90);
-  --lg-glass-refract: rgba(88, 102, 118, 0.24);
-  --lg-glass-shadow:
-    0 0 0 1px rgba(88, 102, 118, 0.22),
-    0 10px 26px rgba(38, 30, 24, 0.11),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-    inset 0 -1px 2px rgba(115, 130, 148, 0.22);
-  --lg-sub-bg: rgba(114, 110, 106, 0.86);
+  --fm-pill-bg: rgba(205, 86, 50, 0.11);
+  --fm-pill-ink: #93361C;
 
   /* Fonts */
   --fm-font-sans: "MiSans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -69,7 +52,7 @@ html, body {
   height: 1080px;
   overflow: hidden;
   background-color: var(--fm-bg-parchment);
-  background-image: radial-gradient(ellipse at 50% 44%, #F2EDE2 0%, #EAE2D3 100%);
+  background-image: radial-gradient(ellipse at 50% 44%, #F1E9D9 0%, #EAE0CE 100%);
 }
 
 .fm-bg-arcs {
@@ -86,7 +69,7 @@ html, body {
   top: 78px;
   right: 26px;
   pointer-events: none;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: rgba(95, 84, 72, 0.30);
@@ -99,7 +82,7 @@ html, body {
   display: inline;
   background: var(--fm-pill-bg);
   color: var(--fm-pill-ink);
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 1px 6px;
+  border-radius: 5px;
   font-weight: 600;
 }

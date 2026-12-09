@@ -101,27 +101,54 @@ def fetch_tweet_fxtwitter(status_url: str) -> dict[str, Any] | None:
     return None
 
 
+def _extract_og_image_and_desc(page_url: str) -> tuple[str | None, str]:
+    try:
+        req = urllib.request.Request(page_url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype:
+                return None, ""
+            raw = r.read(160_000).decode("utf-8", errors="replace")
+        og = None
+        for pat in (
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+        ):
+            m = re.search(pat, raw, re.I)
+            if m:
+                cand = m.group(1).strip()
+                if cand.startswith("http"):
+                    og = cand
+                    break
+        desc_m = re.search(r'<meta[^>]+(?:name=["\']description["\']|property=["\']og:description["\'])[^>]+content=["\']([^"\']+)["\']', raw, re.I)
+        desc = desc_m.group(1).strip() if desc_m else ""
+        return og, desc
+    except Exception:
+        return None, ""
+
+
 def enrich_item_media(item: dict[str, Any], media_dir: Path, idx: int,
                       enable_search: bool = True, root: Path | None = None) -> dict[str, Any]:
-    """Select best local image or find official X post for an item."""
+    """Select best local image or find official X post / OG article media via configured Search APIs."""
     r = Path(root or ROOT)
     media_dir.mkdir(parents=True, exist_ok=True)
     candidates: list[dict[str, Any]] = []
 
-    for j, img_url in enumerate((item.get("images") or [])[:4]):
+    def _try_url(img_url: str, tag: str) -> None:
         ext = ".png" if ".png" in img_url.lower() else ".jpg"
-        dst = media_dir / f"item_{idx:02d}_cand_{j}{ext}"
+        dst = media_dir / f"item_{idx:02d}_{tag}{ext}"
         if download_image(img_url, dst):
             sc = score_image_file(dst)
             if sc.get("ok"):
                 candidates.append({"path": str(dst), "url": img_url, **sc})
 
-    candidates.sort(key=lambda x: x["score"], reverse=True)
-    best_img = candidates[0] if candidates else None
+    for j, img_url in enumerate((item.get("images") or [])[:4]):
+        _try_url(img_url, f"cand_{j}")
 
     tweet_data = None
+    web_hit = None
     if enable_search:
-        # Check if item URL itself is X/Twitter, else search X
         all_u = [item.get("url") or ""] + list(item.get("all_urls") or [])
         for u in all_u:
             if "x.com/" in u or "twitter.com/" in u:
@@ -129,16 +156,37 @@ def enrich_item_media(item: dict[str, Any], media_dir: Path, idx: int,
                 if tweet_data:
                     break
         if not tweet_data:
-            q = f"site:x.com {item.get('brand', '')} {item.get('title', '')[:45]}"
-            sr = multi_search(q, max_results=3, root=r)
-            for row in sr.get("results") or []:
-                tw = fetch_tweet_fxtwitter(row["url"])
+            q_x = f"site:x.com {item.get('brand', '')} {item.get('title', '')[:45]}"
+            sr_x = multi_search(q_x, max_results=4, root=r)
+            for row in sr_x.get("results") or []:
+                tw = fetch_tweet_fxtwitter(row.get("url") or "")
                 if tw:
                     tweet_data = tw
                     break
+        # Also query Search APIs broadly for official announcement / GitHub / media images
+        if not candidates:
+            q_web = f"{item.get('brand', '')} {item.get('title', '')[:50]}"
+            sr_w = multi_search(q_web, max_results=5, root=r)
+            for k, row in enumerate(sr_w.get("results") or []):
+                u = str(row.get("url") or "")
+                if not u:
+                    continue
+                if not web_hit:
+                    web_hit = {"title": row.get("title") or "", "url": u, "snippet": row.get("snippet") or "", "provider": row.get("provider") or ""}
+                og_img, og_desc = _extract_og_image_and_desc(u)
+                if og_img:
+                    _try_url(og_img, f"og_{k}")
+                    if candidates:
+                        if og_desc and web_hit:
+                            web_hit["snippet"] = web_hit["snippet"] or og_desc
+                        break
+
+    candidates.sort(key=lambda x: x["score"], reverse=True)
+    best_img = candidates[0] if candidates else None
 
     return {
         "best_image": best_img,
         "tweet": tweet_data,
-        "verdict": "match" if (best_img or tweet_data) else "text_card_fallback",
+        "web_hit": web_hit,
+        "verdict": "match" if (best_img or tweet_data or web_hit) else "text_card_fallback",
     }

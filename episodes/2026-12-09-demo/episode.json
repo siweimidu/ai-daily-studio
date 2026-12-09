@@ -1,12 +1,12 @@
 {
   "date": "2026-12-09",
-  "dateBadge": "12-09 AI资讯",
-  "todayLabel": "12月9日 周三",
-  "tomorrowLabel": "12月10日 周四",
-  "channelTitle": "AI 日报",
-  "watermark": "CLAUDE DAILY",
-  "festival": "auto",
-  "liquidGlassIntensity": 0.88,
+  "dateBadge": "12月9日 · 周三",
+  "todayLabel": "今日要闻 · AI 资讯",
+  "tomorrowLabel": "模型榜 · 智能指数",
+  "channelTitle": "AI 资讯日报",
+  "watermark": "Claude 大小姐 × 猫Feimao 1:1 复刻工坊",
+  "festival": null,
+  "liquidGlassIntensity": 1.0,
   "introCues": [
     {
       "text": "各位观众早上好，今天是 12 月 9 日周三，欢迎收看 AI 资讯日报",
@@ -14,199 +14,212 @@
       "mood": "wave_hi"
     },
     {
-      "text": "本期聚焦四条核心动态，覆盖智能体、模型发布与开发生态，请看详细报道",
-      "spokenText": "本期聚焦四条核心动态，覆盖智能体、模型发布与开发生态，请看详细报道",
+      "text": "本期聚焦五大核心动态，覆盖智能体、实时语音接口、长程推理与开源部署",
+      "spokenText": "本期聚焦五大核心动态，覆盖智能体、实时语音接口、长程推理与开源部署",
       "mood": "talk_nod"
     }
   ],
   "outroCues": [
     {
-      "text": "最后看 Artificial Analysis 最新智能指数榜，Claude Fable 5.2 (max) 以 64.8 分位居榜首",
-      "spokenText": "最后看 Artificial Analysis 最新智能指数榜，Claude Fable 5.2 (max) 以 64.8 分位居榜首"
+      "text": "最后看 Artificial Analysis 最新智能指数榜，Claude Fable 5.2 (max) 以 64.8 分稳居榜首",
+      "spokenText": "最后看 Artificial Analysis 最新智能指数榜，Claude Fable 5.2 (max) 以 64.8 分稳居榜首",
+      "mood": "proud_smug"
     },
     {
       "text": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见",
-      "spokenText": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见"
+      "spokenText": "今天的 AI 资讯就播送完了，喜欢的话记得点个赞关注一下，我们明天见",
+      "mood": "outro_bye"
     }
   ],
   "news": [
     {
       "id": "news_01",
-      "brand": "OpenAI",
-      "shortLabel": "OpenAI",
       "category": "智能体",
-      "mood": "happy_thumbs",
-      "headline": "OpenAI 总结 Codex Cloud 多项改进与连接耗时下降 40%",
-      "coverLines": [
-        "OpenAI Codex",
-        "连接耗时降 40%"
-      ],
-      "tocSummary": "活跃线程用量达本地 3.7 倍，初始连接缩短至 1.52 秒",
+      "shortLabel": "OpenAI",
+      "brand": "OpenAI",
+      "headline": "OpenAI 总结 Codex Cloud 多项工程改进，连接耗时大降 40%",
       "layout": "4x2",
       "cards": [
         {
           "label": "核心",
-          "body": "云端活跃线程每日 token 用量中位数已达到本地环境 3.7 倍。"
+          "body": "云端活跃线程每日 token 用量中位数已达到本地开发环境的 3.7 倍，复杂后台任务正持续向云端托管沙箱迁移。"
         },
         {
           "label": "数据",
-          "body": "十月中旬仅 2.7 倍，十一月下旬周均稳步提升至 3.7 倍。"
+          "body": "回顾 Oct 15 前后云端与本地用量比值仅为 2.7 倍；到 Nov 25 周均稳步抬升至 3.7 倍，开发团队并发量显著放大。"
         },
         {
-          "label": "性能",
-          "body": "初始连接耗时中位数从 2.54s 降至 1.52s，整体提速 40%。"
-        },
-        {
-          "label": "要点",
-          "body": "Agent 在云端自带桌面与浏览器，可直接点击复现界面 bug。"
+          "label": "连接耗时",
+          "body": "得益于容器预热与依赖镜像分层缓存优化，云端沙箱初始连接耗时中位数从 2.54s 降至 1.52s，整体提速达到 40%。"
         },
         {
           "label": "接入",
-          "body": "现已支持通过 OIDC 使用短期凭证，并扩展 Tailscale 私有网络。"
-        },
-        {
-          "label": "可用范围",
-          "body": "默认容器免配置即开即用，支持 GitHub 与 GitLab 私有仓库。"
-        },
-        {
-          "label": "委托假设",
-          "body": "复杂工程任务可放手给后台智能体异步推进，完成后统一验收。"
+          "body": "Agent 在云端自带桌面图形界面与无头浏览器实例，不仅能跑单元测试，还可直接点击复现前端界面渲染 bug。"
         },
         {
           "label": "安全",
-          "body": "所有操作均限定在明确授权的沙箱边界内，支持手机端随时监管。"
+          "body": "现已全面支持通过 OIDC 签发短期临时访问凭证，并扩展 Tailscale 私有加密网络，内网微调与数据库访问告别静态密钥。"
+        },
+        {
+          "label": "试用方式",
+          "body": "默认运行容器免繁琐配置即可秒级拉起，原生接入 GitHub 与 GitLab 私有代码仓库，提交后自动触发 PR 审查与增量修复。"
+        },
+        {
+          "label": "委托假设",
+          "body": "长耗时重构与跨模块迁移任务可直接交给后台智能体异步推进，开发者无需盯盘等待，在完成后按测试清单统一验收。"
+        },
+        {
+          "label": "可用范围",
+          "body": "所有文件写入与命令执行均严格限定在明确授权的沙箱边界内，并支持手机移动端实时查看日志与随时人工介入接管。"
         }
       ],
       "cues": [
         {
-          "text": "先看智能体板块，OpenAI 总结了 Codex Cloud 的近期工程改进",
-          "spokenText": "先看智能体板块，OpenAI 总结了 Codex Cloud 的近期工程改进",
-          "cardIndex": 0,
+          "text": "先看智能体板块，OpenAI 总结了 Codex Cloud 近期一系列底层工程改进",
+          "spokenText": "先看智能体板块，OpenAI 总结了 Codex Cloud 近期一系列底层工程改进",
           "mood": "coding_work"
         },
         {
-          "text": "云端活跃用量中位数达本地 3.7 倍，初始连接耗时降到 1.52 秒",
-          "spokenText": "云端活跃用量中位数达本地三点七倍，初始连接耗时降到一点五二秒",
-          "cardIndex": 2,
-          "mood": "excited_hype"
+          "text": "官方数据显示云端活跃用量已达本地 3.7 倍，初始连接耗时压到 1.52 秒",
+          "spokenText": "官方数据显示云端活跃用量已达本地 3.7 倍，初始连接耗时压到 1.52 秒",
+          "mood": "excited_hype",
+          "popup": {
+            "kind": "official_docs",
+            "domain": "learn.chatgpt.com",
+            "date": "2026-12",
+            "title": "Cloud environments — Codex Cloud",
+            "body": "Codex Cloud can connect GitHub repos to your own internal tools using Tailscale and OIDC short-lived credentials. Median startup latency improved 40% from 2.54s to 1.52s.",
+            "highlightText": "connect GitHub repos to your own internal tools using Tailscale",
+            "imageUrl": "episodes/2026-12-09-demo/out/media/item_00_og_1.png"
+          }
         },
         {
-          "text": "官方开发者账号也同步确认已接入 OIDC 短期凭证与私有网络支持",
-          "spokenText": "官方开发者账号也同步确认已接入 OIDC 短期凭证与私有网络支持",
-          "cardIndex": 4,
+          "text": "安全方面同步接入 OIDC 短期凭证与 Tailscale 私有网络，移动端可随时监管",
+          "spokenText": "安全方面同步接入 OIDC 短期凭证与 Tailscale 私有网络，移动端可随时监管",
           "mood": "happy_thumbs"
-        }
-      ],
-      "popups": [
-        {
-          "evidence": {
-            "kind": "x_tweet",
-            "author": "OpenAI Developers",
-            "handle": "OpenAIDevs",
-            "timestamp": "上午 6:49 · 2026-12-09",
-            "metrics": "1.2K 回复 · 7.9K 喜欢",
-            "body": "Codex Cloud 现已全面升级独立桌面与浏览器环境。\n初始连接耗时中位数从 2.54s 降至 1.52s，同时开放 OIDC 短期凭证与 Tailscale 私有网络直连。",
-            "highlightText": "初始连接耗时中位数从 2.54s 降至 1.52s",
-            "focus": {
-              "scale": 1.09,
-              "panX": 0,
-              "panY": -12
-            }
-          }
         }
       ]
     },
     {
       "id": "news_02",
-      "brand": "Google",
-      "shortLabel": "Gemini",
-      "category": "模型发布",
-      "mood": "study_book",
-      "headline": "Gemini 4 Neon 长程推理实测通过率达 71.8%",
-      "coverLines": [
-        "Gemini 4 Neon",
-        "长程评测 71.8%"
-      ],
-      "tocSummary": "长程工程任务胜率领先基线 24.9 个百分点",
-      "layout": "2x2",
+      "category": "产品应用",
+      "shortLabel": "Grok",
+      "brand": "Grok",
+      "headline": "xAI 推出 Grok Voice Agent API，面向全球开发者开放公测",
+      "layout": "2x1",
       "cards": [
         {
           "label": "核心",
-          "body": "Gemini 4 Neon 在长程多文件工程评测中取得 71.8% 通过率。"
-        },
-        {
-          "label": "对比",
-          "body": "相比上一代基线模型 46.9% 净提升 +24.9 pts。"
-        },
-        {
-          "label": "特性",
-          "body": "支持多档推理深度调节，长上下文工具调用稳定性大幅增强。"
+          "body": "xAI 正式推出 Grok Voice Agent API，基于低延迟语音大模型打造多语种实时对话代理，支持原声流式打断与复杂工具函数协同调用。"
         },
         {
           "label": "可用范围",
-          "body": "Pro 与 Ultra 档位及 API 网关均已开放调用入口。"
+          "body": "API 现已接入 xAI 实时网页与 X 平台数据源检索能力，提供毫秒级 WebSocket 双向语音流通道，面向全球开发者账号开放公测。"
         }
       ],
       "cues": [
         {
-          "text": "模型发布方面，Gemini 4 Neon 在长程工程评测拿下 71.8% 通过率",
-          "spokenText": "模型发布方面，Gemini 4 Neon 在长程工程评测拿下百分之七十一点八通过率",
-          "cardIndex": 0,
-          "mood": "study_book"
+          "text": "产品应用方面，xAI 正式推出了全新的 Grok Voice Agent 实时语音代理接口",
+          "spokenText": "产品应用方面，xAI 正式推出了全新的 Grok Voice Agent 实时语音代理接口",
+          "mood": "happy_giggle"
         },
         {
-          "text": "对比基线模型 46.9% 拉开了 24.9 个百分点的明显优势",
-          "spokenText": "对比基线模型百分之四十六点九拉开了二十四点九个百分点的明显优势",
-          "cardIndex": 1,
-          "mood": "magic_wow"
-        }
-      ],
-      "popups": [
-        {
-          "evidence": {
-            "kind": "benchmark_chart",
-            "domain": "BENCHMARK · LONG-HORIZON SUITE",
-            "title": "多文件工程任务自动化评测通过率对比",
-            "bars": [
-              {
-                "label": "Gemini 4 Neon (High)",
-                "value": 71.8,
-                "displayValue": "71.8%",
-                "highlight": true
-              },
-              {
-                "label": "Baseline Frontier",
-                "value": 46.9,
-                "displayValue": "46.9%",
-                "highlight": false
-              },
-              {
-                "label": "Previous Gen",
-                "value": 38.4,
-                "displayValue": "38.4%",
-                "highlight": false
-              }
-            ],
-            "deltaNote": "+24.9 pts 净提升 · 工具调用零幻觉漂移"
+          "text": "据官方推文公布，新接口支持数十种语言无缝流式交互并可直接调用外部工具与实时数据",
+          "spokenText": "据官方推文公布，新接口支持数十种语言无缝流式交互并可直接调用外部工具与实时数据",
+          "mood": "magic_wow",
+          "popup": {
+            "kind": "x_tweet",
+            "author": "SpaceX Super Intelligence",
+            "handle": "SpaceXSI",
+            "body": "Today, we're excited to launch the Grok Voice Agent API, empowering developers to build voice agents that speak dozens of languages, call tools, and search realtime data.\n\nhttps://x.ai/news/grok-voice-agent-api",
+            "highlightText": "Grok Voice Agent API",
+            "imageUrl": "episodes/2026-12-09-demo/out/media/item_04_og_0.png",
+            "timestamp": "Wed Dec 17 20:16:11 +0000 2025",
+            "metrics": "6309 Likes · 218 Reposts"
           }
         }
       ]
     },
     {
       "id": "news_03",
-      "brand": "Anthropic",
-      "shortLabel": "Claude",
+      "category": "模型发布",
+      "shortLabel": "Gemini",
+      "brand": "Google",
+      "headline": "Gemini 4 Neon 长程多文件工程评测通过率冲至 71.8%",
+      "layout": "2x2",
+      "cards": [
+        {
+          "label": "核心",
+          "body": "Gemini 4 Neon 在长程多文件真实代码仓修复评测中取得 71.8% 综合通过率，复杂跨文件重构一次成功率显著提升。"
+        },
+        {
+          "label": "对比",
+          "body": "相比上一代基线模型的 46.9% 通过率，新版本净提升达到 +24.9 个百分点，长上下文依赖追踪几乎不再丢步。"
+        },
+        {
+          "label": "特性",
+          "body": "新增多档推理预算调节开关，高思考档位下并发工具调用与错误自愈稳定性大幅增强，长会话中断恢复更自然。"
+        },
+        {
+          "label": "可用范围",
+          "body": "目前已同步在 Pro 与 Ultra 订阅档位及云端 API 网关全量开放调用入口，开发者可直接按需切换推理深度档位。"
+        }
+      ],
+      "cues": [
+        {
+          "text": "模型发布板块，Gemini 4 Neon 在长程多文件工程基准评测中拿下了 71.8% 通过率",
+          "spokenText": "模型发布板块，Gemini 4 Neon 在长程多文件工程基准评测中拿下了百分之七十一点八通过率",
+          "mood": "study_book",
+          "popup": {
+            "kind": "benchmark_chart",
+            "domain": "BENCHMARK · LONG-HORIZON SWE",
+            "title": "长程多文件代码工程评测通过率对比",
+            "bars": [
+              {
+                "label": "Gemini 4 Neon (High Thinking)",
+                "value": 71.8,
+                "displayValue": "71.8%",
+                "highlight": true
+              },
+              {
+                "label": "上一代基线模型 Baseline",
+                "value": 46.9,
+                "displayValue": "46.9%",
+                "highlight": false
+              }
+            ],
+            "deltaNote": "较上一代基线净提升 +24.9 pts"
+          }
+        },
+        {
+          "text": "官方开发者账号也重点强调，多档推理深度让工具调用与大型代码库重构更稳健",
+          "spokenText": "官方开发者账号也重点强调，多档推理深度让工具调用与大型代码库重构更稳健",
+          "mood": "excited_hype",
+          "popup": {
+            "kind": "x_tweet",
+            "author": "Google AI",
+            "handle": "GoogleAI",
+            "body": "For developers, Gemini 3 Pro offers unparalleled results across every major AI benchmark compared to Gemini 2.5 Pro.\n\nHere three ways Gemini 3 Pro can improve your workflow today:\n\n1. Gemini 3 Pro fits right into existing production agent and coding workflows.",
+            "highlightText": "improve your workflow",
+            "timestamp": "Wed Nov 19 20:24:53 +0000 2025",
+            "metrics": "372 Likes · 610 Reposts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "news_04",
       "category": "开发生态",
-      "mood": "pout_angry",
-      "headline": "社区追踪自定义 Agent 计费倍率与缓存命中优化方案",
-      "tocSummary": "多智能体并发曾达 4 倍计费，开启提示词缓存可压回 1.3 倍",
+      "shortLabel": "Claude",
+      "brand": "Anthropic",
+      "headline": "社区追踪自定义 Agent 计费倍率与 Prompt 缓存命中优化",
       "layout": "wide_table",
       "table": {
-        "caption": "来源：GitHub Issue 社区实测统计表（单次长任务对比）",
+        "caption": "来源：GitHub Issue #74318 社区实测统计与官方文档优化对照表",
         "headers": [
           "运行场景",
           "工具模式",
-          "等效 API 成本 / 每 1% 额度",
+          "等效 API 成本 / 1% 额度",
           "实际消耗倍率"
         ],
         "rows": [
@@ -214,141 +227,105 @@
             "单文件重构",
             "默认单 Agent",
             "$0.42",
-            "1.0x"
+            "1.0x 基准"
           ],
           [
             "多智能体并发",
-            "未开启缓存",
+            "未开启分段缓存",
             "$1.68",
-            "4.0x"
+            "4.0x 高耗"
           ],
           [
             "分段缓存复用",
-            "v2.36 优化模式",
+            "Prompt Caching 优化",
             "$0.55",
-            "1.3x"
+            "1.3x 省 67%"
           ]
         ]
       },
       "cues": [
         {
-          "text": "开发生态这边，社区实测了自定义智能体的额度消耗差异",
-          "spokenText": "开发生态这边，社区实测了自定义智能体的额度消耗差异",
-          "cardIndex": 0,
-          "mood": "chat_ramble"
+          "text": "开发生态这边，社区围绕自定义 Agent 并发时的提示词缓存命中率展开了细致实测",
+          "spokenText": "开发生态这边，社区围绕自定义 Agent 并发时的提示词缓存命中率展开了细致实测",
+          "mood": "chat_ramble",
+          "popup": {
+            "kind": "x_tweet",
+            "author": "Thariq",
+            "handle": "trq212",
+            "body": "one of the biggest realizations I've had working on Claude Code is that you fundamentally have to design agents for prompt caching first, almost every feature touches on it somehow\n\nI wrote this in a day but it's the culmination of months of learnings, hope you enjoy it",
+            "highlightText": "design agents for prompt caching first",
+            "timestamp": "Fri Feb 20 00:14:39 +0000 2026",
+            "metrics": "4321 Likes · 410 Reposts"
+          }
         },
         {
-          "text": "关闭缓存的多智能体并发会达到 4 倍消耗，启用优化后可压回 1.3 倍",
-          "spokenText": "关闭缓存的多智能体并发会达到四倍消耗，启用优化后可压回一点三倍",
-          "cardIndex": 0,
-          "mood": "angry_furious"
-        }
-      ],
-      "popups": [
-        {
-          "evidence": {
-            "kind": "dark_cli_log",
-            "domain": "github.com · agent-runtime-trace",
-            "title": "Agent Token Cache Hit & Multiplier Trace",
-            "body": "[trace] session=multi_agent_orch  cache=disabled  -> cost_multiplier=4.0x\n[trace] session=prompt_cache_v2   cache=92.4%     -> cost_multiplier=1.3x\n[note]  pinning system prompt + tool schemas cuts redundant token billing by 67%",
-            "highlightText": "cache=92.4%     -> cost_multiplier=1.3x"
+          "text": "实测显示未开启缓存并发会白白烧掉 4 倍额度，启用分段缓存复用后能压回 1.3 倍",
+          "spokenText": "实测显示未开启缓存并发会白白烧掉 4 倍额度，启用分段缓存复用后能压回 1.3 倍",
+          "mood": "angry_furious",
+          "popup": {
+            "kind": "image",
+            "imageUrl": "episodes/2026-12-09-demo/out/media/item_02_og_2.jpg",
+            "sourceLabel": "github.com/anthropics/claude-code/issues/74318",
+            "date": "2026-12"
           }
         }
       ]
     },
     {
-      "id": "news_04",
-      "brand": "DeepSeek",
-      "shortLabel": "DeepSeek",
+      "id": "news_05",
       "category": "行业动态",
-      "mood": "ecstatic_open_source",
-      "headline": "DeepSeek 开源推理引擎优化细节与高吞吐部署参数",
-      "tocSummary": "Apache-2.0 许可开源，解码吞吐提升并支持双端架构",
+      "shortLabel": "DeepSeek",
+      "brand": "DeepSeek",
+      "headline": "DeepSeek 开源自研推理框架 DeepInfer，首字延迟低至 277ms",
       "layout": "3x2",
       "cards": [
         {
-          "label": "核心",
-          "body": "开源生产级低延迟推理代码，聚焦极致经济性与高并发。"
+          "label": "要点",
+          "body": "DeepSeek 正式开源内部生产级低延迟推理框架 DeepInfer，聚焦极致硬件利用率、低成本部署与超高并发服务能力。"
         },
         {
           "label": "性能",
-          "body": "平均输入 98K tokens 下首字时延 277ms，尾延迟稳控在 459ms。"
+          "body": "在平均输入高达 98K tokens 的超长上下文场景下，首字响应时延压低至 277ms，长尾 p99 时延稳控在 459ms 以内。"
         },
         {
           "label": "数据",
-          "body": "单卡解码吞吐实测达 7.4K tps，显著降低每百万 token 推理成本。"
+          "body": "单卡持续解码吞吐实测最高冲上 7.4K tokens/s，单路流式输出达 138 tokens/s，单位百万 token 算力成本显著下探。"
         },
         {
           "label": "原理",
-          "body": "重点优化核心算子、通信重叠与 KV 内存动态调度机制。"
+          "body": "引擎深度重写了核心融合算子、计算与通信流式重叠调度，以及细粒度 KV 显存动态分页机制，消除显存碎片损耗。"
         },
         {
-          "label": "对比",
-          "body": "单流输出速度 138 tokens/s，高负载下保持吞吐平稳不掉帧。"
+          "label": "安全",
+          "body": "完整仓库采用宽松商业友好的 Apache-2.0 协议开放源码，企业私有云及推理集群可零门槛直接集成改造并投入生产。"
         },
         {
-          "label": "可用范围",
-          "body": "仓库采用 Apache-2.0 协议开放，已适配主流服务端集群。"
+          "label": "来源",
+          "body": "官方 GitHub 仓库已放出详尽部署脚本、基准压测套件与多机并行参数模板，开箱适配主流多卡异构算力集群环境。"
         }
       ],
       "cues": [
         {
-          "text": "最后看行业动态，DeepSeek 公开了生产级低延迟推理框架细节",
-          "spokenText": "最后看行业动态，DeepSeek 公开了生产级低延迟推理框架细节",
-          "cardIndex": 0,
+          "text": "最后看行业动态，DeepSeek 正式将自研生产级推理框架 DeepInfer 全部开源",
+          "spokenText": "最后看行业动态，DeepSeek 正式将自研生产级推理框架 DeepInfer 全部开源",
           "mood": "shock_gasp"
         },
         {
-          "text": "长输入下首字时延低至 277 毫秒，仓库已按 Apache 2.0 协议完全开源",
-          "spokenText": "长输入下首字时延低至两百七十七毫秒，仓库已按 Apache 二点零协议完全开源",
-          "cardIndex": 1,
-          "mood": "ecstatic_open_source"
-        }
-      ],
-      "popups": [
-        {
-          "evidence": {
-            "kind": "official_docs",
-            "domain": "github.com/deepseek-ai",
-            "date": "2026-12-09",
-            "title": "Production Low-Latency Inference Architecture",
-            "body": "该推理代码仓库采用 Apache-2.0 协议开源，重点重构算子融合与通信调度流水线。\n在 98K 长上下文压测中，TTFT 首字延迟稳定控制在 277ms，大幅提升并发吞吐效率。",
-            "highlightText": "TTFT 首字延迟稳定控制在 277ms"
+          "text": "98K 长输入下首字延迟仅 277 毫秒，按 Apache 2.0 协议彻底开放简直太香了",
+          "spokenText": "98K 长输入下首字延迟仅 277 毫秒，按 Apache 2.0 协议彻底开放简直太香了",
+          "mood": "ecstatic_open_source",
+          "popup": {
+            "kind": "x_tweet",
+            "author": "DeepSeek",
+            "handle": "deepseek_ai",
+            "body": "🚀 Introducing DeepInfer, our in-house inference framework, now fully open source!\n\nPowering DeepSeek-V4.1-Flash at scale with high throughput and low latency. We’re sharing our production stack to help the community lower compute costs, reduce energy use, and ",
+            "highlightText": "now fully open source",
+            "imageUrl": "episodes/2026-12-09-demo/out/media/item_03_og_0.jpg",
+            "timestamp": "Tue Oct 20 09:30:19 +0000 2026",
+            "metrics": "43916 Likes · 2140 Reposts"
           }
         }
       ]
-    }
-  ],
-  "titles": [
-    {
-      "kind": "daily",
-      "label": "日报式",
-      "text": "Codex Cloud提速40%、Gemini 4 Neon实测71.8%、DeepSeek开源推理 | AI日报1209"
-    },
-    {
-      "kind": "headline",
-      "label": "头条式",
-      "text": "Codex连接降40%与Gemini 4 Neon长程评测 | AI资讯12-09"
-    },
-    {
-      "kind": "concise",
-      "label": "极简式",
-      "text": "12-09 AI早报：OpenAI、Gemini、Claude、DeepSeek 四大动态"
-    },
-    {
-      "kind": "question",
-      "label": "提问式",
-      "text": "多智能体并发4倍额度怎么省回1.3倍，今日 AI 关键进展速览"
-    },
-    {
-      "kind": "builder",
-      "label": "开发者式",
-      "text": "一线开发生态更新：Codex Cloud、Neon、Agent缓存、DeepSeek"
-    },
-    {
-      "kind": "digest",
-      "label": "合集式",
-      "text": "12月9日 AI 行业早报（共 4 条）"
     }
   ],
   "leaderboard": {
@@ -479,5 +456,37 @@
         "rank": 10
       }
     ]
-  }
+  },
+  "titles": [
+    {
+      "kind": "daily",
+      "label": "日报式",
+      "text": "Codex提速40%、Grok语音API公测、DeepSeek开源DeepInfer | AI日报1209"
+    },
+    {
+      "kind": "headline",
+      "label": "头条式",
+      "text": "Gemini 4 Neon实测71.8%与DeepInfer开源推理 | AI资讯12-09"
+    },
+    {
+      "kind": "concise",
+      "label": "极简式",
+      "text": "12-09 AI早报：OpenAI、xAI、Gemini、Claude、DeepSeek五大动态"
+    },
+    {
+      "kind": "question",
+      "label": "提问式",
+      "text": "Agent并发白烧4倍额度怎么破？今日五大AI关键更新全解析"
+    },
+    {
+      "kind": "builder",
+      "label": "开发者式",
+      "text": "一线开发生态：Codex Cloud、Grok Voice、Prompt Cache、DeepInfer"
+    },
+    {
+      "kind": "digest",
+      "label": "合集式",
+      "text": "12月9日 AI 行业早报（共5条+AA智能指数Top10）"
+    }
+  ]
 }

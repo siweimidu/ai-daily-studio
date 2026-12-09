@@ -1,226 +1,334 @@
 {
-  "frame_size": 220,
+  "frame_size": 200,
   "moods": {
     "wave_hi": {
       "sprite": "sprites/wave_hi.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "元气挥手",
       "emote": "👋",
       "clip": "393-pet.mp4"
     },
     "idle_tea": {
       "sprite": "sprites/idle_tea.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "待机呼吸",
       "emote": "☕",
       "clip": "344-pet.mp4"
     },
     "talk_nod": {
       "sprite": "sprites/talk_nod.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "轻快记录",
       "emote": "✨",
       "clip": "426-pet.mp4"
     },
     "ecstatic_open_source": {
       "sprite": "sprites/ecstatic_open_source.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "欣喜若狂",
       "emote": "🎉",
       "clip": "338-pet.mp4"
     },
     "excited_hype": {
       "sprite": "sprites/excited_hype.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "亢奋嗨翻",
       "emote": "🔥",
       "clip": "340-pet.mp4"
     },
     "happy_thumbs": {
       "sprite": "sprites/happy_thumbs.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "开心跃动",
       "emote": "🌟",
       "clip": "450-pet.mp4"
     },
     "happy_dance": {
       "sprite": "sprites/happy_dance.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "激动热舞",
       "emote": "🎶",
       "clip": "438-pet.mp4"
     },
+    "happy_swing": {
+      "sprite": "sprites/happy_swing.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "轻快摇摆",
+      "emote": "💃",
+      "clip": "455-pet.mp4"
+    },
     "happy_giggle": {
       "sprite": "sprites/happy_giggle.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "乐开花笑",
       "emote": "😆",
       "clip": "394-pet.mp4"
     },
     "magic_wow": {
       "sprite": "sprites/magic_wow.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "惊艳生花",
       "emote": "🌸",
       "clip": "303-pet.mp4"
     },
     "proud_smug": {
       "sprite": "sprites/proud_smug.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "优雅得意",
       "emote": "💫",
       "clip": "432-pet.mp4"
     },
     "rich_money": {
       "sprite": "sprites/rich_money.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "福利满溢",
       "emote": "🪙",
       "clip": "300-pet.mp4"
     },
+    "money_jingling": {
+      "sprite": "sprites/money_jingling.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "金袋叮当",
+      "emote": "💰",
+      "clip": "299-pet.mp4"
+    },
+    "celebrate_violin": {
+      "sprite": "sprites/celebrate_violin.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "小提琴奏",
+      "emote": "🎻",
+      "clip": "442-pet.mp4"
+    },
+    "celebrate_juggle": {
+      "sprite": "sprites/celebrate_juggle.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "三球抛接",
+      "emote": "🤹",
+      "clip": "290-pet.mp4"
+    },
+    "play_bubbles": {
+      "sprite": "sprites/play_bubbles.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "吹泡泡秀",
+      "emote": "🫧",
+      "clip": "440-pet.mp4"
+    },
+    "play_rubik": {
+      "sprite": "sprites/play_rubik.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "专心魔方",
+      "emote": "🧩",
+      "clip": "434-pet.mp4"
+    },
+    "pet_cat": {
+      "sprite": "sprites/pet_cat.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "摸猫解压",
+      "emote": "🐱",
+      "clip": "385-pet.mp4"
+    },
+    "zen_muyu": {
+      "sprite": "sprites/zen_muyu.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "敲木鱼禅",
+      "emote": "🪵",
+      "clip": "390-pet.mp4"
+    },
+    "abacus_calc": {
+      "sprite": "sprites/abacus_calc.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "打算盘账",
+      "emote": "🧮",
+      "clip": "364-pet.mp4"
+    },
     "angry_furious": {
       "sprite": "sprites/angry_furious.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "气急败坏",
       "emote": "💢",
       "clip": "452-pet.mp4"
     },
     "pout_angry": {
       "sprite": "sprites/pout_angry.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "傲娇生气",
       "emote": "😤",
       "clip": "448-pet.mp4"
     },
+    "cheek_puff": {
+      "sprite": "sprites/cheek_puff.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "憋气鼓腮",
+      "emote": "😠",
+      "clip": "345-pet.mp4"
+    },
     "sad_sigh": {
       "sprite": "sprites/sad_sigh.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "难过叹气",
       "emote": "💧",
       "clip": "334-pet.mp4"
     },
     "sad_broke": {
       "sprite": "sprites/sad_broke.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "伤心破防",
       "emote": "💸",
       "clip": "296-pet.mp4"
     },
+    "money_empty": {
+      "sprite": "sprites/money_empty.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "钱包空空",
+      "emote": "🥺",
+      "clip": "298-pet.mp4"
+    },
     "sad_frown": {
       "sprite": "sprites/sad_frown.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "发愁皱眉",
       "emote": "😟",
       "clip": "297-pet.mp4"
     },
     "shock_gasp": {
       "sprite": "sprites/shock_gasp.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "震惊吃惊",
       "emote": "❗",
       "clip": "453-pet.mp4"
     },
     "shy_surprised": {
       "sprite": "sprites/shy_surprised.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "害羞惊讶",
       "emote": "😳",
       "clip": "449-pet.mp4"
     },
+    "snacking_caught": {
+      "sprite": "sprites/snacking_caught.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "摸鱼被抓",
+      "emote": "🍪",
+      "clip": "433-pet.mp4"
+    },
     "study_book": {
       "sprite": "sprites/study_book.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "认真研读",
       "emote": "📖",
       "clip": "337-pet.mp4"
     },
     "coding_work": {
       "sprite": "sprites/coding_work.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "专注编程",
       "emote": "💻",
       "clip": "301-pet.mp4"
     },
     "eat_token": {
       "sprite": "sprites/eat_token.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "狂吃Token",
-      "emote": "🍪",
+      "emote": "🍽️",
       "clip": "312-pet.mp4"
     },
     "think_point": {
       "sprite": "sprites/think_point.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "思考冒泡",
       "emote": "💭",
       "clip": "336-pet.mp4"
     },
     "chat_ramble": {
       "sprite": "sprites/chat_ramble.png",
-      "frames": 20,
-      "fps": 10,
-      "label": "碎碎念吐槽",
+      "frames": 16,
+      "fps": 9,
+      "label": "碎碎念说",
       "emote": "💬",
       "clip": "397-pet.mp4"
     },
+    "look_around": {
+      "sprite": "sprites/look_around.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "东张西望",
+      "emote": "👀",
+      "clip": "429-pet.mp4"
+    },
     "sleepy_tired": {
       "sprite": "sprites/sleepy_tired.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "困倦哈欠",
       "emote": "🥱",
       "clip": "441-pet.mp4"
     },
+    "doze_wake": {
+      "sprite": "sprites/doze_wake.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "惊醒抬头",
+      "emote": "⚡",
+      "clip": "444-pet.mp4"
+    },
+    "nap_sleep": {
+      "sprite": "sprites/nap_sleep.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "小憩沉眠",
+      "emote": "💤",
+      "clip": "435-pet.mp4"
+    },
     "outro_bye": {
       "sprite": "sprites/outro_bye.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "谢幕行礼",
       "emote": "👋",
       "clip": "446-pet.mp4"
     }
   },
   "festivals": {
-    "spring_festival": {
-      "sprite": "festivals/spring_festival.png",
-      "frames": 20,
-      "fps": 10,
-      "label": "春节快乐",
-      "dates": [
-        "01-28",
-        "02-17"
-      ],
-      "accent": "#D9381E",
-      "badge": "🏮",
-      "clip": "315-pet.mp4"
-    },
     "new_year": {
       "sprite": "festivals/new_year.png",
-      "frames": 20,
-      "fps": 10,
-      "label": "元旦新年",
+      "frames": 16,
+      "fps": 9,
+      "label": "元旦",
+      "statutory": true,
       "dates": [
         "01-01",
         "01-03"
@@ -229,11 +337,110 @@
       "badge": "🎉",
       "clip": "362-pet.mp4"
     },
+    "spring_festival": {
+      "sprite": "festivals/spring_festival.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "春节",
+      "statutory": true,
+      "dates": [
+        "01-28",
+        "02-17"
+      ],
+      "accent": "#D9381E",
+      "badge": "🏮",
+      "clip": "315-pet.mp4"
+    },
+    "qingming": {
+      "sprite": "festivals/qingming.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "清明节",
+      "statutory": true,
+      "dates": [
+        "04-04",
+        "04-06"
+      ],
+      "accent": "#3E6B5C",
+      "badge": "🌿",
+      "clip": "323-pet.mp4"
+    },
+    "labor_day": {
+      "sprite": "festivals/labor_day.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "劳动节",
+      "statutory": true,
+      "dates": [
+        "05-01",
+        "05-05"
+      ],
+      "accent": "#CD5632",
+      "badge": "🛠️",
+      "clip": "335-pet.mp4"
+    },
+    "dragon_boat": {
+      "sprite": "festivals/dragon_boat.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "端午节",
+      "statutory": true,
+      "dates": [
+        "05-28",
+        "06-18"
+      ],
+      "accent": "#2E7D5B",
+      "badge": "🎋",
+      "clip": "318-pet.mp4"
+    },
+    "mid_autumn": {
+      "sprite": "festivals/mid_autumn.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "中秋节",
+      "statutory": true,
+      "dates": [
+        "09-12",
+        "09-28"
+      ],
+      "accent": "#E6A832",
+      "badge": "🥮",
+      "clip": "292-pet.mp4"
+    },
+    "national_day": {
+      "sprite": "festivals/national_day.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "国庆节",
+      "statutory": true,
+      "dates": [
+        "10-01",
+        "10-07"
+      ],
+      "accent": "#C8281D",
+      "badge": "🎆",
+      "clip": "406-pet.mp4"
+    },
+    "lantern_festival": {
+      "sprite": "festivals/lantern_festival.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "元宵节",
+      "statutory": false,
+      "dates": [
+        "02-11",
+        "02-24"
+      ],
+      "accent": "#E06D38",
+      "badge": "🏮",
+      "clip": "317-pet.mp4"
+    },
     "valentine": {
       "sprite": "festivals/valentine.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "情人节",
+      "statutory": false,
       "dates": [
         "02-14",
         "02-14"
@@ -242,24 +449,40 @@
       "badge": "💝",
       "clip": "304-pet.mp4"
     },
-    "mid_autumn": {
-      "sprite": "festivals/mid_autumn.png",
-      "frames": 20,
-      "fps": 10,
-      "label": "中秋赏月",
+    "qixi": {
+      "sprite": "festivals/qixi.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "七夕节",
+      "statutory": false,
       "dates": [
-        "09-15",
-        "09-25"
+        "08-10",
+        "08-29"
       ],
-      "accent": "#E6A832",
-      "badge": "🥮",
-      "clip": "292-pet.mp4"
+      "accent": "#D9668A",
+      "badge": "✨",
+      "clip": "399-pet.mp4"
+    },
+    "chongyang": {
+      "sprite": "festivals/chongyang.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "重阳节",
+      "statutory": false,
+      "dates": [
+        "10-11",
+        "10-29"
+      ],
+      "accent": "#D98A2B",
+      "badge": "🌼",
+      "clip": "322-pet.mp4"
     },
     "coder_1024": {
       "sprite": "festivals/coder_1024.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "1024程序员节",
+      "statutory": false,
       "dates": [
         "10-24",
         "10-24"
@@ -270,9 +493,10 @@
     },
     "halloween": {
       "sprite": "festivals/halloween.png",
-      "frames": 20,
-      "fps": 10,
+      "frames": 16,
+      "fps": 9,
       "label": "万圣夜",
+      "statutory": false,
       "dates": [
         "10-31",
         "11-01"
@@ -283,9 +507,10 @@
     },
     "christmas": {
       "sprite": "festivals/christmas.png",
-      "frames": 20,
-      "fps": 10,
-      "label": "圣诞快乐",
+      "frames": 16,
+      "fps": 9,
+      "label": "圣诞节",
+      "statutory": false,
       "dates": [
         "12-24",
         "12-26"
@@ -293,6 +518,20 @@
       "accent": "#C0392B",
       "badge": "🎄",
       "clip": "416-pet.mp4"
+    },
+    "laba": {
+      "sprite": "festivals/laba.png",
+      "frames": 16,
+      "fps": 9,
+      "label": "腊八节",
+      "statutory": false,
+      "dates": [
+        "01-07",
+        "01-18"
+      ],
+      "accent": "#9C5B33",
+      "badge": "🥣",
+      "clip": "320-pet.mp4"
     }
   },
   "keyword_rules": [
@@ -394,6 +633,18 @@
       ]
     },
     {
+      "mood": "abacus_calc",
+      "keywords": [
+        "成本",
+        "定价",
+        "计费",
+        "倍率",
+        "预算",
+        "财报",
+        "营收"
+      ]
+    },
+    {
       "mood": "rich_money",
       "keywords": [
         "免费",
@@ -403,8 +654,7 @@
         "百亿",
         "补贴",
         "优惠",
-        "福利",
-        "成本骤降"
+        "福利"
       ]
     },
     {

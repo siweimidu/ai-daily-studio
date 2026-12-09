@@ -1,12 +1,10 @@
 /**
- * Chrome Layer (chrome.js) — 1:1 猫Feimao Proportional Segmented Top/Bottom Bars + Subtitle Capsule
+ * Chrome Layer (chrome.js) — Strict 1:1 Pixel-Accurate Top/Bottom Bars + Subtitle Capsule + Bottom Progress Rail
  *
- * Matches ref_intro_cursors.png & ref_bento_4x2.png proportions:
- *   - Top bar: height 52px, flush proportional segments (预告 | cat1 | cat2 | ... | 模型榜)
- *     Active category fills solid terracotta #C85032 with crisp white text.
- *   - Bottom bar: height 56px, flush proportional segments (预告 | OpenAI | ... | 模型榜)
- *     Active item block switches to bright white #FFFFFF with dark bold ink.
- *   - Subtitle capsule: centered above bottom bar (bottom: 70px), warm neutral gray rgba(114,110,106,0.86).
+ * Verified directly against 猫Feimao source frames:
+ *   - Top bar (52px): active category sweeps 0->100% during first 380ms, then stays 100% SOLID #CD5632 with crisp white 20px text
+ *   - Bottom bar (56px): active item turns #FFFFFF with dark bold ink; 4px terracotta progress rail tracks overall video time
+ *   - Subtitle bar: centered at bottom: 82px (y ~ 941..998), muted neutral gray rgba(116,112,108,0.86), 31px crisp white text
  */
 (function (global) {
   "use strict";
@@ -27,7 +25,6 @@
       this.root.innerHTML = "";
       const segs = this.tl.segments || [];
 
-      // Group top-bar segments cleanly by phase/category, preserving proportional duration
       const topGroups = [];
       for (const s of segs) {
         let label = s.category || "要闻";
@@ -53,8 +50,8 @@
         const cell = document.createElement("div");
         const isLast = idx === topGroups.length - 1;
         cell.style.cssText =
-          `position:relative;flex:${g.dur} 1 0;min-width:68px;height:51px;` +
-          `display:flex;align-items:center;justify-content:center;padding:0 10px;` +
+          `position:relative;flex:${g.dur} 1 0;min-width:70px;height:51px;` +
+          `display:flex;align-items:center;justify-content:center;padding:0 12px;` +
           `font-size:20px;font-weight:600;color:#3A3430;background:var(--fm-bar-bg);overflow:hidden;` +
           (isLast ? "" : "border-right:1px solid var(--fm-bar-border);");
 
@@ -72,19 +69,19 @@
       });
       this.root.appendChild(this.topBar);
 
-      // 2. Subtitle Capsule (centered cleanly above bottom bar at bottom: 70px)
+      // 2. Subtitle Capsule (exact y = 941..998 -> bottom: 82px)
       this.subWrap = document.createElement("div");
       this.subWrap.style.cssText =
-        "position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;pointer-events:none;z-index:45;";
+        "position:absolute;left:0;right:0;bottom:82px;display:flex;justify-content:center;pointer-events:none;z-index:45;";
       this.subPill = document.createElement("div");
       this.subPill.style.cssText =
-        "max-width:1440px;padding:9px 26px;border-radius:10px;" +
-        "background:var(--lg-sub-bg);box-shadow:0 4px 16px rgba(24,18,14,0.14);" +
-        "color:#FFFFFF;font-size:29px;font-weight:500;letter-spacing:0.015em;line-height:1.3;text-align:center;opacity:0;";
+        "max-width:1460px;padding:10px 28px;border-radius:10px;" +
+        "background:rgba(116,112,108,0.86);box-shadow:0 4px 16px rgba(24,18,14,0.14);" +
+        "color:#FFFFFF;font-size:31px;font-weight:500;letter-spacing:0.012em;line-height:1.28;text-align:center;opacity:0;";
       this.subWrap.appendChild(this.subPill);
       this.root.appendChild(this.subWrap);
 
-      // 3. Bottom Proportional Item Bar (56px tall, single flush row matching 1:1 猫Feimao)
+      // 3. Bottom Proportional Item Bar (56px tall) + 4px bottom terracotta progress rail
       this.botBar = document.createElement("div");
       this.botBar.style.cssText =
         "position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:stretch;" +
@@ -100,28 +97,34 @@
         const cell = document.createElement("div");
         const isSmall = seg.type === "intro" || seg.type === "leaderboard" || seg.type === "outro";
         cell.style.cssText =
-          `position:relative;flex:${dur} 1 0;min-width:${isSmall ? 52 : 64}px;height:55px;` +
+          `position:relative;flex:${dur} 1 0;min-width:${isSmall ? 54 : 66}px;height:55px;` +
           `display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;` +
-          `font-size:${isSmall ? 14 : 18}px;font-weight:500;line-height:1.15;color:#48413C;background:var(--fm-bar-bg);` +
+          `font-size:${isSmall ? 15 : 19}px;font-weight:500;line-height:1.15;color:#48413C;background:var(--fm-bar-bg);` +
           (isLast ? "" : "border-right:1px solid var(--fm-bar-border);");
         cell.textContent = lbl;
         this.botBar.appendChild(cell);
         return { seg, cell };
       });
+
+      this.botProgress = document.createElement("div");
+      this.botProgress.style.cssText =
+        "position:absolute;left:0;bottom:0;height:4px;width:0%;background:var(--fm-terracotta);pointer-events:none;z-index:50;";
+      this.botBar.appendChild(this.botProgress);
+
       this.root.appendChild(this.botBar);
     }
 
     render(tMs, activeSeg, captionText, captionOpacity = 1) {
-      // Top bar progress fill & active highlight (1:1 猫Feimao: completed + active fill terracotta)
+      // Top bar: solid #CD5632 with clean 380ms sweep on entry (NEVER stuck half-filled!)
       for (const item of this.topSegs) {
         const { g, fill, txt } = item;
         if (tMs >= g.endMs) {
           fill.style.width = "100%";
-          fill.style.opacity = "0.22";
+          fill.style.opacity = "0.14";
           txt.style.color = "#5E4F46";
         } else if (tMs >= g.startMs && tMs < g.endMs) {
-          const pct = g.label === "预告" ? 100 : S.clamp(((tMs - g.startMs) / Math.max(1, g.dur)) * 100, 12, 100);
-          fill.style.width = `${pct.toFixed(2)}%`;
+          const sweep = S.easeOutCubic(S.clamp((tMs - g.startMs) / 380, 0, 1));
+          fill.style.width = `${(sweep * 100).toFixed(1)}%`;
           fill.style.opacity = "1";
           txt.style.color = "#FFFFFF";
         } else {
@@ -131,13 +134,15 @@
         }
       }
 
-      // Bottom item block active state (1:1 猫Feimao crisp white block!)
+      // Bottom item block active highlight + 4px bottom progress bar
       for (const b of this.botSegs) {
         const on = activeSeg && b.seg.id === activeSeg.id;
         b.cell.style.background = on ? "#FFFFFF" : "var(--fm-bar-bg)";
         b.cell.style.color = on ? "#2B2623" : "#48413C";
         b.cell.style.fontWeight = on ? "700" : "500";
       }
+      const totalPct = S.clamp((tMs / Math.max(1, this.tl.totalMs || 1)) * 100, 0, 100);
+      this.botProgress.style.width = `${totalPct.toFixed(2)}%`;
 
       if (captionText) {
         this.subPill.textContent = captionText;

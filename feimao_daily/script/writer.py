@@ -95,7 +95,8 @@ def build_episode_from_items(date_str: str, items: list[dict[str, Any]],
             "硬规则：\n"
             "1) 禁用词：首先、其次、此外、值得一提的是、毫无疑问、总而言之、杀疯、重磅来袭、史诗级、震惊；\n"
             "2) 严禁使用感叹号！句号或逗号结尾；\n"
-            "3) 每条生成 4 张极简 Bento 卡片（label 为 核心/要点/对比/可用范围）和 3 句短口播（每句 16~34 字），并给每句配 spokenText（把 %/x/版本号 转为自然读法）。\n"
+            "3) 每条生成 2~8 张饱满信息 Bento 卡片（label 为 核心/数据/要点/可用范围/性能/对比/接入/背景 等），每张卡片 body 控制在 42~72 字之间（3~4 行满格信息，含具体数字/版本/产品名，禁止半空短句）；\n"
+            "4) 配 3 句短口播（每句 16~34 字），给每句配 spokenText（把 %/x/版本号 转为自然读法）。\n"
             "请返回纯 JSON 数组，每项格式：{\"idx\":0,\"headline\":\"...\",\"tocSummary\":\"...\",\"cards\":[{\"label\":\"核心\",\"body\":\"...\"}],\"cues\":[{\"text\":\"...\",\"spokenText\":\"...\",\"cardIndex\":0}]}\n"
             "素材：\n" + json.dumps(compact_in, ensure_ascii=False)
         )
@@ -125,7 +126,16 @@ def build_episode_from_items(date_str: str, items: list[dict[str, Any]],
         popups = []
         if media_results and i < len(media_results):
             mr = media_results[i]
-            if mr.get("tweet"):
+            if mr.get("best_image"):
+                popups.append({
+                    "evidence": {
+                        "kind": "image",
+                        "imageUrl": mr["best_image"]["path"],
+                        "sourceLabel": (it.get("sources") or [(mr.get("web_hit") or {}).get("provider") or "官方信源"])[0],
+                        "date": str(it.get("publishedAt") or date_str)[:10],
+                    }
+                })
+            elif mr.get("tweet"):
                 tw = mr["tweet"]
                 popups.append({
                     "evidence": {
@@ -138,13 +148,15 @@ def build_episode_from_items(date_str: str, items: list[dict[str, Any]],
                         "imageUrl": (tw.get("media_urls") or [None])[0],
                     }
                 })
-            elif mr.get("best_image"):
+            elif mr.get("web_hit") and (mr["web_hit"].get("snippet") or mr["web_hit"].get("title")):
+                wh = mr["web_hit"]
                 popups.append({
                     "evidence": {
-                        "kind": "image",
-                        "imageUrl": mr["best_image"]["path"],
-                        "sourceLabel": (it.get("sources") or ["官方信源"])[0],
+                        "kind": "web_article",
+                        "domain": wh.get("url", "").split("/")[2] if "://" in wh.get("url", "") else "official",
                         "date": str(it.get("publishedAt") or date_str)[:10],
+                        "title": wh.get("title") or it.get("title") or "",
+                        "body": wh.get("snippet") or it.get("summary") or "",
                     }
                 })
 

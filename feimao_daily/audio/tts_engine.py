@@ -184,8 +184,19 @@ def synthesize_episode_tts(ep_dir: Path, episode: dict[str, Any], root: Path | N
         cues = n.get("cues") or []
         seg_dur = _layout_cues(cues, cursor_ms, lead_pad_ms=520, gap_ms=260, tail_pad_ms=480)
         # Re-align popups cleanly to the second half of the item duration if relative/unaligned
-        pops = n.get("popups") or []
-        if pops:
+        # Also promote cue-level `c["popup"]` dicts if segment-level `popups` was omitted
+        pops = list(n.get("popups") or [])
+        if not pops:
+            for c in cues:
+                if isinstance(c.get("popup"), dict):
+                    c_start = int(c.get("startMs") or 0)
+                    c_end = int(c.get("endMs") or (c_start + 1200))
+                    pops.append({
+                        "startMs": c_start + 120,
+                        "endMs": max(c_start + 700, c_end - 120),
+                        "evidence": c["popup"],
+                    })
+        elif pops:
             n_pops = len(pops)
             win_start = min(int(seg_dur * 0.34), cues[min(1, len(cues) - 1)]["startMs"])
             win_total = max(1800, seg_dur - win_start - 360)

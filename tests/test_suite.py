@@ -55,9 +55,12 @@ def test_audio_kit_wavs_valid():
 def test_mascot_kit_presets_and_sprites():
     presets = json.loads((ROOT / "mascot_kit" / "presets.json").read_text(encoding="utf-8"))
     fsize = presets["frame_size"]
-    assert fsize == 220
-    assert len(presets["moods"]) >= 25
-    assert len(presets["festivals"]) == 7
+    assert fsize == 200
+    assert len(presets["moods"]) >= 40
+    assert len(presets["festivals"]) >= 15
+    for stat in ("new_year", "spring_festival", "qingming", "labor_day", "dragon_boat", "mid_autumn", "national_day"):
+        assert stat in presets["festivals"], f"Missing statutory holiday {stat}"
+    assert (ROOT / "motion_kit" / "core" / "liquid-glass-filter.js").exists(), "Missing AndroidLiquidGlass SDF filter"
     for m, spec in presets["moods"].items():
         sp = ROOT / "mascot_kit" / spec["sprite"]
         assert sp.exists(), f"Missing mood sprite {sp}"

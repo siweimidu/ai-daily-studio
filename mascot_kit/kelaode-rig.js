@@ -26,20 +26,29 @@
   }
 
   const FESTIVAL_SVG = {
-    spring_festival: `<g transform="translate(172,14)"><line x1="18" y1="0" x2="18" y2="9" stroke="#A66B20" stroke-width="2"/><ellipse cx="18" cy="24" rx="12" ry="14" fill="#E03B24"/><path d="M11 13 Q18 24 11 35 M25 13 Q18 24 25 35" stroke="#F8C652" stroke-width="1.4" fill="none"/><rect x="12" y="9" width="12" height="4" rx="2" fill="#F8C652"/><rect x="13" y="37" width="10" height="4" rx="2" fill="#F8C652"/><line x1="18" y1="41" x2="18" y2="50" stroke="#F8C652" stroke-width="2"/></g>`,
-    new_year: `<g transform="translate(170,14)"><polygon points="20,2 24,13 35,13 26,20 29,31 20,24 11,31 14,20 5,13 16,13" fill="#F4B942" stroke="#D97757" stroke-width="1.5"/></g>`,
-    valentine: `<g transform="translate(170,16)"><path d="M20 34 C9 25 4 18 4 12 C4 7 8 3 13 3 C16 3 19 6 20 8 C21 6 24 3 27 3 C32 3 36 7 36 12 C36 18 31 25 20 34 Z" fill="#E85D75" stroke="#FFF" stroke-width="1.6"/></g>`,
-    mid_autumn: `<g transform="translate(168,14)"><circle cx="22" cy="22" r="14" fill="#F9D56E" opacity="0.92"/><circle cx="28" cy="18" r="11" fill="#EDE7DA"/></g>`,
-    coder_1024: `<g transform="translate(154,14)"><rect x="0" y="4" width="52" height="22" rx="7" fill="#2B2623" stroke="#D97757" stroke-width="1.5"/><text x="26" y="19" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#F9D56E">1024</text></g>`,
-    halloween: `<g transform="translate(168,16)"><ellipse cx="20" cy="24" rx="14" ry="12" fill="#E87A24" stroke="#8A3E0A" stroke-width="1.5"/><rect x="17" y="7" width="6" height="6" rx="2" fill="#4A7C59"/></g>`,
-    christmas: `<g transform="translate(166,14)"><polygon points="22,4 9,22 35,22" fill="#2E7D5B"/><polygon points="22,13 6,33 38,33" fill="#24684B"/><rect x="18" y="33" width="8" height="6" rx="1" fill="#8D5524"/><circle cx="22" cy="4" r="3" fill="#F8C652"/></g>`,
+    spring_festival: `<g transform="translate(156,12)"><line x1="18" y1="0" x2="18" y2="9" stroke="#A66B20" stroke-width="2"/><ellipse cx="18" cy="24" rx="12" ry="14" fill="#E03B24"/><path d="M11 13 Q18 24 11 35 M25 13 Q18 24 25 35" stroke="#F8C652" stroke-width="1.4" fill="none"/><rect x="12" y="9" width="12" height="4" rx="2" fill="#F8C652"/><rect x="13" y="37" width="10" height="4" rx="2" fill="#F8C652"/></g>`,
+    new_year: `<g transform="translate(154,12)"><polygon points="20,2 24,13 35,13 26,20 29,31 20,24 11,31 14,20 5,13 16,13" fill="#F4B942" stroke="#D97757" stroke-width="1.5"/></g>`,
+    qingming: `<g transform="translate(154,14)"><path d="M20 6 C11 12 10 24 20 34 C30 24 29 12 20 6 Z" fill="#4E8A6E" stroke="#2D5744" stroke-width="1.4"/><path d="M20 11 V33" stroke="#E8F5EC" stroke-width="1.5"/></g>`,
+    labor_day: `<g transform="translate(148,14)"><rect x="0" y="2" width="44" height="22" rx="7" fill="#CD5632" stroke="#FFF" stroke-width="1.4"/><text x="22" y="17" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">5·1</text></g>`,
+    dragon_boat: `<g transform="translate(152,14)"><polygon points="20,4 6,30 34,30" fill="#3E825E" stroke="#235239" stroke-width="1.5"/><path d="M11 22 L29 14" stroke="#F4D37A" stroke-width="2"/></g>`,
+    mid_autumn: `<g transform="translate(152,12)"><circle cx="20" cy="20" r="14" fill="#F9D56E" opacity="0.95"/><circle cx="26" cy="16" r="10" fill="#ECE3D1"/></g>`,
+    national_day: `<g transform="translate(152,12)"><rect x="4" y="6" width="32" height="22" rx="4" fill="#D92B1E" stroke="#F8C652" stroke-width="1.5"/><polygon points="15,12 16.5,16 20.5,16 17.3,18.5 18.5,22.5 15,20 11.5,22.5 12.7,18.5 9.5,16 13.5,16" fill="#F8C652"/></g>`,
+    lantern_festival: `<g transform="translate(154,12)"><circle cx="20" cy="20" r="13" fill="#FFF5DF" stroke="#CD5632" stroke-width="2"/></g>`,
+    valentine: `<g transform="translate(154,14)"><path d="M20 32 C9 24 4 17 4 11 C4 6 8 3 13 3 C16 3 19 6 20 8 C21 6 24 3 27 3 C32 3 36 6 36 11 C36 17 31 24 20 32 Z" fill="#E85D75" stroke="#FFF" stroke-width="1.6"/></g>`,
+    qixi: `<g transform="translate(152,12)"><path d="M12 22 C8 14 14 8 20 14 C26 8 32 14 28 22 L20 31 Z" fill="#E8759C" stroke="#FFF" stroke-width="1.4"/></g>`,
+    chongyang: `<g transform="translate(154,12)"><circle cx="20" cy="20" r="12" fill="#F2AE38" stroke="#FFF" stroke-width="1.5"/><circle cx="20" cy="20" r="4" fill="#CD5632"/></g>`,
+    coder_1024: `<g transform="translate(138,14)"><rect x="0" y="4" width="52" height="22" rx="7" fill="#2B2623" stroke="#D97757" stroke-width="1.5"/><text x="26" y="19" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#F9D56E">1024</text></g>`,
+    halloween: `<g transform="translate(152,14)"><ellipse cx="20" cy="22" rx="14" ry="11" fill="#E87A24" stroke="#8A3E0A" stroke-width="1.5"/><rect x="17" y="6" width="6" height="6" rx="2" fill="#4A7C59"/></g>`,
+    christmas: `<g transform="translate(150,12)"><polygon points="22,4 9,21 35,21" fill="#2E7D5B"/><polygon points="22,12 6,31 38,31" fill="#24684B"/><rect x="18" y="31" width="8" height="6" rx="1" fill="#8D5524"/><circle cx="22" cy="4" r="3" fill="#F8C652"/></g>`,
+    laba: `<g transform="translate(152,14)"><ellipse cx="20" cy="24" rx="14" ry="8" fill="#8D5524" stroke="#F8C652" stroke-width="1.5"/></g>`,
   };
 
   const EXPRESSIVE_REACTIONS = new Set([
-    "ecstatic_open_source", "excited_hype", "happy_dance", "happy_giggle",
-    "magic_wow", "rich_money", "angry_furious", "pout_angry",
-    "sad_sigh", "sad_broke", "sad_frown", "shock_gasp",
-    "shy_surprised", "eat_token", "coding_work",
+    "ecstatic_open_source", "excited_hype", "happy_dance", "happy_swing", "happy_giggle",
+    "magic_wow", "rich_money", "money_jingling", "celebrate_violin", "celebrate_juggle",
+    "play_bubbles", "play_rubik", "pet_cat", "zen_muyu", "abacus_calc", "angry_furious",
+    "pout_angry", "cheek_puff", "sad_sigh", "sad_broke", "money_empty", "sad_frown",
+    "shock_gasp", "shy_surprised", "snacking_caught", "eat_token", "coding_work",
   ]);
 
   class KelaodeMascotRig {
@@ -54,7 +63,7 @@
         inlineAssets: null,
       }, options || {});
 
-      this.frameSize = (this.opts.presets && this.opts.presets.frame_size) || 220;
+      this.frameSize = (this.opts.presets && this.opts.presets.frame_size) || 200;
       this.currentMood = "idle_tea";
       this.moodChangedAtMs = 0;
       this._buildDOM();

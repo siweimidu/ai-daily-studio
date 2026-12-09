@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import json
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -14,18 +15,47 @@ def _b64_data_uri(path: Path, mime: str) -> str:
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
-def _inline_local_images(ep: dict[str, Any]) -> dict[str, Any]:
+def _resolve_local_path(url: str, root: Path) -> Path | None:
+    if not url or url.startswith(("http://", "https://", "data:")):
+        return None
+    if url.startswith("file://"):
+        parsed = urllib.parse.urlparse(url)
+        raw = urllib.parse.unquote(parsed.path)
+        if raw.startswith("/") and len(raw) > 2 and raw[2] == ":":
+            raw = raw[1:]
+        cand = Path(raw)
+        return cand if cand.exists() else None
+    p = Path(url)
+    if p.exists():
+        return p
+    rp = root / url
+    return rp if rp.exists() else None
+
+
+def _inline_local_images(ep: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
     """Deep-copy episode and inline any local imageUrl paths as base64 data URIs."""
+    r = Path(root or ROOT)
     cloned = json.loads(json.dumps(ep, ensure_ascii=False))
+
+    def _inline_ev(ev: Any) -> None:
+        if not isinstance(ev, dict):
+            return
+        u = str(ev.get("imageUrl") or "")
+        fp = _resolve_local_path(u, r)
+        if fp is not None:
+            mime = "image/png" if fp.suffix.lower() == ".png" else "image/jpeg"
+            ev["imageUrl"] = _b64_data_uri(fp, mime)
+
     for n in cloned.get("news") or []:
         for p in n.get("popups") or []:
-            ev = p.get("evidence") or {}
-            u = str(ev.get("imageUrl") or "")
-            if u and not u.startswith(("http://", "https://", "data:")):
-                fp = Path(u)
-                if fp.exists():
-                    mime = "image/png" if fp.suffix.lower() == ".png" else "image/jpeg"
-                    ev["imageUrl"] = _b64_data_uri(fp, mime)
+            _inline_ev(p.get("evidence"))
+        for c in n.get("cues") or []:
+            _inline_ev(c.get("popup"))
+    for seg in (cloned.get("timeline") or {}).get("segments") or []:
+        for p in seg.get("popups") or []:
+            _inline_ev(p.get("evidence"))
+        for c in seg.get("cues") or []:
+            _inline_ev(c.get("popup"))
     return cloned
 
 
@@ -73,7 +103,7 @@ def build_standalone_deck(ep_dir: Path, episode: dict[str, Any], root: Path | No
         if sp.exists():
             inline_sprites[fspec["sprite"]] = _b64_data_uri(sp, "image/png")
 
-    ep_clean = _inline_local_images(episode)
+    ep_clean = _inline_local_images(episode, root=r)
     ep_clean["mascotPresets"] = presets
     ep_clean["inlineMascotAssets"] = inline_sprites
 
@@ -90,6 +120,7 @@ def build_standalone_deck(ep_dir: Path, episode: dict[str, Any], root: Path | No
 
     js_parts = [
         (mk / "core" / "spring.js").read_text(encoding="utf-8"),
+        (mk / "core" / "liquid-glass-filter.js").read_text(encoding="utf-8"),
         (mascot_dir / "kelaode-rig.js").read_text(encoding="utf-8"),
         (mk / "components" / "liquid-glass-intro.js").read_text(encoding="utf-8"),
         (mk / "components" / "bento-grid.js").read_text(encoding="utf-8"),

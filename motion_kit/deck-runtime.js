@@ -113,6 +113,14 @@
 
       (ep.news || []).forEach((n, idx) => {
         const dur = n.durationMs || 8500;
+        const cues = n.cues || [{ startMs: 150, endMs: dur - 150, text: n.headline || "", cardIndex: 0 }];
+        const inferredPopups = cues
+          .filter((c) => c && c.popup && typeof c.popup === "object")
+          .map((c) => ({
+            startMs: (c.startMs || 0) + 120,
+            endMs: Math.max((c.startMs || 0) + 700, (c.endMs || dur - 150) - 120),
+            evidence: c.popup,
+          }));
         segments.push({
           id: n.id || `news_${idx + 1}`,
           type: "news",
@@ -123,8 +131,10 @@
           mood: n.mood || "talk_nod",
           startMs: cursor,
           endMs: cursor + dur,
-          cues: n.cues || [{ startMs: 150, endMs: dur - 150, text: n.headline || "", cardIndex: 0 }],
-          popups: n.popups || (n.evidence ? [{ startMs: Math.round(dur * 0.38), endMs: dur - 450, evidence: n.evidence }] : []),
+          cues,
+          popups: (n.popups && n.popups.length)
+            ? n.popups
+            : (inferredPopups.length ? inferredPopups : (n.evidence ? [{ startMs: Math.round(dur * 0.38), endMs: dur - 450, evidence: n.evidence }] : [])),
         });
         cursor += dur;
       });
@@ -202,14 +212,16 @@
         this.bentoLayer.style.display = "block";
         const mainCtrl = this._getOrMountBento(this.bentoLayer, seg.newsIndex, "main");
 
-        let slideX = 0;
+        // Exact 1:1 猫Feimao transition: previous news dissolves out right-to-left with blur
+        // while new headline + cards bloom in (NO horizontal 1920px slide!)
+        const EXIT_TRANS_MS = 340;
         const prevSeg = idx > 0 ? this.tl.segments[idx - 1] : null;
-        if (prevSeg && prevSeg.type === "news" && localMs < SLIDE_TRANSITION_MS) {
-          const u = S.easeInOutCubic(localMs / SLIDE_TRANSITION_MS);
-          slideX = (1 - u) * 1920;
+        if (prevSeg && prevSeg.type === "news" && localMs < EXIT_TRANS_MS) {
           this.bentoPrevLayer.style.display = "block";
           const prevCtrl = this._getOrMountBento(this.bentoPrevLayer, prevSeg.newsIndex, "prev");
-          if (prevCtrl) prevCtrl.render(prevSeg.endMs - prevSeg.startMs, -1, -u * 1920, 0);
+          if (prevCtrl && prevCtrl.renderExit) {
+            prevCtrl.renderExit(localMs / EXIT_TRANS_MS);
+          }
         }
 
         let activePop = null;
@@ -233,7 +245,7 @@
             break;
           }
         }
-        if (mainCtrl) mainCtrl.render(localMs, activeCardIdx, slideX, dimProgress);
+        if (mainCtrl) mainCtrl.render(localMs, activeCardIdx, dimProgress);
       } else if (seg.type === "leaderboard" || seg.type === "outro") {
         this.outroLayer.style.display = "block";
         this.leaderboardCtrl.render(localMs);
@@ -250,7 +262,7 @@
           speaking = true;
           if (c.mood) cueMood = c.mood;
           const fadeIn = S.smoothstep(c.startMs, c.startMs + 130, localMs);
-          const fadeOut = S.smoothstep(c.endMs, c.endMs - 130, localMs);
+          const fadeOut = 1 - S.smoothstep(c.endMs - 130, c.endMs, localMs);
           captionOpacity = Math.min(fadeIn, fadeOut);
           break;
         }
