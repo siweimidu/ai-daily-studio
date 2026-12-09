@@ -95,7 +95,7 @@
     };
   }
 
-  global.FeimaoSpring = {
+  global.MotionSpring = {
     clamp,
     lerp,
     smoothstep,

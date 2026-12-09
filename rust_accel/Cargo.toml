@@ -1,0 +1,12 @@
+[package]
+name = "daily-accel"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Rust native accelerator for AI Daily Studio (48kHz audio mixing, ducking, keystroke SFX & parallel asset processing)"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

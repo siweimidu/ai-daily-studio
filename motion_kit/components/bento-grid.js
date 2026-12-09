@@ -1,5 +1,5 @@
 /**
- * Bento Grid Renderer (bento-grid.js) — 100% Pixel-Accurate 1:1 猫Feimao Fidelity
+ * Bento Grid Renderer (bento-grid.js) — 100% Pixel-Accurate 1:1 AI Daily Studio Fidelity
  *
  * Replicates exact card sizing (content-hugging height, NOT stretched empty boxes!),
  * exact typography (54px headline, 35-38px 4-col headers, 26-30px dense body text),
@@ -11,7 +11,7 @@
 (function (global) {
   "use strict";
 
-  const S = global.FeimaoSpring;
+  const S = global.MotionSpring;
 
   const LAYOUT_SPECS = {
     "4x2":        { cols: 4, width: 1774, gap: "30px 28px", pad: "26px 28px", radius: 26, headSz: 34, bodySz: 25.5 },
@@ -109,16 +109,16 @@
       const esc = this._esc(text);
       return esc.replace(
         /\b(OpenAI|Codex Cloud|Codex|Gemini 4 Neon|Gemini|Claude|DeepSeek|Grok Bot|Grok|OIDC|Tailscale|Apache-2\.0|GitHub|GitLab|TTFT|KV|Agent|Slack|bug|API|Pro|Ultra|Oct \d+|Nov \d+)\b/g,
-        `<span class="fm-hl">$1</span>`
+        `<span class="ad-hl">$1</span>`
       );
     }
 
     _build() {
       this.root.innerHTML = "";
       this.wrap = document.createElement("div");
-      // Strictly centered vertically & horizontally inside safe zone above subtitle bar!
+      // Strictly centered inside open canvas above black serif subtitle bar (no top progress bar)
       this.wrap.style.cssText =
-        "position:absolute;top:52px;bottom:56px;left:0;right:0;padding:12px 72px 74px 72px;" +
+        "position:absolute;top:24px;bottom:56px;left:0;right:0;padding:12px 72px 116px 72px;" +
         "display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform,opacity;";
 
       // Headline Row (exact 54px terracotta + gliding brand logo)
@@ -132,7 +132,7 @@
 
       this.headTitleEl = document.createElement("h1");
       this.headTitleEl.style.cssText =
-        "font-size:52px;font-weight:800;color:var(--fm-terracotta);letter-spacing:0.01em;line-height:1.15;text-align:center;max-width:1620px;";
+        "font-size:52px;font-weight:800;color:var(--ad-terracotta);letter-spacing:0.01em;line-height:1.15;text-align:center;max-width:1620px;";
       this.headTitleEl.textContent = this.item.headline || "";
 
       if (brandSvg) head.appendChild(this.brandLogoEl);
@@ -168,7 +168,7 @@
           const colColor = COL_COLORS[colIdx % COL_COLORS.length];
           card.style.cssText =
             `grid-column:span ${span};position:relative;border-radius:${sp.radius}px;padding:${sp.pad};` +
-            `background:var(--fm-card-bg);border:1px solid rgba(255,255,255,0.92);` +
+            `background:var(--ad-card-bg);border:1px solid rgba(255,255,255,0.92);` +
             `box-shadow:0 8px 28px rgba(48,38,28,0.08);` +
             `display:flex;flex-direction:column;justify-content:flex-start;will-change:transform,opacity,filter;`;
 
@@ -178,7 +178,7 @@
               this._cardSvg(labelText, colColor, Math.round(sp.headSz * 0.96)) +
               `<span style="font-size:${sp.headSz}px;font-weight:800;color:${colColor};line-height:1.15;">${this._esc(labelText)}</span>` +
             `</div>` +
-            `<div style="font-size:${sp.bodySz}px;line-height:1.48;color:var(--fm-ink-primary);font-weight:500;">${this._formatBody(c.body || "")}</div>`;
+            `<div style="font-size:${sp.bodySz}px;line-height:1.48;color:var(--ad-ink-primary);font-weight:500;">${this._formatBody(c.body || "")}</div>`;
           grid.appendChild(card);
           this.cardEls.push(card);
           this.cardCols.push(colIdx);
@@ -191,12 +191,12 @@
     _makeWideTableCard(table, sp) {
       const card = document.createElement("div");
       card.style.cssText =
-        `border-radius:${sp.radius}px;padding:${sp.pad};background:var(--fm-card-bg);border:1px solid rgba(255,255,255,0.92);` +
+        `border-radius:${sp.radius}px;padding:${sp.pad};background:var(--ad-card-bg);border:1px solid rgba(255,255,255,0.92);` +
         `box-shadow:0 8px 28px rgba(48,38,28,0.08);display:flex;flex-direction:column;`;
-      const headers = (table.headers || []).map((h) => `<th style="text-align:left;padding:16px 20px;font-size:23px;font-weight:800;color:var(--fm-terracotta);border-bottom:2px solid rgba(205,86,50,0.24);">${this._esc(h)}</th>`).join("");
+      const headers = (table.headers || []).map((h) => `<th style="text-align:left;padding:16px 20px;font-size:23px;font-weight:800;color:var(--ad-terracotta);border-bottom:2px solid rgba(205,86,50,0.24);">${this._esc(h)}</th>`).join("");
       const rows = (table.rows || []).map((r, rIdx) => {
         const bg = rIdx % 2 === 1 ? "background:rgba(205,86,50,0.04);" : "";
-        const cells = r.map((v, cIdx) => `<td style="padding:18px 20px;font-size:24px;font-weight:${cIdx === 0 ? 700 : 500};color:var(--fm-ink-primary);border-bottom:1px solid rgba(43,38,35,0.08);">${this._formatBody(v)}</td>`).join("");
+        const cells = r.map((v, cIdx) => `<td style="padding:18px 20px;font-size:24px;font-weight:${cIdx === 0 ? 700 : 500};color:var(--ad-ink-primary);border-bottom:1px solid rgba(43,38,35,0.08);">${this._formatBody(v)}</td>`).join("");
         return `<tr style="${bg}">${cells}</tr>`;
       }).join("");
       card.innerHTML =
@@ -208,15 +208,15 @@
     _makeChecklistCard(title, items, sp) {
       const card = document.createElement("div");
       card.style.cssText =
-        `border-radius:${sp.radius}px;padding:${sp.pad};background:var(--fm-card-bg);border:1px solid rgba(255,255,255,0.92);` +
+        `border-radius:${sp.radius}px;padding:${sp.pad};background:var(--ad-card-bg);border:1px solid rgba(255,255,255,0.92);` +
         `box-shadow:0 8px 28px rgba(48,38,28,0.08);display:flex;flex-direction:column;gap:16px;`;
       const rows = items.map((line) =>
         `<div style="display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(43,38,35,0.06);">` +
           `<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#3E6B5C;color:#fff;font-weight:800;font-size:17px;flex-shrink:0;">✓</span>` +
-          `<span style="font-size:25px;font-weight:600;color:var(--fm-ink-primary);">${this._formatBody(line)}</span>` +
+          `<span style="font-size:25px;font-weight:600;color:var(--ad-ink-primary);">${this._formatBody(line)}</span>` +
         `</div>`
       ).join("");
-      card.innerHTML = `<div style="font-size:28px;font-weight:800;color:var(--fm-ink-primary);margin-bottom:4px;">${this._esc(title)}</div>${rows}`;
+      card.innerHTML = `<div style="font-size:28px;font-weight:800;color:var(--ad-ink-primary);margin-bottom:4px;">${this._esc(title)}</div>${rows}`;
       return card;
     }
 
@@ -247,7 +247,7 @@
     }
 
     /**
-     * Exact 1:1 猫Feimao exit choreography: right-to-left column-staggered blur dissolve!
+     * Exact 1:1 AI Daily Studio exit choreography: right-to-left column-staggered blur dissolve!
      * @param {number} exitU - 0..1 across ~340ms exit window
      */
     renderExit(exitU) {

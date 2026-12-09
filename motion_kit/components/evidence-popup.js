@@ -8,7 +8,7 @@
 (function (global) {
   "use strict";
 
-  const S = global.FeimaoSpring;
+  const S = global.MotionSpring;
 
   const X_LOGO_SVG =
     `<svg width="32" height="32" viewBox="0 0 24 24" fill="#0F1419"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
@@ -35,12 +35,12 @@
       this.root.innerHTML = "";
       this.scrim = document.createElement("div");
       this.scrim.style.cssText =
-        "position:absolute;inset:52px 0 56px 0;background:rgba(28,22,16,0.16);opacity:0;pointer-events:none;z-index:25;";
+        "position:absolute;inset:0 0 56px 0;background:rgba(28,22,16,0.16);opacity:0;pointer-events:none;z-index:25;";
       this.root.appendChild(this.scrim);
 
       this.stage = document.createElement("div");
       this.stage.style.cssText =
-        "position:absolute;inset:64px 130px 148px 130px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30;";
+        "position:absolute;inset:28px 130px 164px 130px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30;";
       this.root.appendChild(this.stage);
 
       this.modal = document.createElement("div");
@@ -73,7 +73,7 @@
         const compact = Boolean(ev.imageUrl);
         this.modal.style.background = "#FFFFFF";
         this.modal.innerHTML =
-          `<div class="ev-zoom-box" style="width:1360px;max-width:100%;padding:${compact ? "30px 48px" : "40px 52px"};font-family:var(--fm-font-sans);color:#0F1419;box-sizing:border-box;">` +
+          `<div class="ev-zoom-box" style="width:1360px;max-width:100%;padding:${compact ? "30px 48px" : "40px 52px"};font-family:var(--ad-font-sans);color:#0F1419;box-sizing:border-box;">` +
             `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:${compact ? "16px" : "24px"};">` +
               `<div style="display:flex;align-items:center;gap:16px;">` +
                 (ev.avatarUrl
@@ -128,14 +128,14 @@
       if (kind === "dark_cli_log") {
         this.modal.style.background = "#141619";
         this.modal.innerHTML =
-          `<div class="ev-zoom-box" style="width:1280px;padding:34px 44px;color:#E6EDF3;font-family:var(--fm-font-mono);">` +
+          `<div class="ev-zoom-box" style="width:1280px;padding:34px 44px;color:#E6EDF3;font-family:var(--ad-font-mono);">` +
             `<div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">` +
               `<span style="width:14px;height:14px;border-radius:50%;background:#FF5F56;"></span>` +
               `<span style="width:14px;height:14px;border-radius:50%;background:#FFBD2E;"></span>` +
               `<span style="width:14px;height:14px;border-radius:50%;background:#27C93F;"></span>` +
               `<span style="margin-left:14px;font-size:16px;color:#8B949E;">${this._esc(ev.domain || "Terminal / Release Log")}</span>` +
             `</div>` +
-            `<div style="font-size:28px;font-weight:700;color:#FFFFFF;font-family:var(--fm-font-sans);margin-bottom:18px;">${this._esc(ev.title || "")}</div>` +
+            `<div style="font-size:28px;font-weight:700;color:#FFFFFF;font-family:var(--ad-font-sans);margin-bottom:18px;">${this._esc(ev.title || "")}</div>` +
             `<pre style="font-size:20px;line-height:1.68;white-space:pre-wrap;color:#C9D1D9;">${this._highlightHtml(ev.body || "", ev.highlightText)}</pre>` +
           `</div>`;
         return;
@@ -185,7 +185,7 @@
       }
       this._renderContent(ev);
 
-      // Exact 1:1 猫Feimao zoom + blur dissolve (scale 0.78 -> 1.0, blur 14px -> 0)
+      // Exact 1:1 AI Daily Studio zoom + blur dissolve (scale 0.78 -> 1.0, blur 14px -> 0)
       const inU = S.easeOutCubic(S.clamp(localMs / 320, 0, 1));
       const exitDur = 280;
       const outRemain = windowDurMs - localMs;

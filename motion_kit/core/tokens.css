@@ -1,33 +1,38 @@
-/* Feimao AI Daily Motion Library — Strict 1:1 Pixel-Verified Palette & Tokens */
+/* AI Daily Studio Motion Library — Editorial Warm Parchment Palette & Tokens */
 :root {
-  --fm-bg-parchment: #ECE3D1;
-  --fm-bg-parchment-light: #F1E9D9;
-  --fm-card-bg: #FAF8F3;
-  --fm-bar-bg: #E5DCCB;
-  --fm-bar-border: #D2C7B5;
-  --fm-ink-primary: #2B2623;
-  --fm-ink-secondary: #58504A;
-  --fm-ink-muted: #787068;
+  --ad-bg-parchment: #ECE3D1;
+  --ad-bg-parchment-light: #F1E9D9;
+  --ad-card-bg: #FAF8F3;
+  --ad-bar-bg: #E5DCCB;
+  --ad-bar-border: #D2C7B5;
+  --ad-ink-primary: #141413;
+  --ad-ink-secondary: #58504A;
+  --ad-ink-muted: #787068;
 
-  /* Exact pixel-sampled 猫Feimao 4-column Bento color palette */
-  --fm-terracotta: #CD5632;
-  --fm-col-0: #CD5632;
-  --fm-col-1: #3A506B;
-  --fm-col-2: #7B5E3B;
-  --fm-col-3: #3E6B5C;
+  /* 4-column editorial Bento color palette */
+  --ad-terracotta: #CD5632;
+  --ad-col-0: #CD5632;
+  --ad-col-1: #3A506B;
+  --ad-col-2: #7B5E3B;
+  --ad-col-3: #3E6B5C;
 
-  --fm-pill-bg: rgba(205, 86, 50, 0.11);
-  --fm-pill-ink: #93361C;
+  --ad-pill-bg: rgba(205, 86, 50, 0.11);
+  --ad-pill-ink: #93361C;
+
+  /* Editorial Black Serif Subtitle Tokens */
+  --ad-banner-bg: #141413;
+  --ad-banner-fg: #F0EEE6;
+  --ad-banner-acc: #E0895F;
 
   /* Fonts */
-  --fm-font-sans: "MiSans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --fm-font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+  --ad-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ad-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --ad-font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
 
   /* Safe Zones (1920x1080 exact) */
-  --fm-stage-w: 1920px;
-  --fm-stage-h: 1080px;
-  --fm-topbar-h: 52px;
-  --fm-bottombar-h: 56px;
+  --ad-stage-w: 1920px;
+  --ad-stage-h: 1080px;
+  --ad-bottombar-h: 56px;
 }
 
 * {
@@ -39,23 +44,23 @@
 html, body {
   width: 100%;
   height: 100%;
-  background: var(--fm-bg-parchment);
-  color: var(--fm-ink-primary);
-  font-family: var(--fm-font-sans);
+  background: var(--ad-bg-parchment);
+  color: var(--ad-ink-primary);
+  font-family: var(--ad-font-sans);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
 
-.fm-stage {
+.ad-stage {
   position: relative;
   width: 1920px;
   height: 1080px;
   overflow: hidden;
-  background-color: var(--fm-bg-parchment);
-  background-image: radial-gradient(ellipse at 50% 44%, #F1E9D9 0%, #EAE0CE 100%);
+  background-color: var(--ad-bg-parchment);
+  background-image: radial-gradient(ellipse at 50% 44%, #F2EADB 0%, #EAE0CE 100%);
 }
 
-.fm-bg-arcs {
+.ad-bg-mobius {
   position: absolute;
   inset: 0;
   width: 1920px;
@@ -64,25 +69,10 @@ html, body {
   z-index: 1;
 }
 
-.fm-corner-mark {
-  position: absolute;
-  top: 78px;
-  right: 26px;
-  pointer-events: none;
-  font-size: 16px;
+.ad-hl {
+  background: var(--ad-pill-bg);
+  color: var(--ad-pill-ink);
+  padding: 1px 7px;
+  border-radius: 6px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: rgba(95, 84, 72, 0.30);
-  user-select: none;
-  z-index: 38;
-}
-
-/* Soft-terracotta inline highlight pill matching 1:1 猫Feimao Bento typography */
-.fm-hl {
-  display: inline;
-  background: var(--fm-pill-bg);
-  color: var(--fm-pill-ink);
-  padding: 1px 6px;
-  border-radius: 5px;
-  font-weight: 600;
 }

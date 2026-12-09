@@ -1,4 +1,4 @@
-# 猫Feimao AI 日报 BGM 声学拆解与 1:1 复刻报告
+# AI Daily Studio AI 日报 BGM 声学拆解与 原创排版报告
 
 ## 一、7 期原片实测声学指纹
 

@@ -41,14 +41,23 @@
     halloween: `<g transform="translate(152,14)"><ellipse cx="20" cy="22" rx="14" ry="11" fill="#E87A24" stroke="#8A3E0A" stroke-width="1.5"/><rect x="17" y="6" width="6" height="6" rx="2" fill="#4A7C59"/></g>`,
     christmas: `<g transform="translate(150,12)"><polygon points="22,4 9,21 35,21" fill="#2E7D5B"/><polygon points="22,12 6,31 38,31" fill="#24684B"/><rect x="18" y="31" width="8" height="6" rx="1" fill="#8D5524"/><circle cx="22" cy="4" r="3" fill="#F8C652"/></g>`,
     laba: `<g transform="translate(152,14)"><ellipse cx="20" cy="24" rx="14" ry="8" fill="#8D5524" stroke="#F8C652" stroke-width="1.5"/></g>`,
+    winter_solstice: `<g transform="translate(150,14)"><path d="M6 26 Q20 6 34 26 Q20 33 6 26 Z" fill="#FFF7E6" stroke="#C85535" stroke-width="1.6"/></g>`,
+    little_new_year: `<g transform="translate(154,10)"><line x1="20" y1="6" x2="20" y2="38" stroke="#A66B20" stroke-width="2"/><circle cx="20" cy="12" r="5" fill="#D9381E"/><circle cx="20" cy="22" r="5" fill="#D9381E"/><circle cx="20" cy="31" r="4.5" fill="#E85D75"/></g>`,
+    spring_outing: `<g transform="translate(152,12)"><polygon points="20,4 33,18 20,32 7,18" fill="#5A9E6F" stroke="#FFF" stroke-width="1.4"/></g>`,
+    summer_solstice: `<g transform="translate(150,14)"><path d="M6 22 A14 14 0 0 0 34 22 Z" fill="#E05A47" stroke="#2E7D5B" stroke-width="3"/></g>`,
+    autumn_feast: `<g transform="translate(150,14)"><ellipse cx="20" cy="22" rx="12" ry="8" fill="#C96A2B" stroke="#7B3E16" stroke-width="1.4"/></g>`,
   };
 
   const EXPRESSIVE_REACTIONS = new Set([
     "ecstatic_open_source", "excited_hype", "happy_dance", "happy_swing", "happy_giggle",
-    "magic_wow", "rich_money", "money_jingling", "celebrate_violin", "celebrate_juggle",
+    "magic_wow", "blessing_lantern", "wish_river_lamp", "bloom_blessing", "rich_money",
+    "money_jingling", "celebrate_violin", "celebrate_juggle", "music_box", "hum_song",
+    "magic_dove", "card_magic", "share_choco", "gift_unbox", "stretch_joy",
     "play_bubbles", "play_rubik", "pet_cat", "zen_muyu", "abacus_calc", "angry_furious",
-    "pout_angry", "cheek_puff", "sad_sigh", "sad_broke", "money_empty", "sad_frown",
-    "shock_gasp", "shy_surprised", "snacking_caught", "eat_token", "coding_work",
+    "pout_angry", "cheek_puff", "desk_tap", "flick_forehead", "wind_messy",
+    "sad_sigh", "sad_broke", "money_empty", "sad_frown", "sad_rub_eyes", "sad_bite_nail",
+    "sad_rain", "sad_leaves", "sad_cold", "shock_gasp", "shy_surprised", "snacking_caught",
+    "book_spirit", "eat_token", "coding_work", "eat_mooncake", "eat_dumpling", "hotpot_feast",
   ]);
 
   class KelaodeMascotRig {

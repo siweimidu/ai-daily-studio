@@ -1,0 +1,13 @@
+{
+  "preset_id": "dense_20items",
+  "name": "深度长刊 AI 日报（14-22条·首屏自动滚动）",
+  "target_minutes_manual": 10,
+  "target_minutes_cloud": 15,
+  "render": { "fps": 30, "workers": 6, "jpeg_quality": 90 },
+  "episode_defaults": {
+    "channelTitle": "AI 日报",
+    "festival": "auto",
+    "introAutoScroll": true
+  },
+  "layouts_cycle": ["4x2", "3x2", "2x2", "2x1", "wide_table", "checklist"]
+}

@@ -1,11 +1,11 @@
 ---
-name: feimao-motion-kit
-description: 1:1 猫Feimao AI Daily deterministic motion library upgraded with Liquid Glass Intro, analytical spring physics, 11 Bento grid layouts, 9 evidence popup templates, and Claude大小姐 animated mascot rig.
+name: aidaily-motion-kit
+description: 1:1 猫AI Daily Studio deterministic motion library upgraded with Liquid Glass Intro, analytical spring physics, 11 Bento grid layouts, 9 evidence popup templates, and Claude大小姐 animated mascot rig.
 ---
 
-# Feimao AI Daily 可复用动效库 (`motion_kit`)
+# AI Daily Studio 可复用动效库 (`motion_kit`)
 
-任何 AI 只需要输出一份符合 `episode.schema.json` 的 JSON，即可通过 `window.FeimaoDeck.init(episode)` + `window.FeimaoDeck.seek(ms)` 渲染出 **1920×1080 60fps/30fps 确定性成片**。
+任何 AI 只需要输出一份符合 `episode.schema.json` 的 JSON，即可通过 `window.AIDailyDeck.init(episode)` + `window.AIDailyDeck.seek(ms)` 渲染出 **1920×1080 60fps/30fps 确定性成片**。
 
 ## 核心组件清单
 

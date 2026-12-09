@@ -1,4 +1,4 @@
-name: Feimao AI Daily Cloud Auto-Pipeline
+name: AI Daily Studio Cloud Auto-Pipeline
 
 on:
   schedule:
@@ -56,8 +56,12 @@ jobs:
             chmod +x tools/biliup/biliup || true
           fi
 
-      - name: Install Python dependencies
-        run: pip install --no-cache-dir -r requirements.txt
+      - name: Install Python dependencies & build Rust accelerator
+        run: |
+          pip install --no-cache-dir -r requirements.txt
+          if command -v cargo >/dev/null 2>&1; then
+            cargo build --release --manifest-path rust_accel/Cargo.toml
+          fi
 
       - name: Restore seen_history cache
         uses: actions/cache@v4
@@ -98,7 +102,7 @@ jobs:
           if [ -n "${{ inputs.date }}" ]; then
             DATE_ARG="--date ${{ inputs.date }}"
           fi
-          python -m feimao_daily run $DATE_ARG \
+          python -m ai_daily_studio run $DATE_ARG \
             --limit "${{ inputs.limit || '12' }}" \
             --fps "${{ inputs.fps || '30' }}" \
             --workers 4 \
@@ -108,7 +112,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: feimao-ai-daily-output
+          name: aidaily-ai-daily-output
           path: |
             episodes/*/out/renders/成片.mp4
             episodes/*/out/covers/*.png

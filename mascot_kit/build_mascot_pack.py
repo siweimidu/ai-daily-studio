@@ -21,15 +21,18 @@ RAW_DIR = ROOT / "raw"
 SPRITES_DIR = ROOT / "sprites"
 FEST_DIR = ROOT / "festivals"
 
-FRAME_SIZE = 200
-FRAMES_PER_CLIP = 16
+FRAME_SIZE = 180
+FRAMES_PER_CLIP = 12
 DEFAULT_FPS = 9
 
-# 40 Distinct Core Broadcast Emotions & Actions (preserving all 25 previous keys!)
+# 64 Distinct Core Broadcast Emotions & Actions (喜/怒/哀/乐/惊/思/祝福/吃喝/日常全覆盖)
 CORE_MOODS: dict[str, dict[str, Any]] = {
+    # 1. 开场 / 待机 / 礼仪
     "wave_hi":               {"clip": "393-pet.mp4", "label": "元气挥手", "emote": "👋"},
     "idle_tea":              {"clip": "344-pet.mp4", "label": "待机呼吸", "emote": "☕"},
     "talk_nod":              {"clip": "426-pet.mp4", "label": "轻快记录", "emote": "✨"},
+    "outro_bye":             {"clip": "446-pet.mp4", "label": "谢幕行礼", "emote": "👋"},
+    # 2. 喜悦 / 祝福 / 庆祝 / 得意
     "ecstatic_open_source":  {"clip": "338-pet.mp4", "label": "欣喜若狂", "emote": "🎉"},
     "excited_hype":          {"clip": "340-pet.mp4", "label": "亢奋嗨翻", "emote": "🔥"},
     "happy_thumbs":          {"clip": "450-pet.mp4", "label": "开心跃动", "emote": "🌟"},
@@ -37,57 +40,90 @@ CORE_MOODS: dict[str, dict[str, Any]] = {
     "happy_swing":           {"clip": "455-pet.mp4", "label": "轻快摇摆", "emote": "💃"},
     "happy_giggle":          {"clip": "394-pet.mp4", "label": "乐开花笑", "emote": "😆"},
     "magic_wow":             {"clip": "303-pet.mp4", "label": "惊艳生花", "emote": "🌸"},
+    "blessing_lantern":      {"clip": "386-pet.mp4", "label": "放灯祝福", "emote": "🏮"},
+    "wish_river_lamp":       {"clip": "387-pet.mp4", "label": "河灯祈愿", "emote": "🕯️"},
+    "bloom_blessing":        {"clip": "408-pet.mp4", "label": "花开祝福", "emote": "💐"},
     "proud_smug":            {"clip": "432-pet.mp4", "label": "优雅得意", "emote": "💫"},
     "rich_money":            {"clip": "300-pet.mp4", "label": "福利满溢", "emote": "🪙"},
     "money_jingling":        {"clip": "299-pet.mp4", "label": "金袋叮当", "emote": "💰"},
     "celebrate_violin":      {"clip": "442-pet.mp4", "label": "小提琴奏", "emote": "🎻"},
     "celebrate_juggle":      {"clip": "290-pet.mp4", "label": "三球抛接", "emote": "🤹"},
+    "music_box":             {"clip": "347-pet.mp4", "label": "手摇八音", "emote": "🎵"},
+    "hum_song":              {"clip": "443-pet.mp4", "label": "悠闲哼歌", "emote": "🎤"},
+    "magic_dove":            {"clip": "310-pet.mp4", "label": "魔法变鸽", "emote": "🕊️"},
+    "card_magic":            {"clip": "349-pet.mp4", "label": "扑克魔术", "emote": "🃏"},
+    "share_choco":           {"clip": "304-pet.mp4", "label": "分享甜蜜", "emote": "🍫"},
+    "gift_unbox":            {"clip": "362-pet.mp4", "label": "拆礼惊喜", "emote": "🎁"},
+    "stretch_joy":           {"clip": "454-pet.mp4", "label": "舒展开心", "emote": "🌈"},
+    # 3. 愤怒 / 吐槽 / 抗议
+    "angry_furious":         {"clip": "452-pet.mp4", "label": "气急败坏", "emote": "💢"},
+    "pout_angry":            {"clip": "448-pet.mp4", "label": "傲娇生气", "emote": "😤"},
+    "cheek_puff":            {"clip": "345-pet.mp4", "label": "憋气鼓腮", "emote": "😠"},
+    "desk_tap":              {"clip": "436-pet.mp4", "label": "敲桌抗议", "emote": "✊"},
+    "flick_forehead":        {"clip": "343-pet.mp4", "label": "无奈弹额", "emote": "🤦"},
+    "wind_messy":            {"clip": "413-pet.mp4", "label": "凌乱炸毛", "emote": "🌪️"},
+    # 4. 悲伤 / 难过 / 委屈 / 破防
+    "sad_sigh":              {"clip": "334-pet.mp4", "label": "难过叹气", "emote": "💧"},
+    "sad_broke":             {"clip": "296-pet.mp4", "label": "伤心破防", "emote": "💸"},
+    "money_empty":           {"clip": "298-pet.mp4", "label": "钱包空空", "emote": "🥺"},
+    "sad_frown":             {"clip": "297-pet.mp4", "label": "发愁皱眉", "emote": "😟"},
+    "sad_rub_eyes":          {"clip": "373-pet.mp4", "label": "委屈揉眼", "emote": "😢"},
+    "sad_bite_nail":         {"clip": "329-pet.mp4", "label": "焦虑担忧", "emote": "😰"},
+    "sad_rain":              {"clip": "371-pet.mp4", "label": "雨中伤感", "emote": "🌧️"},
+    "sad_leaves":            {"clip": "411-pet.mp4", "label": "落叶萧瑟", "emote": "🍂"},
+    "sad_cold":              {"clip": "377-pet.mp4", "label": "孤单取暖", "emote": "❄️"},
+    # 5. 惊讶 / 害羞 / 互动
+    "shock_gasp":            {"clip": "453-pet.mp4", "label": "震惊吃惊", "emote": "❗"},
+    "shy_surprised":         {"clip": "449-pet.mp4", "label": "害羞惊讶", "emote": "😳"},
+    "snacking_caught":       {"clip": "433-pet.mp4", "label": "摸鱼被抓", "emote": "🍪"},
+    "book_spirit":           {"clip": "430-pet.mp4", "label": "书灵现世", "emote": "✨"},
+    # 6. 研读 / 工作 / 思考 / 吃喝日常
+    "study_book":            {"clip": "337-pet.mp4", "label": "认真研读", "emote": "📖"},
+    "coding_work":           {"clip": "301-pet.mp4", "label": "专注编程", "emote": "💻"},
+    "eat_token":             {"clip": "312-pet.mp4", "label": "狂吃Token", "emote": "🍽️"},
+    "think_point":           {"clip": "336-pet.mp4", "label": "思考冒泡", "emote": "💭"},
+    "deep_think":            {"clip": "447-pet.mp4", "label": "深度思考", "emote": "🧠"},
+    "chat_ramble":           {"clip": "397-pet.mp4", "label": "碎碎念说", "emote": "💬"},
+    "look_around":           {"clip": "429-pet.mp4", "label": "东张西望", "emote": "👀"},
     "play_bubbles":          {"clip": "440-pet.mp4", "label": "吹泡泡秀", "emote": "🫧"},
     "play_rubik":            {"clip": "434-pet.mp4", "label": "专心魔方", "emote": "🧩"},
     "pet_cat":               {"clip": "385-pet.mp4", "label": "摸猫解压", "emote": "🐱"},
     "zen_muyu":              {"clip": "390-pet.mp4", "label": "敲木鱼禅", "emote": "🪵"},
     "abacus_calc":           {"clip": "364-pet.mp4", "label": "打算盘账", "emote": "🧮"},
-    "angry_furious":         {"clip": "452-pet.mp4", "label": "气急败坏", "emote": "💢"},
-    "pout_angry":            {"clip": "448-pet.mp4", "label": "傲娇生气", "emote": "😤"},
-    "cheek_puff":            {"clip": "345-pet.mp4", "label": "憋气鼓腮", "emote": "😠"},
-    "sad_sigh":              {"clip": "334-pet.mp4", "label": "难过叹气", "emote": "💧"},
-    "sad_broke":             {"clip": "296-pet.mp4", "label": "伤心破防", "emote": "💸"},
-    "money_empty":           {"clip": "298-pet.mp4", "label": "钱包空空", "emote": "🥺"},
-    "sad_frown":             {"clip": "297-pet.mp4", "label": "发愁皱眉", "emote": "😟"},
-    "shock_gasp":            {"clip": "453-pet.mp4", "label": "震惊吃惊", "emote": "❗"},
-    "shy_surprised":         {"clip": "449-pet.mp4", "label": "害羞惊讶", "emote": "😳"},
-    "snacking_caught":       {"clip": "433-pet.mp4", "label": "摸鱼被抓", "emote": "🍪"},
-    "study_book":            {"clip": "337-pet.mp4", "label": "认真研读", "emote": "📖"},
-    "coding_work":           {"clip": "301-pet.mp4", "label": "专注编程", "emote": "💻"},
-    "eat_token":             {"clip": "312-pet.mp4", "label": "狂吃Token", "emote": "🍽️"},
-    "think_point":           {"clip": "336-pet.mp4", "label": "思考冒泡", "emote": "💭"},
-    "chat_ramble":           {"clip": "397-pet.mp4", "label": "碎碎念说", "emote": "💬"},
-    "look_around":           {"clip": "429-pet.mp4", "label": "东张西望", "emote": "👀"},
+    "spin_pen":              {"clip": "425-pet.mp4", "label": "转笔思索", "emote": "🖊️"},
+    "drink_cocoa":           {"clip": "302-pet.mp4", "label": "手冲可可", "emote": "☕"},
+    "eat_mooncake":          {"clip": "292-pet.mp4", "label": "赏月吃饼", "emote": "🥮"},
+    "eat_dumpling":          {"clip": "369-pet.mp4", "label": "包吃饺子", "emote": "🥟"},
+    "hotpot_feast":          {"clip": "392-pet.mp4", "label": "开心涮锅", "emote": "🍲"},
     "sleepy_tired":          {"clip": "441-pet.mp4", "label": "困倦哈欠", "emote": "🥱"},
     "doze_wake":             {"clip": "444-pet.mp4", "label": "惊醒抬头", "emote": "⚡"},
     "nap_sleep":             {"clip": "435-pet.mp4", "label": "小憩沉眠", "emote": "💤"},
-    "outro_bye":             {"clip": "446-pet.mp4", "label": "谢幕行礼", "emote": "👋"},
 }
 
-# All 7 Chinese National Statutory Holidays + 8 Festive Holidays (15 Total!)
+# 20 Complete Holidays & Seasonal Festivals (All 7 Statutory Holidays + 13 Traditional/Seasonal)
 FESTIVAL_PRESETS: dict[str, dict[str, Any]] = {
     # 7 Statutory Holidays (国家法定节假日)
-    "new_year":        {"clip": "362-pet.mp4", "label": "元旦",       "statutory": True,  "dates": ["01-01", "01-03"], "accent": "#E09F3E", "badge": "🎉"},
-    "spring_festival": {"clip": "315-pet.mp4", "label": "春节",       "statutory": True,  "dates": ["01-28", "02-17"], "accent": "#D9381E", "badge": "🏮"},
-    "qingming":        {"clip": "323-pet.mp4", "label": "清明节",     "statutory": True,  "dates": ["04-04", "04-06"], "accent": "#3E6B5C", "badge": "🌿"},
-    "labor_day":       {"clip": "335-pet.mp4", "label": "劳动节",     "statutory": True,  "dates": ["05-01", "05-05"], "accent": "#CD5632", "badge": "🛠️"},
-    "dragon_boat":     {"clip": "318-pet.mp4", "label": "端午节",     "statutory": True,  "dates": ["05-28", "06-18"], "accent": "#2E7D5B", "badge": "🎋"},
-    "mid_autumn":      {"clip": "292-pet.mp4", "label": "中秋节",     "statutory": True,  "dates": ["09-12", "09-28"], "accent": "#E6A832", "badge": "🥮"},
-    "national_day":    {"clip": "406-pet.mp4", "label": "国庆节",     "statutory": True,  "dates": ["10-01", "10-07"], "accent": "#C8281D", "badge": "🎆"},
-    # 8 Traditional / Tech Festive Holidays
-    "lantern_festival":{"clip": "317-pet.mp4", "label": "元宵节",     "statutory": False, "dates": ["02-11", "02-24"], "accent": "#E06D38", "badge": "🏮"},
-    "valentine":       {"clip": "304-pet.mp4", "label": "情人节",     "statutory": False, "dates": ["02-14", "02-14"], "accent": "#E85D75", "badge": "💝"},
-    "qixi":            {"clip": "399-pet.mp4", "label": "七夕节",     "statutory": False, "dates": ["08-10", "08-29"], "accent": "#D9668A", "badge": "✨"},
-    "chongyang":       {"clip": "322-pet.mp4", "label": "重阳节",     "statutory": False, "dates": ["10-11", "10-29"], "accent": "#D98A2B", "badge": "🌼"},
-    "coder_1024":      {"clip": "301-pet.mp4", "label": "1024程序员节","statutory": False,"dates": ["10-24", "10-24"], "accent": "#2E7D6B", "badge": "💻"},
-    "halloween":       {"clip": "419-pet.mp4", "label": "万圣夜",     "statutory": False, "dates": ["10-31", "11-01"], "accent": "#E87A24", "badge": "🎃"},
-    "christmas":       {"clip": "416-pet.mp4", "label": "圣诞节",     "statutory": False, "dates": ["12-24", "12-26"], "accent": "#C0392B", "badge": "🎄"},
-    "laba":            {"clip": "320-pet.mp4", "label": "腊八节",     "statutory": False, "dates": ["01-07", "01-18"], "accent": "#9C5B33", "badge": "🥣"},
+    "new_year":         {"clip": "362-pet.mp4", "label": "元旦",        "statutory": True,  "dates": ["01-01", "01-03"], "accent": "#E09F3E", "badge": "🎉"},
+    "spring_festival":  {"clip": "315-pet.mp4", "label": "春节",        "statutory": True,  "dates": ["01-28", "02-17"], "accent": "#D9381E", "badge": "🏮"},
+    "qingming":         {"clip": "323-pet.mp4", "label": "清明节",      "statutory": True,  "dates": ["04-04", "04-06"], "accent": "#3E6B5C", "badge": "🌿"},
+    "labor_day":        {"clip": "335-pet.mp4", "label": "劳动节",      "statutory": True,  "dates": ["05-01", "05-05"], "accent": "#CD5632", "badge": "🛠️"},
+    "dragon_boat":      {"clip": "318-pet.mp4", "label": "端午节",      "statutory": True,  "dates": ["05-28", "06-18"], "accent": "#2E7D5B", "badge": "🎋"},
+    "mid_autumn":       {"clip": "292-pet.mp4", "label": "中秋吃月饼",  "statutory": True,  "dates": ["09-12", "09-28"], "accent": "#E6A832", "badge": "🥮"},
+    "national_day":     {"clip": "406-pet.mp4", "label": "国庆舞狮",    "statutory": True,  "dates": ["10-01", "10-07"], "accent": "#C8281D", "badge": "🎆"},
+    # 13 Traditional / Cultural / Seasonal Holidays (含冬至吃饺子、元宵吃汤圆、小年糖葫芦等)
+    "winter_solstice":  {"clip": "369-pet.mp4", "label": "冬至吃饺子",  "statutory": False, "dates": ["12-20", "12-23"], "accent": "#C85535", "badge": "🥟"},
+    "lantern_festival": {"clip": "317-pet.mp4", "label": "元宵吃汤圆",  "statutory": False, "dates": ["02-11", "02-24"], "accent": "#E06D38", "badge": "🏮"},
+    "little_new_year":  {"clip": "319-pet.mp4", "label": "小年糖葫芦",  "statutory": False, "dates": ["01-20", "01-27"], "accent": "#D94426", "badge": "🍡"},
+    "laba":             {"clip": "320-pet.mp4", "label": "腊八喝粥",    "statutory": False, "dates": ["01-07", "01-18"], "accent": "#9C5B33", "badge": "🥣"},
+    "valentine":        {"clip": "304-pet.mp4", "label": "情人节",      "statutory": False, "dates": ["02-14", "02-14"], "accent": "#E85D75", "badge": "💝"},
+    "qixi":             {"clip": "399-pet.mp4", "label": "七夕乞巧",    "statutory": False, "dates": ["08-10", "08-29"], "accent": "#D9668A", "badge": "✨"},
+    "chongyang":        {"clip": "322-pet.mp4", "label": "重阳登高",    "statutory": False, "dates": ["10-11", "10-29"], "accent": "#D98A2B", "badge": "🌼"},
+    "coder_1024":       {"clip": "301-pet.mp4", "label": "1024程序员节","statutory": False, "dates": ["10-24", "10-24"], "accent": "#2E7D6B", "badge": "💻"},
+    "halloween":        {"clip": "419-pet.mp4", "label": "万圣南瓜灯",  "statutory": False, "dates": ["10-31", "11-01"], "accent": "#E87A24", "badge": "🎃"},
+    "christmas":        {"clip": "416-pet.mp4", "label": "圣诞节",      "statutory": False, "dates": ["12-24", "12-26"], "accent": "#C0392B", "badge": "🎄"},
+    "spring_outing":    {"clip": "388-pet.mp4", "label": "春分放风筝",  "statutory": False, "dates": ["03-19", "03-23"], "accent": "#5A9E6F", "badge": "🪁"},
+    "summer_solstice":  {"clip": "321-pet.mp4", "label": "夏至吃西瓜",  "statutory": False, "dates": ["06-20", "06-23"], "accent": "#E05A47", "badge": "🍉"},
+    "autumn_feast":     {"clip": "314-pet.mp4", "label": "金秋大闸蟹",  "statutory": False, "dates": ["09-29", "09-30"], "accent": "#C96A2B", "badge": "🦀"},
 }
 
 KEYWORD_RULES: list[dict[str, Any]] = [

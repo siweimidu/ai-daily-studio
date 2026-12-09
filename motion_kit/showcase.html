@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>Feimao AI Daily Motion Library · 60fps Interactive Showcase</title>
+  <title>AI Daily Studio Motion Library · 60fps Interactive Showcase</title>
   <link rel="stylesheet" href="core/tokens.css" />
   <link rel="stylesheet" href="components/liquid-glass.css" />
   <style>
@@ -22,7 +22,7 @@
 </head>
 <body>
   <div class="sc-viewport">
-    <div class="sc-scale"><div id="fm-stage" class="fm-stage"></div></div>
+    <div class="sc-scale"><div id="ad-stage" class="ad-stage"></div></div>
   </div>
   <div class="sc-controls">
     <button id="btnPlay" class="sc-btn">⏸ 暂停</button>
@@ -55,7 +55,7 @@
   </div>
 
   <script src="core/spring.js"></script>
-  <script src="core/liquid-glass-filter.js"></script>
+  <script src="core/liquid-glass-optics.js"></script>
   <script src="../mascot_kit/kelaode-rig.js"></script>
   <script src="components/liquid-glass-intro.js"></script>
   <script src="components/bento-grid.js"></script>
@@ -193,11 +193,11 @@
             c.mood = chosen || c._origMood;
           });
         });
-        window.FeimaoDeck.seek(curMs);
+        window.AIDailyDeck.seek(curMs);
       };
       SAMPLE_EPISODE.news.forEach((n) => { n._origMood = n.mood; });
       SAMPLE_EPISODE.mascotPresets = presets;
-      const tl = window.FeimaoDeck.init(SAMPLE_EPISODE, { mascotBasePath: "../mascot_kit" });
+      const tl = window.AIDailyDeck.init(SAMPLE_EPISODE, { mascotBasePath: "../mascot_kit" });
       const total = tl.totalMs;
       const scrubber = document.getElementById("scrubber");
       scrubber.max = String(total);
@@ -212,7 +212,7 @@
           curMs = (curMs + dt) % total;
           scrubber.value = String(Math.round(curMs));
         }
-        window.FeimaoDeck.seek(curMs);
+        window.AIDailyDeck.seek(curMs);
         document.getElementById("timeLabel").textContent = `${(curMs/1000).toFixed(1)} / ${(total/1000).toFixed(1)}s`;
         requestAnimationFrame(tick);
       }
@@ -222,10 +222,10 @@
         playing = !playing;
         e.target.textContent = playing ? "⏸ 暂停" : "▶ 播放";
       };
-      scrubber.oninput = (e) => { curMs = Number(e.target.value); window.FeimaoDeck.seek(curMs); };
+      scrubber.oninput = (e) => { curMs = Number(e.target.value); window.AIDailyDeck.seek(curMs); };
       document.getElementById("festSelect").onchange = (e) => {
         SAMPLE_EPISODE.festival = e.target.value || null;
-        window.FeimaoDeck.seek(curMs);
+        window.AIDailyDeck.seek(curMs);
       };
       document.getElementById("btnIntro").onclick = () => { curMs = 2500; };
       document.getElementById("btnOutro").onclick = () => { curMs = total - 2800; };

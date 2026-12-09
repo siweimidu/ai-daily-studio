@@ -2,14 +2,14 @@
  * Final Page: Artificial Analysis 模型榜 · 智能指数 (leaderboard.js)
  *
  * Displays live daily Top-10 Intelligence Index fetched from artificialanalysis.ai
- * styled 1:1 in 猫Feimao's warm parchment editorial system (#FAF8F3 card, #C85032 / #3A506B bars),
+ * styled 1:1 in AI Daily Studio's warm parchment editorial system (#FAF8F3 card, #C85032 / #3A506B bars),
  * plus bottom farewell bar ("今日播送完毕 · 点赞关注明天见") clicked by a sleek crystal glass cursor
  * while Claude大小姐 waves goodbye on the right!
  */
 (function (global) {
   "use strict";
 
-  const S = global.FeimaoSpring;
+  const S = global.MotionSpring;
 
   const FALLBACK_MODELS = [
     { rank: 1, name: "Claude Fable 5.2 (max)", creator: "Anthropic", creatorColor: "#cc785c", intelligenceIndex: 64.8, isReasoning: true },
@@ -41,7 +41,7 @@
       this.root.innerHTML = "";
       this.wrap = document.createElement("div");
       this.wrap.style.cssText =
-        "position:absolute;inset:52px 72px 86px 72px;display:flex;flex-direction:column;align-items:center;z-index:20;";
+        "position:absolute;inset:18px 72px 158px 72px;display:flex;flex-direction:column;align-items:center;z-index:20;";
 
       // 1. Header Row
       this.headEl = document.createElement("div");
@@ -50,7 +50,7 @@
       const dateStr = this.lb.fetchedAt || this.ep.date || "";
       this.headEl.innerHTML =
         `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C85032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9m5 7V4m5 12v-6"/></svg>` +
-        `<h1 style="font-size:38px;font-weight:800;color:var(--fm-terracotta);letter-spacing:0.01em;">Artificial Analysis 模型榜 · 智能指数</h1>` +
+        `<h1 style="font-size:38px;font-weight:800;color:var(--ad-terracotta);letter-spacing:0.01em;">Artificial Analysis 模型榜 · 智能指数</h1>` +
         `<span style="padding:4px 12px;border-radius:999px;background:#EAE2D3;border:1px solid #D5CBB9;font-size:14px;font-weight:700;color:#58504A;">${this._esc(dateStr)} 实时采集</span>`;
       this.wrap.appendChild(this.headEl);
 
@@ -58,7 +58,7 @@
       this.card = document.createElement("div");
       this.card.style.cssText =
         "width:1460px;align-self:flex-start;margin-left:20px;border-radius:22px;padding:18px 30px;" +
-        "background:var(--fm-card-bg);border:1px solid rgba(255,255,255,0.88);" +
+        "background:var(--ad-card-bg);border:1px solid rgba(255,255,255,0.88);" +
         "box-shadow:0 6px 24px rgba(48,38,28,0.065);display:flex;flex-direction:column;gap:9px;";
 
       const maxScore = Math.max(70, ...this.models.map((m) => Number(m.intelligenceIndex || 0))) * 1.08;
@@ -70,7 +70,7 @@
           "padding:0 12px;border-radius:12px;" +
           (i % 2 === 0 ? "background:rgba(234,226,211,0.28);" : "");
 
-        const badgeBg = isTop3 ? "var(--fm-terracotta)" : "#EAE2D3";
+        const badgeBg = isTop3 ? "var(--ad-terracotta)" : "#EAE2D3";
         const badgeFg = isTop3 ? "#FFFFFF" : "#48413C";
         const barGrad = isTop3
           ? "linear-gradient(90deg, #DF6D4A 0%, #C85032 100%)"
@@ -82,7 +82,7 @@
 
         row.innerHTML =
           `<div style="width:34px;height:28px;border-radius:8px;background:${badgeBg};color:${badgeFg};font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;">${m.rank || i + 1}</div>` +
-          `<div style="font-size:19px;font-weight:700;color:var(--fm-ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${this._esc(m.name)}${tagHtml}</div>` +
+          `<div style="font-size:19px;font-weight:700;color:var(--ad-ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${this._esc(m.name)}${tagHtml}</div>` +
           `<div style="display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:#58504A;white-space:nowrap;overflow:hidden;">` +
             `<span style="width:9px;height:9px;border-radius:50%;background:${this._esc(m.creatorColor || "#3A506B")};flex-shrink:0;"></span>` +
             `<span>${this._esc(m.creator || "")}</span>` +
@@ -90,7 +90,7 @@
           `<div style="height:20px;border-radius:10px;background:#EAE2D3;overflow:hidden;position:relative;">` +
             `<div class="lb-bar-fill" style="height:100%;width:0%;border-radius:10px;background:${barGrad};"></div>` +
           `</div>` +
-          `<div class="lb-score-val" style="text-align:right;font-family:var(--fm-font-mono);font-size:19px;font-weight:800;color:${isTop3 ? "var(--fm-terracotta)" : "#3A506B"};">0.0</div>`;
+          `<div class="lb-score-val" style="text-align:right;font-family:var(--ad-font-mono);font-size:19px;font-weight:800;color:${isTop3 ? "var(--ad-terracotta)" : "#3A506B"};">0.0</div>`;
 
         this.card.appendChild(row);
         return {
@@ -112,7 +112,7 @@
 
       this.byeTitle = document.createElement("div");
       this.byeTitle.style.cssText =
-        "font-size:26px;font-weight:800;color:var(--fm-terracotta);padding:8px 20px;border-radius:999px;background:#FAF8F3;border:1px solid #D5CBB9;";
+        "font-size:26px;font-weight:800;color:var(--ad-terracotta);padding:8px 20px;border-radius:999px;background:#FAF8F3;border:1px solid #D5CBB9;";
       this.byeTitle.textContent = `今日播送完毕 · ${this.ep.todayLabel || "明日再会"}`;
 
       this.likeBtn = document.createElement("div");
@@ -122,7 +122,7 @@
 
       this.followBtn = document.createElement("div");
       this.followBtn.style.cssText =
-        "padding:9px 24px;border-radius:999px;font-size:18px;font-weight:700;background:var(--fm-terracotta);border:1.5px solid var(--fm-terracotta);color:#FFFFFF;";
+        "padding:9px 24px;border-radius:999px;font-size:18px;font-weight:700;background:var(--ad-terracotta);border:1.5px solid var(--ad-terracotta);color:#FFFFFF;";
       this.followBtn.textContent = "+ 关注";
 
       // Physical transparent glass arrow cursor for farewell CTA click
@@ -173,8 +173,8 @@
       if (liked) {
         this.likeBtn.textContent = "♥ 已赞";
         this.likeBtn.style.background = "rgba(200,80,50,0.10)";
-        this.likeBtn.style.borderColor = "var(--fm-terracotta)";
-        this.likeBtn.style.color = "var(--fm-terracotta)";
+        this.likeBtn.style.borderColor = "var(--ad-terracotta)";
+        this.likeBtn.style.color = "var(--ad-terracotta)";
       } else {
         this.likeBtn.textContent = "♡ 点赞";
         this.likeBtn.style.background = "#FFFFFF";
@@ -189,8 +189,8 @@
         this.followBtn.style.color = "#2B2623";
       } else {
         this.followBtn.textContent = "+ 关注";
-        this.followBtn.style.background = "var(--fm-terracotta)";
-        this.followBtn.style.borderColor = "var(--fm-terracotta)";
+        this.followBtn.style.background = "var(--ad-terracotta)";
+        this.followBtn.style.borderColor = "var(--ad-terracotta)";
         this.followBtn.style.color = "#FFFFFF";
       }
 
@@ -200,17 +200,8 @@
         this.byeTitle.textContent = `今日播送完毕 · ${this.ep.todayLabel || "明日再会"}`;
       }
 
-      if (elapsedMs >= 2900 && elapsedMs <= 5300) {
-        const op = S.smoothstep(2900, 3200, elapsedMs) * (1 - S.smoothstep(4950, 5300, elapsedMs));
-        const u = S.easeInOutCubic(S.clamp((elapsedMs - 3700) / 800, 0, 1));
-        const cx = S.lerp(418, 536, u);
-        const cy = 22 - Math.sin(u * Math.PI) * 14;
-        this.cursorSvg.style.opacity = op.toFixed(3);
-        this.cursorSvg.style.left = `${cx.toFixed(1)}px`;
-        this.cursorSvg.style.top = `${cy.toFixed(1)}px`;
-      } else {
-        this.cursorSvg.style.opacity = "0";
-      }
+      // Moving cursor strictly restricted to Page 1 only
+      if (this.cursorSvg) this.cursorSvg.style.opacity = "0";
     }
   }
 

@@ -1,33 +1,53 @@
 /**
- * Page 1: 要点速览卡片 (liquid-glass-intro.js)
+ * Page 1: Editorial Overview Directory + Liquid Glass Swarm Cursors (liquid-glass-intro.js)
  *
- * Upgraded DhvanilPatel/swarm-cursors Collaborative Rebuild + Kyant0/AndroidLiquidGlass Optical Refraction:
- *   - Unified crystal optical glass cursors (`arrow`, `crosshair`, `ibeam`) with ZERO gaudy rainbow chaos
- *   - Phase 1 (0..1.3s): Crosshair agents draw headline Liquid Glass lens box + ticking `W × H` pill
- *   - Phase 2 (1.0..3.6s): Cards crystallize cleanly from crosshair-drawn glass wireframes onto 2 columns
- *   - Phase 3 (1.4..end): Inline optical glass `I`-beam carets type bullets smoothly inside Liquid Glass selection boxes
+ * Strictly scoped to Page 1 (intro):
+ *   1. Masthead Header: "AI 日报 · AI DAILY — YYYY.MM.DD" + "AI 日报" + "YYYY 年 M 月 D 日 · 星期X"
+ *   2. "本期看点" 2-Column Numbered Directory (column-major 01..N_left | N_left+1..N)
+ *      with 3.5px terracotta left rail, terracotta index, crisp title & real mm:ss timestamps.
+ *   3. Automatic smooth scroll-to-bottom whenever item count overflows single-page height.
+ *   4. Integrates siweimidu/liquid-glass-swarm-cursors (`window.__swarmLiquidGlass`):
+ *      - Real RGB chromatic-dispersion SVG optical defs (`#swarm-lg-wide`, `#swarm-lg-pill`)
+ *      - Multi-facet crystal glass cursor atlas (`arrow`, `cross`, `ibeam`, `pen`)
+ *      - Deterministic swarm flock + click ripples + typing caret reveal (typing SFX only, no extra music)
  */
 (function (global) {
   "use strict";
 
-  const S = global.FeimaoSpring;
-  const CAT_COLORS = ["#CD5632", "#3A506B", "#7B5E3B", "#3E6B5C"];
+  const S = global.MotionSpring;
+  const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 
-  const CAT_ICON_PATHS = [
-    `<path d="M12 2v3M7 8h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zm3 4v2m4-2v2M4 12h1m14 0h1"/>`,
-    `<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/>`,
-    `<path d="M12 3l9 4.5-9 4.5-9-4.5L12 3zm-9 9l9 4.5 9-4.5m-18 4.5L12 21l9-4.5"/>`,
-    `<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>`,
-  ];
+  function fmtMmSs(ms) {
+    const totalSec = Math.max(0, Math.round((ms || 0) / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function formatMastheadDates(ep) {
+    const raw = String(ep.date || "2026-12-09");
+    const dotted = raw.replace(/-/g, ".");
+    const m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      const dt = new Date(Date.UTC(y, mo - 1, d));
+      const wd = WEEKDAYS[dt.getUTCDay()] || "";
+      return { dotted, cnFull: `${y} 年 ${mo} 月 ${d} 日 · ${wd}` };
+    }
+    return { dotted, cnFull: ep.dateBadge || raw };
+  }
 
   class LiquidGlassIntro {
-    constructor(containerEl, episode) {
+    constructor(containerEl, episode, timeline) {
       this.root = containerEl;
       this.ep = episode || {};
-      this.cards = [];
-      this.rows = [];
-      if (global.LiquidGlassFilter) global.LiquidGlassFilter.ensure();
+      this.tl = timeline || null;
+      this.rowEls = [];
+      this.swarmAgents = [];
+      this.atlas = null;
+      this._ensureOpticsDefs();
       this._build();
+      this._initSwarm();
     }
 
     _esc(s) {
@@ -38,48 +58,46 @@
         .replace(/"/g, "&quot;");
     }
 
-    _groupCategories() {
-      const order = [];
-      const map = new Map();
-      for (const n of (this.ep.news || [])) {
-        const cat = n.category || "要闻";
-        if (!map.has(cat)) {
-          map.set(cat, []);
-          order.push(cat);
-        }
-        map.get(cat).push(n);
+    _ensureOpticsDefs() {
+      const lg = global.__swarmLiquidGlass;
+      if (!lg) return;
+      if (!document.getElementById("swarm-lg-defs-host")) {
+        const cfg = lg.sanitizeConfig({
+          preset: "clear",
+          theme: "light",
+          refraction: true,
+          dispersion: true,
+          ripples: true,
+          musicOn: false,
+          typingOn: true,
+        });
+        const host = document.createElement("div");
+        host.id = "swarm-lg-defs-host";
+        host.style.cssText = "position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;";
+        host.innerHTML = lg.createDefsMarkup(cfg);
+        document.body.appendChild(host);
       }
-      return order.map((name) => ({ name, items: map.get(name) }));
+      this.atlas = lg.createCursorAtlas(1.5);
     }
 
-    _balanceColumns(categories) {
-      const left = [];
-      const right = [];
-      let wL = 0, wR = 0;
-      for (const c of categories) {
-        const w = 2 + (c.items ? c.items.length : 1);
-        if (wL <= wR) {
-          left.push(c);
-          wL += w;
-        } else {
-          right.push(c);
-          wR += w;
+    _collectItems() {
+      const news = this.ep.news || [];
+      const segMap = new Map();
+      if (this.tl && Array.isArray(this.tl.segments)) {
+        for (const seg of this.tl.segments) {
+          if (seg.type === "news") segMap.set(seg.id, seg.startMs);
         }
       }
-      return { left, right };
-    }
-
-    _buildRulerSvg() {
-      let ticks = "";
-      for (let x = 20; x <= 1756; x += 20) {
-        const major = x % 100 === 0;
-        const h = major ? 9 : 4;
-        ticks += `<line x1="${x}" y1="22" x2="${x}" y2="${22 - h}" stroke="rgba(255,255,255,0.48)" stroke-width="1"/>`;
-        if (major) {
-          ticks += `<text x="${x}" y="11" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="10" font-family="IBM Plex Mono, monospace">${x}</text>`;
-        }
-      }
-      return `<svg class="lg-ruler-svg" viewBox="0 0 1776 22">${ticks}</svg>`;
+      return news.map((n, i) => {
+        const startMs = segMap.has(n.id) ? segMap.get(n.id) : (7200 + i * 12000);
+        const title = String(n.tocSummary || n.headline || "").trim();
+        return {
+          idx: i + 1,
+          num: String(i + 1).padStart(2, "0"),
+          title,
+          timeStr: fmtMmSs(startMs),
+        };
+      });
     }
 
     _build() {
@@ -88,270 +106,258 @@
       this.layer.className = "lg-intro-layer";
       this.root.appendChild(this.layer);
 
-      // 1. Top coordinate ruler + vertical/horizontal snap alignment guides
-      this.rulerEl = document.createElement("div");
-      this.rulerEl.className = "lg-ruler-bar";
-      this.rulerEl.innerHTML = this._buildRulerSvg();
-      this.layer.appendChild(this.rulerEl);
+      const inner = document.createElement("div");
+      inner.className = "lg-cover-inner";
+      this.layer.appendChild(inner);
 
-      this.alignV = document.createElement("div");
-      this.alignV.className = "lg-align-v";
-      this.layer.appendChild(this.alignV);
-
-      this.alignH = document.createElement("div");
-      this.alignH.className = "lg-align-h";
-      this.layer.appendChild(this.alignH);
-
-      // 2. Centered Headline inside AndroidLiquidGlass SDF lens box
-      this.headWrap = document.createElement("div");
-      this.headWrap.className = "lg-headline-wrap";
-      const dateBadge = this.ep.dateBadge || "12-09 AI资讯";
-      this.headWrap.innerHTML =
-        `<div class="lg-glass-box" id="lgHeadBox">` +
-          `<div class="lg-glass-sheen-clip"><div class="lg-glass-sheen" id="lgHeadSheen"></div></div>` +
-          `<span class="lg-handle tl"></span><span class="lg-handle tr"></span>` +
-          `<span class="lg-handle bl"></span><span class="lg-handle br"></span>` +
-          `<div class="lg-headline-text">${this._esc(dateBadge)}</div>` +
+      // 1. Editorial Masthead (Exact 1:1 Image 4)
+      const { dotted, cnFull } = formatMastheadDates(this.ep);
+      const brandTitle = this.ep.channelTitle || "AI 日报";
+      const masthead = document.createElement("div");
+      masthead.className = "lg-masthead";
+      masthead.innerHTML =
+        `<div class="lg-eyebrow-row">` +
+          `<span>AI 日报 · AI DAILY</span>` +
+          `<span class="lg-eyebrow-rule"></span>` +
+          `<span>${this._esc(dotted)}</span>` +
         `</div>` +
-        `<div class="lg-dim-pill" id="lgDimPill">340 × 56</div>`;
-      this.layer.appendChild(this.headWrap);
-      this.headBox = this.headWrap.querySelector("#lgHeadBox");
-      this.headSheen = this.headWrap.querySelector("#lgHeadSheen");
-      this.dimPill = this.headWrap.querySelector("#lgDimPill");
+        `<div class="lg-title-row">` +
+          `<div class="lg-main-title">${this._esc(brandTitle)}</div>` +
+          `<div class="lg-date-right">${this._esc(cnFull)}</div>` +
+        `</div>`;
+      inner.appendChild(masthead);
+      this.mastheadEl = masthead;
 
-      // 3. 2-Column Overview Cards
-      const cats = this._groupCategories();
-      const { left, right } = this._balanceColumns(cats);
+      // 2. Section Heading ("本期看点")
+      const secHd = document.createElement("div");
+      secHd.className = "lg-section-hd";
+      secHd.textContent = "本期看点";
+      inner.appendChild(secHd);
+      this.secHdEl = secHd;
 
-      this.gridEl = document.createElement("div");
-      this.gridEl.className = "lg-cards-grid";
+      // 3. 2-Column Numbered Directory Viewport & Track (Exact 1:1 Image 1 + Auto-Scroll)
+      this.viewport = document.createElement("div");
+      this.viewport.className = "lg-toc-viewport";
+      this.track = document.createElement("div");
+      this.track.className = "lg-toc-track";
       const colL = document.createElement("div");
-      colL.className = "lg-cat-col";
+      colL.className = "lg-toc-col";
       const colR = document.createElement("div");
-      colR.className = "lg-cat-col";
+      colR.className = "lg-toc-col";
 
-      this.cards = [];
-      this.rows = [];
-      let catSeq = 0;
+      const items = this._collectItems();
+      const leftCount = Math.ceil(items.length / 2);
+      this.rowEls = [];
 
-      const mountCol = (list, colEl, colIdx) => {
-        list.forEach((cat, rIdx) => {
-          const idx = catSeq++;
-          const color = CAT_COLORS[idx % CAT_COLORS.length];
-          const iconPath = CAT_ICON_PATHS[idx % CAT_ICON_PATHS.length];
-          const cardStart = 480 + colIdx * 340 + rIdx * 520;
+      items.forEach((it, idx) => {
+        const isRight = idx >= leftCount;
+        const rowInCol = isRight ? (idx - leftCount) : idx;
+        const row = document.createElement("div");
+        row.className = "lg-toc-row";
+        row.innerHTML =
+          `<span class="lg-toc-num">${this._esc(it.num)}</span>` +
+          `<span class="lg-toc-title"></span>` +
+          `<span class="lg-toc-time">${this._esc(it.timeStr)}</span>`;
 
-          const card = document.createElement("div");
-          card.className = "lg-cat-card";
-          card.innerHTML =
-            `<div class="lg-card-lens-draft">` +
-              `<span class="lg-handle tl"></span><span class="lg-handle tr"></span>` +
-              `<span class="lg-handle bl"></span><span class="lg-handle br"></span>` +
-            `</div>` +
-            `<div class="lg-cat-head" style="color:${color};">` +
-              `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg>` +
-              `<span>${this._esc(cat.name)}</span>` +
-            `</div>` +
-            `<ul class="lg-cat-list"></ul>`;
+        const titleEl = row.querySelector(".lg-toc-title");
+        (isRight ? colR : colL).appendChild(row);
 
-          const ul = card.querySelector(".lg-cat-list");
-          (cat.items || []).forEach((it, j) => {
-            const raw = String(it.tocSummary || it.headline || "").trim();
-            const brand = String(it.brand || "").trim();
-            const fullText = (brand && !raw.toLowerCase().startsWith(brand.toLowerCase()))
-              ? `${brand}: ${raw}`
-              : raw;
-            const rowStart = cardStart + 260 + j * 420;
-            const rowTypeDur = Math.min(1300, Math.max(660, fullText.length * 34));
-            const li = document.createElement("li");
-            li.className = "lg-row-wrap";
-            li.innerHTML =
-              `<div class="lg-row-glass">` +
-                `<div class="lg-glass-sheen-clip"><div class="lg-glass-sheen"></div></div>` +
-                `<span class="lg-handle tl"></span><span class="lg-handle tr"></span>` +
-                `<span class="lg-handle bl"></span><span class="lg-handle br"></span>` +
-              `</div>` +
-              `<div class="lg-row-text"><span class="lg-row-bullet">•</span><span class="lg-row-typed"></span><span class="lg-inline-caret" style="display:inline-flex;vertical-align:middle;margin-left:3px;opacity:0;"><svg width="14" height="26" viewBox="0 0 14 26" style="filter:drop-shadow(0 3px 5px rgba(34,28,22,0.22));"><rect x="1" y="1" width="12" height="24" rx="4" fill="rgba(255,255,255,0.72)" stroke="rgba(255,255,255,0.98)" stroke-width="1"/><path d="M4 4 H10 M7 4 V22 M4 22 H10" stroke="rgba(48,58,72,0.88)" stroke-width="1.8" stroke-linecap="round"/><path d="M4 4 H10 M7 4 V22 M4 22 H10" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.85"/></svg></span></div>`;
-            ul.appendChild(li);
-
-            this.rows.push({
-              li,
-              glassBox: li.querySelector(".lg-row-glass"),
-              sheen: li.querySelector(".lg-glass-sheen"),
-              typedEl: li.querySelector(".lg-row-typed"),
-              caretEl: li.querySelector(".lg-inline-caret"),
-              fullText,
-              startMs: rowStart,
-              typeDur: rowTypeDur,
-            });
-          });
-
-          colEl.appendChild(card);
-          this.cards.push({
-            el: card,
-            draftEl: card.querySelector(".lg-card-lens-draft"),
-            colIdx,
-            rowIdx: rIdx,
-            startMs: cardStart,
-          });
+        const appearMs = 260 + idx * Math.min(260, Math.round(2800 / Math.max(items.length, 1)));
+        const typeDur = Math.min(820, Math.max(360, it.title.length * 22));
+        this.rowEls.push({
+          el: row,
+          titleEl,
+          fullTitle: it.title,
+          idx,
+          isRight,
+          rowInCol,
+          appearMs,
+          typeDur,
         });
-      };
+      });
 
-      mountCol(left, colL, 0);
-      mountCol(right, colR, 1);
-      this.gridEl.appendChild(colL);
-      this.gridEl.appendChild(colR);
-      this.layer.appendChild(this.gridEl);
+      this.track.appendChild(colL);
+      this.track.appendChild(colR);
+      this.viewport.appendChild(this.track);
+      inner.appendChild(this.viewport);
 
-      // 4. Unified High-Luxury Optical Glass Swarm Agents (arrows + crosshairs)
-      this.cursorSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      this.cursorSvg.setAttribute("viewBox", "0 0 1920 972");
-      this.cursorSvg.classList.add("lg-cursor-overlay");
-      this.cursorSvg.innerHTML =
-        `<defs>` +
-          `<linearGradient id="lgArrowBody" x1="0%" y1="0%" x2="100%" y2="100%">` +
-            `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>` +
-            `<stop offset="45%" stop-color="#EDF4FA" stop-opacity="0.48"/>` +
-            `<stop offset="80%" stop-color="#DCE7F3" stop-opacity="0.34"/>` +
-            `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.74"/>` +
-          `</linearGradient>` +
-          `<linearGradient id="lgArrowSpec" x1="0%" y1="0%" x2="100%" y2="85%">` +
-            `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>` +
-            `<stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.28"/>` +
-            `<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>` +
-          `</linearGradient>` +
-        `</defs>` +
-        `<g id="lgCursorsGroup"></g>`;
-      this.layer.appendChild(this.cursorSvg);
-      this.cursorsG = this.cursorSvg.querySelector("#lgCursorsGroup");
+      // Floating optical glass status pill
+      this.glassPill = document.createElement("div");
+      this.glassPill.className = "lg-glass-pill";
+      this.layer.appendChild(this.glassPill);
 
-      this.agents = [
-        // Headline crosshair drawer -> drags top-left -> bottom-right of 12-09 AI资讯
-        { kind: "crosshair", delay: 0,    endAt: 1350, pts: [{ x: 785, y: 42 }, { x: 1130, y: 108 }, { x: 1125, y: 106 }] },
-        // Top-center arrow positioning headline & snapping to 960 center guide
-        { kind: "arrow",     delay: 140,  endAt: 6400, pts: [{ x: 740, y: 185 }, { x: 848, y: 118 }, { x: 960, y: 122 }, { x: 1120, y: 142 }, { x: 1020, y: 84 }] },
-        // Left-column crosshair builder (draws top & bottom left cards cleanly)
-        { kind: "crosshair", delay: 420,  endAt: 2200, pts: [{ x: 92, y: 168 }, { x: 920, y: 310 }, { x: 910, y: 470 }, { x: 840, y: 340 }] },
-        // Right-column crosshair builder
-        { kind: "crosshair", delay: 780,  endAt: 2600, pts: [{ x: 990, y: 170 }, { x: 1830, y: 310 }, { x: 1820, y: 470 }, { x: 1480, y: 335 }] },
-        // Coordinating luxury glass arrow inspecting cards
-        { kind: "arrow",     delay: 320,  endAt: 6400, pts: [{ x: 1240, y: 215 }, { x: 1045, y: 126 }, { x: 1180, y: 240 }, { x: 1520, y: 228 }, { x: 1620, y: 340 }] },
-        { kind: "arrow",     delay: 820,  endAt: 6400, pts: [{ x: 220, y: 320 }, { x: 520, y: 210 }, { x: 780, y: 218 }, { x: 650, y: 365 }, { x: 420, y: 430 }] },
-        { kind: "arrow",     delay: 1350, endAt: 6400, pts: [{ x: 1510, y: 660 }, { x: 1290, y: 490 }, { x: 1090, y: 390 }, { x: 860, y: 310 }, { x: 960, y: 140 }] },
-      ];
+      // 4. Liquid Glass Swarm Cursors Canvas (strictly inside Page 1 layer!)
+      this.canvas = document.createElement("canvas");
+      this.canvas.className = "lg-swarm-canvas";
+      this.canvas.width = 1920;
+      this.canvas.height = 1024;
+      this.ctx = this.canvas.getContext("2d");
+      this.layer.appendChild(this.canvas);
     }
 
-    _arrowSvg(x, y, angleDeg, scale, opacity, sheenWave) {
-      return (
-        `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${angleDeg.toFixed(1)}) scale(${scale.toFixed(3)})" opacity="${opacity.toFixed(3)}" filter="url(#lg-cursor-shadow)">` +
-          `<path d="M2 2 L2 29 L9.5 22 L15 33 L19.5 31 L14 20 L23.5 20 Z" fill="url(#lgArrowBody)" stroke="rgba(64,78,94,0.56)" stroke-width="1.35" stroke-linejoin="round"/>` +
-          `<path d="M3.4 4.2 L3.4 25.8 L9.2 20.2 L15.4 30.8 L17.6 29.8 L12.2 18.6 L20.6 18.6 Z" fill="none" stroke="rgba(255,255,255,0.96)" stroke-width="1" stroke-linejoin="round"/>` +
-          `<path d="M3.5 4.5 L12.5 17.5 L7.2 19.5 L3.5 14 Z" fill="url(#lgArrowSpec)" opacity="${(0.68 + 0.32 * sheenWave).toFixed(2)}"/>` +
-        `</g>`
-      );
+    _initSwarm() {
+      // Deterministic crystal swarm flock inspired by siweimidu/liquid-glass-swarm-cursors
+      const shapes = ["arrow", "cross", "ibeam", "pen", "arrow", "arrow", "ibeam", "cross", "arrow", "pen", "arrow", "ibeam"];
+      this.swarmAgents = shapes.map((shape, i) => ({
+        id: i,
+        shape,
+        phase: i * 1.17 + 0.35,
+        orbitX: 190 + ((i * 271) % 1540),
+        orbitY: 160 + ((i * 193) % 680),
+        ampX: 90 + (i % 4) * 55,
+        ampY: 50 + (i % 3) * 42,
+        speed: 0.42 + (i % 5) * 0.11,
+      }));
     }
 
-    _crosshairSvg(x, y, opacity) {
-      return (
-        `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="${opacity.toFixed(3)}" filter="url(#lg-cursor-shadow)">` +
-          `<circle cx="0" cy="0" r="14" fill="url(#lgArrowBody)" stroke="rgba(255,255,255,0.96)" stroke-width="1.3"/>` +
-          `<circle cx="0" cy="0" r="14" fill="none" stroke="rgba(64,78,94,0.42)" stroke-width="0.9"/>` +
-          `<path d="M-11 0 H11 M0 -11 V11" stroke="#3A4654" stroke-width="1.7" stroke-linecap="round"/>` +
-          `<circle cx="0" cy="0" r="2.2" fill="#CD5632"/>` +
-        `</g>`
-      );
+    _rowTargetPos(rowObj, scrollY) {
+      // Approximate deterministic stage coordinates of each row strip
+      const colX = rowObj.isRight ? 976 : 72;
+      const baseTop = 224 + rowObj.rowInCol * 70 - scrollY;
+      return { x: colX + 64, y: baseTop + 30, width: 860 };
     }
 
-    render(tMs, totalIntroMs) {
-      const uiIn = S.smoothstep(0, 280, tMs);
-      this.rulerEl.style.opacity = uiIn.toFixed(3);
-      const settleOut = 1 - S.smoothstep(totalIntroMs - 950, totalIntroMs - 240, tMs);
-      this.alignV.style.opacity = (uiIn * settleOut).toFixed(3);
-      this.alignH.style.opacity = (S.smoothstep(350, 750, tMs) * settleOut).toFixed(3);
+    render(localMs, totalIntroMs) {
+      const dur = Math.max(4000, totalIntroMs || 9000);
 
-      // Headline drag-draw scaleX/scaleY reveal (0..950ms) + ticking dimensions + optical sheen
-      const boxDraw = S.easeOutCubic(S.clamp(tMs / 820, 0, 1));
-      const hSp = S.spring01((tMs - 80) / 1000, 14.0, 0.74);
-      this.headWrap.style.opacity = S.smoothstep(40, 320, tMs).toFixed(3);
-      this.headWrap.style.transform = `translate3d(-50%, ${((1 - hSp) * 14).toFixed(2)}px, 0) scale(${(0.74 + 0.26 * boxDraw).toFixed(4)}, ${(0.82 + 0.18 * boxDraw).toFixed(4)})`;
+      // 1. Masthead & Section heading crisp fade-in
+      const mSp = S.spring01(localMs / 1000, 14, 0.78);
+      this.mastheadEl.style.opacity = S.smoothstep(0, 260, localMs).toFixed(3);
+      this.mastheadEl.style.transform = `translate3d(0, ${((1 - mSp) * 14).toFixed(2)}px, 0)`;
+      this.secHdEl.style.opacity = S.smoothstep(140, 380, localMs).toFixed(3);
 
-      const curW = Math.max(48, Math.round(340 * boxDraw));
-      const curH = Math.max(18, Math.round(56 * boxDraw));
-      this.dimPill.textContent = `${curW} × ${curH}`;
-      this.dimPill.style.opacity = (uiIn * settleOut).toFixed(3);
-      for (const h of this.headBox.querySelectorAll(".lg-handle")) {
-        h.style.opacity = (uiIn * settleOut).toFixed(3);
+      // 2. Overflow auto-scroll to bottom when rows exceed viewport height
+      const vpH = this.viewport.clientHeight || 660;
+      const trH = this.track.scrollHeight || vpH;
+      const maxScroll = Math.max(0, trH - vpH + 12);
+      let scrollY = 0;
+      if (maxScroll > 4) {
+        const scrollStart = Math.min(dur * 0.42, 3400);
+        const scrollEnd = Math.max(scrollStart + 1200, dur - 900);
+        const u = S.easeInOutCubic(S.clamp((localMs - scrollStart) / (scrollEnd - scrollStart), 0, 1));
+        scrollY = maxScroll * u;
       }
+      this.track.style.transform = `translate3d(0, ${(-scrollY).toFixed(2)}px, 0)`;
 
-      const headSheenU = S.clamp((tMs % 3200) / 1350, 0, 1);
-      this.headSheen.style.transform = `translateX(${(-160 + headSheenU * 360).toFixed(1)}%)`;
+      // 3. Row strip entrance + typing reveal + active optical glass highlight
+      let activeRow = null;
+      let activeTypedFrac = 0;
 
-      // Cards crystallize from crosshair-drawn lens wireframe into solid #FAF8F3 glass cards
-      for (const c of this.cards) {
-        const rel = tMs - c.startMs;
-        if (rel < 0) {
-          c.el.style.opacity = "0";
-          continue;
-        }
-        const drawU = S.easeOutCubic(S.clamp(rel / 440, 0, 1));
-        const draftOp = S.smoothstep(0, 180, rel) * (1 - S.smoothstep(240, 560, rel));
-        c.el.style.opacity = S.smoothstep(0, 260, rel).toFixed(3);
-        c.el.style.transform = `scale(${(0.84 + 0.16 * drawU).toFixed(4)}, ${(0.76 + 0.24 * drawU).toFixed(4)})`;
-        c.draftEl.style.opacity = draftOp.toFixed(3);
-      }
+      for (const r of this.rowEls) {
+        const dt = localMs - r.appearMs;
+        const op = S.smoothstep(0, 220, dt);
+        const sp = S.spring01(Math.max(0, dt) / 1000, 15, 0.80);
+        r.el.style.opacity = op.toFixed(3);
+        r.el.style.transform = `translate3d(0, ${((1 - sp) * 12).toFixed(2)}px, 0)`;
 
-      // Inline crystal caret typing + Liquid Glass selection frames
-      for (const row of this.rows) {
-        const rel = tMs - row.startMs;
-        if (rel < 0) {
-          row.li.style.opacity = "0";
-          row.typedEl.textContent = "";
-          row.glassBox.style.opacity = "0";
-          if (row.caretEl) row.caretEl.style.opacity = "0";
-          continue;
-        }
-        row.li.style.opacity = S.smoothstep(0, 160, rel).toFixed(3);
-        const typeProg = S.easeOutCubic(S.clamp(rel / row.typeDur, 0, 1));
-        const chars = Math.max(1, Math.round(row.fullText.length * typeProg));
-        row.typedEl.textContent = row.fullText.slice(0, chars);
+        const frac = S.clamp((dt - 40) / r.typeDur, 0, 1);
+        const chars = Math.round(r.fullTitle.length * S.easeOutCubic(frac));
+        r.titleEl.textContent = r.fullTitle.slice(0, chars);
 
-        const isTyping = rel < row.typeDur + 620;
-        const boxOp = isTyping
-          ? S.smoothstep(0, 130, rel) * (1 - S.smoothstep(row.typeDur + 240, row.typeDur + 620, rel))
-          : 0;
-        row.glassBox.style.opacity = (boxOp * settleOut).toFixed(3);
-        if (row.caretEl) row.caretEl.style.opacity = (boxOp * settleOut).toFixed(3);
-        if (boxOp > 0.02) {
-          const su = S.clamp(rel / (row.typeDur + 280), 0, 1);
-          row.sheen.style.transform = `translateX(${(-150 + su * 340).toFixed(1)}%)`;
+        const isTyping = dt >= 0 && frac < 0.99;
+        r.el.classList.toggle("is-glass-active", isTyping);
+        if (isTyping) {
+          activeRow = r;
+          activeTypedFrac = frac;
         }
       }
 
-      // Render optical glass swarm cursors
-      if (settleOut <= 0.01) {
-        this.cursorsG.innerHTML = "";
-        return;
+      // 4. Floating optical glass pill indicator near active row
+      if (activeRow) {
+        const pos = this._rowTargetPos(activeRow, scrollY);
+        const pillX = Math.min(1700, pos.x + 120 + activeTypedFrac * 360);
+        const pillY = Math.max(150, Math.min(820, pos.y - 44));
+        this.glassPill.style.left = `${pillX.toFixed(1)}px`;
+        this.glassPill.style.top = `${pillY.toFixed(1)}px`;
+        this.glassPill.style.opacity = "0.94";
+        this.glassPill.textContent = `#${String(activeRow.idx + 1).padStart(2, "0")} · ${(activeTypedFrac * 100).toFixed(0)}%`;
+      } else {
+        this.glassPill.style.opacity = "0";
       }
-      let html = "";
-      const sheenWave = 0.5 + 0.5 * Math.sin(tMs * 0.0045);
-      for (const ag of this.agents) {
-        const local = tMs - ag.delay;
-        if (local < 0 || tMs > ag.endAt + 300) continue;
-        const inOp = S.smoothstep(0, 220, local);
-        const outOp = tMs > ag.endAt ? 1 - S.smoothstep(ag.endAt, ag.endAt + 300, tMs) : 1;
-        const op = inOp * outOp * settleOut;
-        const dur = Math.max(800, Math.min(ag.endAt, totalIntroMs - 400) - ag.delay);
-        const u = S.easeInOutCubic(S.clamp(local / dur, 0, 1));
-        const p = S.evalPath2D(ag.pts, u);
-        if (ag.kind === "crosshair") {
-          html += this._crosshairSvg(p.x, p.y, op);
+
+      // 5. Render deterministic Liquid Glass Swarm Cursors + Crystal Ripples on Canvas (Page 1 only!)
+      this._renderSwarmCanvas(localMs, dur, activeRow, activeTypedFrac, scrollY);
+    }
+
+    _renderSwarmCanvas(localMs, dur, activeRow, activeTypedFrac, scrollY) {
+      const ctx = this.ctx;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, 1920, 1024);
+
+      // Gentle entrance & clean fade-out right before Page 2
+      const swarmAlpha =
+        S.smoothstep(60, 320, localMs) *
+        (1 - S.smoothstep(dur - 480, dur - 80, localMs));
+      if (swarmAlpha <= 0.01) return;
+
+      const tSec = localMs / 1000;
+      ctx.save();
+      ctx.globalAlpha = swarmAlpha;
+
+      // Expanding crystal ripples at each newly crystallized row
+      for (const r of this.rowEls) {
+        const age = (localMs - r.appearMs) / 1000;
+        if (age > 0 && age < 0.65) {
+          const pos = this._rowTargetPos(r, scrollY);
+          const u = age / 0.65;
+          const rad = 8 + S.easeOutCubic(u) * 44;
+          ctx.save();
+          ctx.globalAlpha = swarmAlpha * (1 - u) * 0.48;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.96)";
+          ctx.lineWidth = 2.0 * (1 - u * 0.5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, rad * 0.72, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(200, 85, 53, 0.28)";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Draw crystal glass swarm cursors from siweimidu/liquid-glass-swarm-cursors atlas
+      const atlas = this.atlas;
+      const activePos = activeRow ? this._rowTargetPos(activeRow, scrollY) : null;
+
+      for (const ag of this.swarmAgents) {
+        let x, y, shape = ag.shape, pressed = false;
+        if (ag.id === 0 && activePos) {
+          // Lead typing cursor tracks the active row title edge smoothly
+          x = activePos.x + 42 + activeTypedFrac * Math.min(540, activeRow.fullTitle.length * 20);
+          y = activePos.y;
+          shape = "ibeam";
+          pressed = Math.sin(localMs * 0.045) > 0.35;
+        } else if (ag.id === 1 && activePos) {
+          // Companion pointer frames the active row card
+          x = activePos.x - 10 + Math.sin(tSec * 2.4) * 14;
+          y = activePos.y + 8 + Math.cos(tSec * 2.1) * 10;
+          shape = "arrow";
+          pressed = activeTypedFrac < 0.22;
         } else {
-          const pNext = S.evalPath2D(ag.pts, Math.min(1, u + 0.03));
-          const tilt = S.clamp((pNext.x - p.x) * 0.35, -14, 14);
-          html += this._arrowSvg(p.x, p.y, tilt, 1.18, op, sheenWave);
+          // Ambient crystal swarm gliding gracefully across Page 1
+          const a = tSec * ag.speed + ag.phase;
+          x = ag.orbitX + Math.cos(a) * ag.ampX + Math.sin(a * 0.63) * 42;
+          y = ag.orbitY + Math.sin(a * 1.15) * ag.ampY;
+          x = S.clamp(x, 60, 1840);
+          y = S.clamp(y, 70, 880);
+          pressed = Math.sin(a * 2.7) > 0.86;
+        }
+
+        if (atlas) {
+          const sprite = atlas.get(shape, "light", pressed);
+          const drawSz = (atlas.size + atlas.pad * 2) * 1.12;
+          const off = atlas.pad * 1.12;
+          ctx.drawImage(sprite, x - off, y - off, drawSz, drawSz);
+        } else {
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.beginPath();
+          ctx.arc(x, y, 7, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
-      this.cursorsG.innerHTML = html;
+      ctx.restore();
     }
   }
 

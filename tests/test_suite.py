@@ -1,4 +1,4 @@
-"""Automated verification suite for Feimao AI Daily Studio."""
+"""Automated verification suite for AI Daily Studio."""
 from __future__ import annotations
 
 import json
@@ -12,15 +12,15 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from feimao_daily.config import load_config, load_search_keys
-from feimao_daily.contracts import validate_episode
-from feimao_daily.collect.dedup_rank import classify_category, dedup_and_rank, pick_mood
-from feimao_daily.collect.leaderboard import fetch_intelligence_index
-from feimao_daily.collect.rss_collector import load_feed_list
-from feimao_daily.render.build_deck import build_standalone_deck
-from feimao_daily.publish.bili_pub import _split_comment_chunks, publish_episode
-from feimao_daily.script.lint import lint_episode, normalize_spoken_text
-from feimao_daily.search.multi_search import configured_providers
+from ai_daily_studio.config import load_config, load_search_keys
+from ai_daily_studio.contracts import validate_episode
+from ai_daily_studio.collect.dedup_rank import classify_category, dedup_and_rank, pick_mood
+from ai_daily_studio.collect.leaderboard import fetch_intelligence_index
+from ai_daily_studio.collect.rss_collector import load_feed_list
+from ai_daily_studio.render.build_deck import build_standalone_deck
+from ai_daily_studio.publish.bili_pub import _split_comment_chunks, publish_episode
+from ai_daily_studio.script.lint import lint_episode, normalize_spoken_text
+from ai_daily_studio.search.multi_search import configured_providers
 
 
 def test_config_and_feeds():
@@ -55,12 +55,15 @@ def test_audio_kit_wavs_valid():
 def test_mascot_kit_presets_and_sprites():
     presets = json.loads((ROOT / "mascot_kit" / "presets.json").read_text(encoding="utf-8"))
     fsize = presets["frame_size"]
-    assert fsize == 200
-    assert len(presets["moods"]) >= 40
-    assert len(presets["festivals"]) >= 15
-    for stat in ("new_year", "spring_festival", "qingming", "labor_day", "dragon_boat", "mid_autumn", "national_day"):
-        assert stat in presets["festivals"], f"Missing statutory holiday {stat}"
-    assert (ROOT / "motion_kit" / "core" / "liquid-glass-filter.js").exists(), "Missing AndroidLiquidGlass SDF filter"
+    assert fsize == 180
+    assert len(presets["moods"]) >= 64
+    assert len(presets["festivals"]) >= 20
+    for stat in ("new_year", "spring_festival", "qingming", "labor_day", "dragon_boat", "mid_autumn", "national_day", "winter_solstice"):
+        assert stat in presets["festivals"], f"Missing holiday {stat}"
+    for req_mood in ("blessing_lantern", "bloom_blessing", "sad_rub_eyes", "eat_mooncake", "eat_dumpling"):
+        assert req_mood in presets["moods"], f"Missing required mood {req_mood}"
+    assert (ROOT / "motion_kit" / "core" / "liquid-glass-optics.js").exists(), "Missing liquid-glass-optics.js"
+    assert (ROOT / "rust_accel" / "Cargo.toml").exists(), "Missing Rust accelerator crate"
     for m, spec in presets["moods"].items():
         sp = ROOT / "mascot_kit" / spec["sprite"]
         assert sp.exists(), f"Missing mood sprite {sp}"

@@ -1,7 +1,7 @@
 services:
-  feimao-daily:
+  aidaily-daily:
     build: .
-    container_name: feimao-ai-daily
+    container_name: aidaily-ai-daily
     environment:
       - CHROME_PATH=/usr/bin/chromium
       - LLM_BASE_URL=${LLM_BASE_URL:-}

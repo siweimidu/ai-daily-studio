@@ -1,0 +1,16 @@
+{
+  "preset_id": "daily_standard",
+  "name": "标准 AI 日报（5-8条·极速出片）",
+  "target_minutes_manual": 8,
+  "target_minutes_cloud": 12,
+  "render": { "fps": 30, "workers": 6, "jpeg_quality": 92 },
+  "episode_defaults": {
+    "channelTitle": "AI 日报",
+    "festival": "auto",
+    "introCues": [
+      { "text": "各位观众早上好，欢迎收看今天的 AI 日报", "spokenText": "各位观众早上好，欢迎收看今天的 AI 日报", "mood": "wave_hi" },
+      { "text": "本期精选核心行业进展，接下来逐条为您拆解", "spokenText": "本期精选核心行业进展，接下来逐条为您拆解", "mood": "talk_nod" }
+    ]
+  },
+  "layouts_cycle": ["4x2", "2x1", "2x2", "wide_table", "3x2"]
+}

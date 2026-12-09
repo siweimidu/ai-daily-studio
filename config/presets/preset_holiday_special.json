@@ -1,0 +1,20 @@
+{
+  "preset_id": "holiday_special",
+  "name": "节假日特辑（自动匹配吃月饼/吃饺子/舞狮等限定动作）",
+  "target_minutes_manual": 8,
+  "target_minutes_cloud": 12,
+  "render": { "fps": 30, "workers": 6, "jpeg_quality": 92 },
+  "episode_defaults": {
+    "channelTitle": "AI 日报 · 节日特辑",
+    "festival": "auto",
+    "introMood": "blessing_lantern",
+    "outroMood": "bloom_blessing"
+  },
+  "supported_holidays": [
+    "new_year", "spring_festival", "qingming", "labor_day", "dragon_boat",
+    "mid_autumn", "national_day", "winter_solstice", "lantern_festival",
+    "little_new_year", "laba", "chongyang", "qixi", "valentine",
+    "coder_1024", "halloween", "christmas", "spring_outing",
+    "summer_solstice", "autumn_feast"
+  ]
+}
