@@ -54,10 +54,10 @@
         `<span style="padding:4px 12px;border-radius:999px;background:#EAE2D3;border:1px solid #D5CBB9;font-size:14px;font-weight:700;color:#58504A;">${this._esc(dateStr)} 实时采集</span>`;
       this.wrap.appendChild(this.headEl);
 
-      // 2. Top-10 Leaderboard Card (#FAF8F3 matching 1:1 Bento aesthetic, left-shifted slightly to give mascot room)
+      // 2. Top-10 Leaderboard Card strictly centered horizontally on canvas!
       this.card = document.createElement("div");
       this.card.style.cssText =
-        "width:1460px;align-self:flex-start;margin-left:20px;border-radius:22px;padding:18px 30px;" +
+        "width:1480px;align-self:center;margin:0 auto;border-radius:22px;padding:18px 32px;" +
         "background:var(--ad-card-bg);border:1px solid rgba(255,255,255,0.88);" +
         "box-shadow:0 6px 24px rgba(48,38,28,0.065);display:flex;flex-direction:column;gap:9px;";
 

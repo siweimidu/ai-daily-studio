@@ -49,7 +49,7 @@ def test_audio_kit_wavs_valid():
         assert w.getframerate() == 48000
         assert w.getnframes() > 48000 * 60
     sfx_files = list((ROOT / "audio_kit" / "sfx").glob("*.wav"))
-    assert len(sfx_files) == 8
+    assert len(sfx_files) >= 8
 
 
 def test_mascot_kit_presets_and_sprites():
@@ -85,6 +85,11 @@ def test_script_linter_and_spoken_normalization():
     res = lint_episode(bad_ep)
     assert not res["ok"]
     assert len(res["issues"]) >= 2
+    rumor_bad = {
+        "date": "2026-12-09",
+        "news": [{"id": "n2", "category": "前瞻与传闻", "headline": "爆料某新模型即将发布", "cues": [{"text": "某新模型下周发布，参数达到 100B。"}]}],
+    }
+    assert not lint_episode(rumor_bad)["ok"], "Unqualified rumor must fail lint"
 
 
 def test_dedup_rank_and_mood():

@@ -1,7 +1,7 @@
 /* ============================================================================
- * Page 1: Editorial Overview Directory + Liquid Glass Swarm Cursors (Page 1 Only)
- * Fuses Masthead (AI 日报 · AI DAILY — YYYY.MM.DD) + 2-Column Numbered Strip List
- * with siweimidu/liquid-glass-swarm-cursors optical crystal refraction & ripples.
+ * Page 1: Adaptive Editorial Overview Directory + Liquid Glass Swarm Cursors
+ * Dynamically scales 1-col (<=6 items) / 2-col (7-14 items) / 3-col (15+ items)
+ * with automatic overflow scroll and pure crystal-arrow swarm choreography.
  * ============================================================================ */
 
 .lg-intro-layer {
@@ -10,11 +10,10 @@
   pointer-events: none;
   z-index: 15;
   overflow: hidden;
-  /* Subtle warm architectural drafting grid matching editorial cover sheet */
-  background-color: rgba(242, 239, 231, 0.72);
+  background-color: rgba(242, 239, 231, 0.78);
   background-image:
-    linear-gradient(to right, rgba(20, 20, 19, 0.042) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 19, 0.042) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -22,7 +21,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 40px 72px 118px 72px;
+  padding: 40px 72px 124px 72px;
   display: flex;
   flex-direction: column;
   z-index: 2;
@@ -31,7 +30,7 @@
 /* ── Top Masthead (1:1 Editorial Masthead Header) ── */
 .lg-masthead {
   flex-shrink: 0;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .lg-eyebrow-row {
@@ -89,7 +88,7 @@
   margin: 8px 0 14px 0;
 }
 
-/* ── 2-Column Numbered Directory Viewport (auto-scrolls smoothly on overflow) ── */
+/* ── Adaptive 1/2/3-Column Directory Viewport (auto-scrolls on overflow) ── */
 .lg-toc-viewport {
   position: relative;
   flex: 1 1 auto;
@@ -100,50 +99,77 @@
 
 .lg-toc-track {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 32px;
   align-items: start;
   will-change: transform;
 }
 
+/* 1-col mode (1..6 items): bold centered large cards */
+.lg-toc-track.cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1380px;
+  margin: 10px auto 0 auto;
+}
+.lg-toc-track.cols-1 .lg-toc-col { gap: 16px; }
+.lg-toc-track.cols-1 .lg-toc-row { height: 84px; padding: 0 28px 0 22px; border-left-width: 4.5px; }
+.lg-toc-track.cols-1 .lg-toc-num { font-size: 23px; width: 38px; }
+.lg-toc-track.cols-1 .lg-toc-title { font-size: 29px; }
+.lg-toc-track.cols-1 .lg-toc-time { font-size: 20px; }
+
+/* 2-col mode (7..14 items): classic balanced 2-column magazine directory */
+.lg-toc-track.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+.lg-toc-track.cols-2 .lg-toc-col { gap: 11px; }
+.lg-toc-track.cols-2 .lg-toc-row { height: 68px; padding: 0 20px 0 16px; border-left-width: 3.5px; }
+.lg-toc-track.cols-2 .lg-toc-num { font-size: 19px; width: 32px; }
+.lg-toc-track.cols-2 .lg-toc-title { font-size: 22.5px; }
+.lg-toc-track.cols-2 .lg-toc-time { font-size: 17px; }
+
+/* 3-col mode (15+ items): high-capacity 3-column directory + overflow auto-scroll */
+.lg-toc-track.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 22px;
+}
+.lg-toc-track.cols-3 .lg-toc-col { gap: 9px; }
+.lg-toc-track.cols-3 .lg-toc-row { height: 56px; padding: 0 14px 0 12px; gap: 10px; border-left-width: 3px; }
+.lg-toc-track.cols-3 .lg-toc-num { font-size: 16px; width: 26px; }
+.lg-toc-track.cols-3 .lg-toc-title { font-size: 18px; }
+.lg-toc-track.cols-3 .lg-toc-time { font-size: 14px; }
+
 .lg-toc-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   min-width: 0;
 }
 
 .lg-toc-row {
   position: relative;
-  height: 60px;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 20px 0 16px;
-  background: rgba(252, 250, 246, 0.92);
+  background: rgba(252, 250, 246, 0.94);
   border: 1px solid rgba(20, 20, 19, 0.065);
   border-left: 3.5px solid #C85535;
-  border-radius: 3px;
-  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.03);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.035);
   will-change: transform, opacity;
 }
 
 .lg-toc-row.is-glass-active {
-  background: rgba(255, 255, 255, 0.80);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: url(#swarm-lg-wide) blur(1.4px) saturate(1.24);
   -webkit-backdrop-filter: url(#swarm-lg-wide) blur(1.4px) saturate(1.24);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
     0 8px 22px rgba(20, 20, 19, 0.08),
-    0 0 0 1.2px rgba(255, 255, 255, 0.88);
+    0 0 0 1.2px rgba(255, 255, 255, 0.90);
 }
 
 .lg-toc-num {
   font-family: var(--ad-font-mono);
-  font-size: 19px;
   font-weight: 600;
   color: #C85535;
-  width: 30px;
   flex-shrink: 0;
   letter-spacing: 0.02em;
 }
@@ -152,7 +178,6 @@
   flex: 1 1 auto;
   min-width: 0;
   font-family: var(--ad-font-sans);
-  font-size: 22px;
   font-weight: 700;
   color: #141413;
   white-space: nowrap;
@@ -162,14 +187,13 @@
 
 .lg-toc-time {
   font-family: var(--ad-font-mono);
-  font-size: 17px;
   font-weight: 500;
   color: #7D766D;
   flex-shrink: 0;
   letter-spacing: 0.03em;
 }
 
-/* ── Liquid Glass Swarm Cursors Canvas Overlay (strictly Page 1 only) ── */
+/* Pure Liquid Glass Arrow Swarm Canvas (strictly Page 1 only, behind mascotLayer z=42!) */
 .lg-swarm-canvas {
   position: absolute;
   inset: 0;
@@ -177,23 +201,4 @@
   height: 1024px;
   pointer-events: none;
   z-index: 20;
-}
-
-/* Floating optical glass selection pill near active typing target */
-.lg-glass-pill {
-  position: absolute;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.56);
-  backdrop-filter: url(#swarm-lg-pill) blur(2px) saturate(1.25);
-  -webkit-backdrop-filter: url(#swarm-lg-pill) blur(2px) saturate(1.25);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6px 18px rgba(20, 20, 19, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  font-family: var(--ad-font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: #2B2623;
-  pointer-events: none;
-  z-index: 18;
-  opacity: 0;
 }

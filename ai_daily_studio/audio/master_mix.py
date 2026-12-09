@@ -102,12 +102,15 @@ def _build_sfx_events(tl: dict[str, Any], sfx_dir: Path) -> list[tuple[int, floa
         st_s = seg["startMs"] / 1000.0
         dur_s = max(1.0, (seg["endMs"] - seg["startMs"]) / 1000.0)
         if seg["type"] == "intro":
-            # Page-1 ONLY subtle typing SFX bursts (zero extra music!)
-            key_end = min(dur_s - 0.8, 3.6)
-            t = 0.32
+            # Page-1 ONLY crisp mechanical keyboard typing SFX (stops cleanly when arrows gather behind Claude, zero extra music!)
+            key_end = min(dur_s - 1.2, 3.8)
+            t = 0.26
+            idx_k = 0
             while t < key_end:
-                _add("keystroke_soft", st_s + t, 0.16)
-                t += 0.14
+                gain_k = 0.56 if (idx_k % 3 != 2) else 0.44
+                _add("keystroke_soft", st_s + t, gain_k)
+                t += 0.095 if (idx_k % 4 != 3) else 0.145
+                idx_k += 1
         elif seg["type"] == "news":
             _add("page_slide", st_s, 0.24)
             for p in seg.get("popups") or []:
