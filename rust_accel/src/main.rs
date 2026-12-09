@@ -11,6 +11,8 @@
 //!   bench
 //!     Reports native hardware concurrency & 48kHz stereo mixing throughput.
 
+mod studio_server;
+
 use std::collections::HashMap;
 use std::env;
 use std::fs::File;
@@ -290,6 +292,25 @@ fn main() {
         println!("{{\"ok\":true,\"cores\":{},\"bench_120s_stereo_ms\":{:.2}}}", cores, ms);
         return;
     }
-    eprintln!("Usage: daily-accel <mix-audio plan.tsv out.wav | bench>");
+    if args.len() >= 2 && args[1] == "serve" {
+        let mut host = "127.0.0.1".to_string();
+        let mut port: u16 = 18765;
+        let mut root_opt: Option<String> = None;
+        let mut i = 2;
+        while i < args.len() {
+            match args[i].as_str() {
+                "--host" if i + 1 < args.len() => { host = args[i + 1].clone(); i += 2; }
+                "--port" if i + 1 < args.len() => { port = args[i + 1].parse().unwrap_or(18765); i += 2; }
+                "--root" if i + 1 < args.len() => { root_opt = Some(args[i + 1].clone()); i += 2; }
+                _ => { i += 1; }
+            }
+        }
+        if let Err(e) = studio_server::run_serve(&host, port, root_opt) {
+            eprintln!("error: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
+    eprintln!("Usage: daily-accel <mix-audio plan.tsv out.wav | bench | serve [--host 127.0.0.1] [--port 18765] [--root path]>");
     std::process::exit(2);
 }
