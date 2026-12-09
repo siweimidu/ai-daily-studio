@@ -37,7 +37,7 @@
       stage.classList.add("ad-stage");
 
       // Faint dashed geometric arcs background matching 1:1 AI Daily Studio ref_bento_4x2.png
-      const bgSvg = BG_STYLES[this.ep.bgStyle] || BG_STYLES.mobius_silk;
+      const bgSvg = BG_STYLES[this.ep.bgStyle] || BG_STYLES.topo_contours;
       stage.insertAdjacentHTML("beforeend", bgSvg);
 
       // Scene containers

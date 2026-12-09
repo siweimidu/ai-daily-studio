@@ -34,7 +34,7 @@
   - `7–14 条`（常规 12 条）：自动排为 **2 列均衡目录**；
   - `15+ 条`：自动排为 **3 列目录**，高度溢出时自动平滑滚动到最底部。
   - 第一页采用 [`siweimidu/liquid-glass-swarm-cursors`](https://github.com/siweimidu/liquid-glass-swarm-cursors) **纯液态玻璃箭头鼠标**，精准停靠在文字卡片上随打字推进，全页文字生成完毕后所有鼠标聚集飞到右下角 Claude 大小姐背后消失；仅配清脆打字音效，不混入额外音乐。
-- **背景预设 (`episode.bgStyle`)**：支持 4 套可选高质感背景：`mobius_silk`（极简莫比乌斯丝带）、`swiss_editorial`（瑞士网格+裁切十字）、`topo_contours`（建筑等高线波纹）、`orbital_arcs`（精密星轨罗盘）。
+- **背景预设 (`episode.bgStyle`)**：默认为 **`topo_contours`（方案 C · 建筑等高线波纹，角落流动、中央纯净留白）**；同时内置 `mobius_silk`（极简莫比乌斯丝带）、`swiss_editorial`（瑞士网格+裁切十字）、`orbital_arcs`（精密星轨罗盘）一键切换。
 - **Bento 信息卡密度**：每条新闻 2–8 张卡片，每张 `body` 控制在 **45–75 个中文字符（3–4 行饱满信息）**；布局支持 `4x2` / `3x2` / `2x2` / `2x1` / `wide_table` / `checklist` 等 11 种。
 - **95 套零晃动 Claude 大小姐预设（75 情绪 + 20 节假日）**：
   - 经典 `v4.0` 贴图动作：`sip_coffee`（喝咖啡）、`read_book`（捧书看书）、`stomp_angry`（气鼓鼓跺脚）、`thumbs_up`（开心点赞）、`thumbs_approved`（完美通过赞）、`smug_proud`（沾沾自喜）、`spill_tea_shock`（惊吓洒咖啡）、`panic_doomed`（慌张飞书）、`sob_cry`（委屈哭泣）、`chin_think`（托腮思考）；

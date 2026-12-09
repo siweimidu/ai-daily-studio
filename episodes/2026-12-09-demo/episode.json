@@ -4,6 +4,7 @@
   "todayLabel": "今日要闻 · AI 资讯",
   "tomorrowLabel": "模型榜 · 智能指数",
   "channelTitle": "AI 日报",
+  "bgStyle": "topo_contours",
   "watermark": "",
   "festival": null,
   "liquidGlassIntensity": 1.0,
