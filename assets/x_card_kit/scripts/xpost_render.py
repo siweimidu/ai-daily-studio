@@ -19,7 +19,7 @@ def node_exe():
     p = os.environ.get("DSH_NODE") or os.environ.get("NODE_EXE")
     if p and os.path.exists(p):
         return p
-    cand = r"C:\Users\35238\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+    cand = r"%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
     if os.path.exists(cand):
         return cand
     return "node"

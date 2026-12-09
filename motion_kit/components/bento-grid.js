@@ -132,7 +132,7 @@
 
       this.headTitleEl = document.createElement("h1");
       this.headTitleEl.style.cssText =
-        "font-size:52px;font-weight:800;color:var(--ad-terracotta);letter-spacing:0.01em;line-height:1.15;text-align:center;max-width:1620px;";
+        "font-family:var(--ad-font-serif);font-size:52px;font-weight:700;color:var(--ad-terracotta);letter-spacing:-0.01em;line-height:1.15;text-align:center;max-width:1620px;";
       this.headTitleEl.textContent = this.item.headline || "";
 
       if (brandSvg) head.appendChild(this.brandLogoEl);

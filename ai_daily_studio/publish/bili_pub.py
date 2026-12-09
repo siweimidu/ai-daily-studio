@@ -137,7 +137,8 @@ def publish_episode(ep_dir: Path, public: bool = False, dry_run: bool = True,
         raise ValueError("Description timeline must start with 00:00")
     desc = "\n".join(desc_lines) + "\n\n注：本期由 AI 工作流辅助整理与合成。"
 
-    raw_title = ((ep.get("titles") or [{}])[0]).get("text") or ep.get("dateBadge") or "AI 日报"
+    first_title = (ep.get("titles") or [{}])[0]
+    raw_title = (first_title.get("text") if isinstance(first_title, dict) else str(first_title)) or ep.get("dateBadge") or "AI 日报"
     title = _finalize_title(raw_title, str(ep.get("date") or "2026-12-09"))
     tags = ",".join(cfg.get("publish.tags") or ["AI", "大模型", "人工智能", "AI日报"])
     biliup_bin = find_biliup(r)

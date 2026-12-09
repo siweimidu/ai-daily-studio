@@ -17,6 +17,7 @@ from ai_daily_studio.contracts import validate_episode
 from ai_daily_studio.collect.dedup_rank import classify_category, dedup_and_rank, pick_mood
 from ai_daily_studio.collect.leaderboard import fetch_intelligence_index
 from ai_daily_studio.collect.rss_collector import load_feed_list
+from ai_daily_studio.media.image_scorer import is_tweet_fresh, is_tweet_relevant
 from ai_daily_studio.render.build_deck import build_standalone_deck
 from ai_daily_studio.publish.bili_pub import _split_comment_chunks, publish_episode
 from ai_daily_studio.script.lint import lint_episode, normalize_spoken_text
@@ -100,15 +101,45 @@ def test_dedup_rank_and_mood():
     assert pick_mood("API 宣布大幅涨价收费", root=ROOT) == "sad_broke"
     ranked = dedup_and_rank(
         [
-            {"title": "OpenAI 发布 Codex Cloud 新版", "url": "https://a.com/1", "source": "A", "images": []},
-            {"title": "OpenAI 发布 Codex Cloud 新版本上线", "url": "https://b.com/1", "source": "B", "images": ["https://b.com/i.png"]},
+            {"title": "OpenAI 发布 Codex Cloud 2.0 新版，延迟降低 40%", "url": "https://openai.com/1", "source": "ainewslog", "publishedAt": "2026-12-10T08:00:00+08:00", "images": []},
+            {"title": "OpenAI 发布 Codex Cloud 2.0 新版本上线，延迟降低 40%", "url": "https://github.com/openai/codex", "source": "juya", "publishedAt": "2026-12-10T09:00:00+08:00", "images": ["https://b.com/i.png"]},
+            {"title": "半年前的旧新闻：Seedance 2.0 API 开放排队测试", "url": "https://x.com/vista8/status/1", "source": "RSS", "publishedAt": "2026-04-17T05:27:07+00:00", "images": []},
         ],
         top_n=5,
         seen_days=0,
         root=ROOT,
+        target_date="2026-12-10",
+        max_age_hours=48.0,
+        min_confidence=55.0,
     )
-    assert len(ranked) == 1
+    assert len(ranked) == 1, f"Stale news must be rejected; got {len(ranked)}"
     assert len(ranked[0]["sources"]) == 2
+    assert ranked[0]["confidence"] >= 75.0
+    assert ranked[0]["verifiedDate"] == "2026-12-10"
+
+
+def test_tweet_freshness_and_relevance_gates():
+    stale_tw = {
+        "url": "https://x.com/vista8/status/2045011149473931292",
+        "author": "向阳乔木",
+        "handle": "vista8",
+        "text": "终于！火山引擎开放 Seedance 2.0 API",
+        "created_at": "Fri Apr 17 05:27:07 +0000 2026",
+    }
+    ok_stale, reason = is_tweet_fresh(stale_tw, target_date="2026-12-10", max_age_days=3)
+    assert not ok_stale and "stale_" in reason, f"Expected stale rejection, got {(ok_stale, reason)}"
+
+    fresh_tw = {
+        "url": "https://x.com/github/status/2130398686069035060",
+        "author": "GitHub",
+        "handle": "github",
+        "text": "Copilot Fusion Max ranks 1 on Terminal-Bench-Science 0.1 leaderboard with 78.1%",
+        "created_at": "Wed Dec 09 14:20:00 +0000 2026",
+    }
+    ok_fresh, vdate = is_tweet_fresh(fresh_tw, target_date="2026-12-10", max_age_days=3)
+    assert ok_fresh and vdate == "2026-12-09", f"Expected fresh accept, got {(ok_fresh, vdate)}"
+    assert is_tweet_relevant({"brand": "GitHub", "title": "GitHub Copilot Fusion Max 登顶榜首"}, fresh_tw)
+    assert not is_tweet_relevant({"brand": "Databricks", "title": "Databricks Agent Bricks Sandbox"}, fresh_tw)
 
 
 def test_comment_chunk_splitting():

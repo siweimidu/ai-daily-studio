@@ -9,12 +9,12 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $py = $env:DSH_PYTHON
 if (-not $py -or -not (Test-Path $py)) {
-  $cand = "C:\Users\35238\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
+  $cand = "%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
   if (Test-Path $cand) { $py = $cand } else { $py = "python" }
 }
 $node = $env:DSH_NODE
 if (-not $node -or -not (Test-Path $node)) {
-  $cand = "C:\Users\35238\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+  $cand = "%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
   if (Test-Path $cand) { $node = $cand } else { $node = "node" }
 }
 $env:DSH_NODE = $node

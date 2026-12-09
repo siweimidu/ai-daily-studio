@@ -6,13 +6,17 @@ and invokes assets/x_card_kit to render crisp pure-Chinese X cards when applicab
 """
 from __future__ import annotations
 
+import email.utils
 import json
 import re
 import subprocess
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
+TZ_CN = timezone(timedelta(hours=8))
 
 import cv2
 import numpy as np
@@ -128,12 +132,85 @@ def _extract_og_image_and_desc(page_url: str) -> tuple[str | None, str]:
         return None, ""
 
 
-def enrich_item_media(item: dict[str, Any], media_dir: Path, idx: int,
-                      enable_search: bool = True, root: Path | None = None) -> dict[str, Any]:
-    """Select best local image or find official X post / OG article media via configured Search APIs."""
+def _parse_tweet_dt(created_at: str) -> datetime | None:
+    s = str(created_at or "").strip()
+    if not s:
+        return None
+    try:
+        dt = email.utils.parsedate_to_datetime(s)
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    for fmt in ("%a %b %d %H:%M:%S %z %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(s, fmt)
+            return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def is_tweet_fresh(
+    tweet: dict[str, Any],
+    target_date: str | None = None,
+    max_age_days: int = 3,
+) -> tuple[bool, str]:
+    """Hard freshness gate for X posts: reject tweets older than max_age_days from target_date."""
+    tw_dt = _parse_tweet_dt(str(tweet.get("created_at") or ""))
+    if tw_dt is None:
+        return False, "missing_or_unparseable_date"
+    if target_date:
+        try:
+            ref_dt = datetime.strptime(target_date[:10], "%Y-%m-%d").replace(
+                hour=23, minute=59, second=59, tzinfo=TZ_CN
+            ).astimezone(timezone.utc)
+        except Exception:
+            ref_dt = datetime.now(timezone.utc)
+    else:
+        ref_dt = datetime.now(timezone.utc)
+    age_days = (ref_dt - tw_dt).total_seconds() / 86400.0
+    if age_days > float(max_age_days):
+        return False, f"stale_{age_days:.1f}d_old({tw_dt.strftime('%Y-%m-%d')})"
+    if age_days < -1.5:
+        return False, f"future_date({tw_dt.strftime('%Y-%m-%d')})"
+    return True, tw_dt.astimezone(TZ_CN).strftime("%Y-%m-%d")
+
+
+def is_tweet_relevant(item: dict[str, Any], tweet: dict[str, Any]) -> bool:
+    """Verify entity/keyword overlap between the news item and candidate tweet."""
+    stop = {"the", "and", "for", "with", "new", "from", "that", "this", "api", "model", "ai", "llm"}
+    title = str(item.get("title") or "")
+    brand = str(item.get("brand") or "")
+    hay = f"{tweet.get('author') or ''} {tweet.get('handle') or ''} {tweet.get('text') or ''}".lower()
+    en_tokens = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9\-\.]{2,}", f"{brand} {title}") if w.lower() not in stop]
+    zh_tokens = re.findall(r"[\u4e00-\u9fff]{2,4}", f"{brand} {title}")
+    en_hits = sum(1 for tok in dict.fromkeys(en_tokens) if tok in hay)
+    zh_hits = sum(1 for tok in dict.fromkeys(zh_tokens) if tok in hay)
+    if en_hits >= 1 or zh_hits >= 2:
+        return True
+    if brand and len(brand) >= 2 and brand.lower() in hay:
+        return True
+    return False
+
+
+def enrich_item_media(
+    item: dict[str, Any],
+    media_dir: Path,
+    idx: int,
+    enable_search: bool = True,
+    root: Path | None = None,
+    target_date: str | None = None,
+    max_tweet_age_days: int = 3,
+) -> dict[str, Any]:
+    """Select best local image or find FRESH, RELEVANT official X post / OG article media."""
     r = Path(root or ROOT)
     media_dir.mkdir(parents=True, exist_ok=True)
     candidates: list[dict[str, Any]] = []
+    rejected_tweets: list[str] = []
 
     def _try_url(img_url: str, tag: str) -> None:
         ext = ".png" if ".png" in img_url.lower() else ".jpg"
@@ -142,6 +219,19 @@ def enrich_item_media(item: dict[str, Any], media_dir: Path, idx: int,
             sc = score_image_file(dst)
             if sc.get("ok"):
                 candidates.append({"path": str(dst), "url": img_url, **sc})
+
+    def _accept_tweet(tw: dict[str, Any] | None) -> dict[str, Any] | None:
+        if not tw:
+            return None
+        fresh, info = is_tweet_fresh(tw, target_date=target_date, max_age_days=max_tweet_age_days)
+        if not fresh:
+            rejected_tweets.append(f"{tw.get('url')}: {info}")
+            return None
+        if not is_tweet_relevant(item, tw):
+            rejected_tweets.append(f"{tw.get('url')}: entity_mismatch")
+            return None
+        tw["verified_date"] = info
+        return tw
 
     for j, img_url in enumerate((item.get("images") or [])[:4]):
         _try_url(img_url, f"cand_{j}")
@@ -152,14 +242,22 @@ def enrich_item_media(item: dict[str, Any], media_dir: Path, idx: int,
         all_u = [item.get("url") or ""] + list(item.get("all_urls") or [])
         for u in all_u:
             if "x.com/" in u or "twitter.com/" in u:
-                tweet_data = fetch_tweet_fxtwitter(u)
-                if tweet_data:
+                tw = _accept_tweet(fetch_tweet_fxtwitter(u))
+                if tw:
+                    tweet_data = tw
                     break
         if not tweet_data:
-            q_x = f"site:x.com {item.get('brand', '')} {item.get('title', '')[:45]}"
-            sr_x = multi_search(q_x, max_results=4, root=r)
+            after_clause = ""
+            if target_date:
+                try:
+                    d_after = datetime.strptime(target_date[:10], "%Y-%m-%d") - timedelta(days=max_tweet_age_days)
+                    after_clause = f" after:{d_after.strftime('%Y-%m-%d')}"
+                except Exception:
+                    pass
+            q_x = f"site:x.com {item.get('brand', '')} {item.get('title', '')[:45]}{after_clause}"
+            sr_x = multi_search(q_x, max_results=5, root=r)
             for row in sr_x.get("results") or []:
-                tw = fetch_tweet_fxtwitter(row.get("url") or "")
+                tw = _accept_tweet(fetch_tweet_fxtwitter(row.get("url") or ""))
                 if tw:
                     tweet_data = tw
                     break
@@ -188,5 +286,6 @@ def enrich_item_media(item: dict[str, Any], media_dir: Path, idx: int,
         "best_image": best_img,
         "tweet": tweet_data,
         "web_hit": web_hit,
+        "rejected_tweets": rejected_tweets,
         "verdict": "match" if (best_img or tweet_data or web_hit) else "text_card_fallback",
     }

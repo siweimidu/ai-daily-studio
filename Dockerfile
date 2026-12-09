@@ -20,5 +20,5 @@ RUN mkdir -p tools/biliup && \
     if [ -s /tmp/biliup.tar.xz ]; then tar -xf /tmp/biliup.tar.xz -C /tmp && find /tmp -name "biliup" -type f -exec cp {} tools/biliup/biliup \; && chmod +x tools/biliup/biliup; fi && \
     rm -f /tmp/biliup.tar.xz
 
-ENTRYPOINT ["python", "-m", "feimao_daily"]
+ENTRYPOINT ["python", "-m", "ai_daily_daily"]
 CMD ["run", "--publish", "dry-run"]

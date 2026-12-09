@@ -42,8 +42,14 @@ def write_deliverables_and_review(ep_dir: Path) -> dict[str, Any]:
     titles = ep.get("titles") or []
     md_parts = [f"# {ep.get('dateBadge', 'AI 日报')} 交付清单\n", "## 1. 时间轴清单\n```text\n" + "\n".join(tl_lines) + "\n```\n"]
     md_parts.append("## 2. 六版备选标题\n")
-    for t in titles:
-        md_parts.append(f"### {t.get('label', t.get('kind', '标题'))}\n```text\n{t.get('text', '')}\n```\n")
+    for idx_t, t in enumerate(titles, 1):
+        if isinstance(t, dict):
+            label = t.get("label", t.get("kind", f"标题 {idx_t}"))
+            text = t.get("text", "")
+        else:
+            label = f"标题 {idx_t}"
+            text = str(t)
+        md_parts.append(f"### {label}\n```text\n{text}\n```\n")
     md_parts.append(
         "## 3. 合规与素材署名\n"
         "- 本期资讯整理、双轨口播及部分合成语音由 AI 工作流辅助生成，具体数据以各原始链接为准。\n"

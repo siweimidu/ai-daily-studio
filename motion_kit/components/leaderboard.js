@@ -50,7 +50,7 @@
       const dateStr = this.lb.fetchedAt || this.ep.date || "";
       this.headEl.innerHTML =
         `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C85032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9m5 7V4m5 12v-6"/></svg>` +
-        `<h1 style="font-size:38px;font-weight:800;color:var(--ad-terracotta);letter-spacing:0.01em;">Artificial Analysis 模型榜 · 智能指数</h1>` +
+        `<h1 style="font-family:var(--ad-font-serif);font-size:40px;font-weight:700;color:var(--ad-terracotta);letter-spacing:0.01em;">Artificial Analysis 模型榜 · 智能指数</h1>` +
         `<span style="padding:4px 12px;border-radius:999px;background:#EAE2D3;border:1px solid #D5CBB9;font-size:14px;font-weight:700;color:#58504A;">${this._esc(dateStr)} 实时采集</span>`;
       this.wrap.appendChild(this.headEl);
 

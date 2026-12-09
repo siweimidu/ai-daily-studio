@@ -38,7 +38,14 @@ def run_collect(date_str: str, limit: int | None = None, include_bili: bool = Tr
     rss_res = collect_rss(window_hours=window_h, root=r)
     bili_res = collect_bili_pinned(window_hours=24.0, root=r) if include_bili else {"ups_checked": 0, "items": [], "errors": []}
     all_raw = list(rss_res["items"]) + list(bili_res["items"])
-    ranked = dedup_and_rank(all_raw, top_n=top_n, seen_days=int(cfg.get("collect.seen_days", 4)), root=r)
+    ranked = dedup_and_rank(
+        all_raw,
+        top_n=top_n,
+        seen_days=int(cfg.get("collect.seen_days", 4)),
+        root=r,
+        target_date=date_str,
+        max_age_hours=window_h,
+    )
 
     payload = {
         "date": date_str,
@@ -149,7 +156,10 @@ def run_full_pipeline(date_str: str, limit: int | None = None, episode_num: int 
     media_dir = ep_dir / "out" / "media"
     with ThreadPoolExecutor(max_workers=6) as pool:
         media_results = list(pool.map(
-            lambda args: enrich_item_media(args[1], media_dir, args[0] + 1, enable_search=enable_search, root=r),
+            lambda args: enrich_item_media(
+                args[1], media_dir, args[0] + 1,
+                enable_search=enable_search, root=r, target_date=date_str,
+            ),
             enumerate(items),
         ))
     write_json(ep_dir / "out" / "evidence_audit.json", media_results)

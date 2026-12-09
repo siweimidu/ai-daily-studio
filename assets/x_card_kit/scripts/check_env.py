@@ -12,7 +12,7 @@ RENDERER = os.path.join(ROOT, "scripts", "x-post2image", "x-post2image.mjs")
 
 def find_node():
     for p in (os.environ.get("DSH_NODE"), os.environ.get("NODE_EXE"),
-              r"C:\Users\35238\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe",
+              r"%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe",
               shutil.which("node")):
         if p and os.path.exists(p):
             return p
