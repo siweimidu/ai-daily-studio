@@ -29,6 +29,17 @@ def _syllable_count(text: str) -> int:
     return cn + en_words * 2
 
 
+TRAILING_PUNCT_RE = re.compile(r"[。，、；：！？.,;:!?…—～~\-·]+$")
+
+
+def sanitize_subtitle_text(text: str) -> str:
+    """Strip any trailing punctuation from display subtitles (trailing spaces allowed, never punctuation)."""
+    s = str(text or "").strip()
+    while TRAILING_PUNCT_RE.search(s):
+        s = TRAILING_PUNCT_RE.sub("", s).rstrip()
+    return s
+
+
 def normalize_spoken_text(text: str) -> str:
     """Convert percentages, decimals, versions, and common symbols into natural Mandarin TTS speech."""
     s = str(text or "").strip()
@@ -70,8 +81,12 @@ def lint_episode(ep: dict[str, Any]) -> dict[str, Any]:
 
         for c_idx, c in enumerate(cues, 1):
             t = str(c.get("text") or "").strip()
+            if TRAILING_PUNCT_RE.search(t):
+                warnings.append(f"条{idx}-句{c_idx} 结尾含标点符号（渲染字幕时将自动剔除）")
             syl = _syllable_count(t)
-            if syl > 42 or len(t) > 48:
+            if len(t) > 54:
+                issues.append(f"条{idx}-句{c_idx} 字幕超长({len(t)}字 > 54字安全上限)，请拆句避免溢出")
+            elif syl > 42 or len(t) > 48:
                 warnings.append(f"条{idx}-句{c_idx} 偏长({len(t)}字/{syl}音节)，建议压在 35 音节以内")
             if not c.get("spokenText"):
                 c["spokenText"] = normalize_spoken_text(t)

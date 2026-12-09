@@ -20,7 +20,7 @@ from ai_daily_studio.collect.rss_collector import load_feed_list
 from ai_daily_studio.media.image_scorer import is_tweet_fresh, is_tweet_relevant
 from ai_daily_studio.render.build_deck import build_standalone_deck
 from ai_daily_studio.publish.bili_pub import _split_comment_chunks, publish_episode
-from ai_daily_studio.script.lint import lint_episode, normalize_spoken_text
+from ai_daily_studio.script.lint import lint_episode, normalize_spoken_text, sanitize_subtitle_text
 from ai_daily_studio.search.multi_search import configured_providers
 
 
@@ -79,6 +79,9 @@ def test_mascot_kit_presets_and_sprites():
 def test_script_linter_and_spoken_normalization():
     assert "百分之71.8" in normalize_spoken_text("通过率 71.8%")
     assert "3.7倍" in normalize_spoken_text("达到 3.7x")
+    assert sanitize_subtitle_text("今天一口气带来 12 条动态。") == "今天一口气带来 12 条动态"
+    assert sanitize_subtitle_text("分层修图、开源发布，") == "分层修图、开源发布"
+    assert sanitize_subtitle_text("Qwen3.8 提速 3.15 倍……！") == "Qwen3.8 提速 3.15 倍"
     bad_ep = {
         "date": "2026-12-09",
         "news": [{"id": "n1", "headline": "测试", "cues": [{"text": "首先，这个模型杀疯了！"}]}],

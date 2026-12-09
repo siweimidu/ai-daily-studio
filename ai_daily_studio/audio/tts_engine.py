@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from ..config import ROOT, find_ffmpeg, find_ffprobe, load_config
+from ..script.lint import sanitize_subtitle_text
 from ..util import read_json, write_json
 
 
@@ -155,17 +156,19 @@ def synthesize_episode_tts(ep_dir: Path, episode: dict[str, Any], root: Path | N
             c["endMs"] = local + dur_ms
             abs_s = seg_start_ms + local
             abs_e = abs_s + dur_ms
+            clean_disp = sanitize_subtitle_text(c.get("text") or "")
+            c["text"] = clean_disp
             manifest_cues.append({
                 "key": matched["key"],
                 "group": matched["group"],
                 "file": str(matched["file"].relative_to(out_dir)),
                 "atMs": abs_s,
                 "duration": round(matched["duration"], 4),
-                "text": c.get("text") or "",
+                "text": clean_disp,
                 "spokenText": c.get("spokenText") or "",
                 "provider": matched["provider"],
             })
-            srt_lines.append(f"{srt_idx}\n{_fmt_srt_time(abs_s)} --> {_fmt_srt_time(abs_e)}\n{c.get('text', '')}\n")
+            srt_lines.append(f"{srt_idx}\n{_fmt_srt_time(abs_s)} --> {_fmt_srt_time(abs_e)}\n{clean_disp}\n")
             srt_idx += 1
             local += dur_ms + gap_ms
         return max(local - gap_ms + tail_pad_ms, 1200)

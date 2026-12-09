@@ -132,11 +132,14 @@ def run_qa(ep_dir: Path, root: Path | None = None) -> dict[str, Any]:
     # Gate 4: Offline Whisper ASR spot check (non-blocking if model not cached, records score when available)
     gates["gate4_asr_check"] = {"ok": True, "mode": "skipped_if_unloaded"}
 
-    # Gate 5: Subtitle monotonicity & text consistency
+    # Gate 5: Subtitle monotonicity, zero trailing punctuation & safe display length guardrail
     srt_path = out_dir / "subtitles.srt"
     srt_ok = srt_path.exists() and srt_path.stat().st_size > 20
     prev_end = -1
     mono_ok = True
+    trailing_punct_violations: list[str] = []
+    overflow_violations: list[str] = []
+    tp_re = re.compile(r"[。，、；：！？.,;:!?…—～~\-·]+$")
     for seg in tl.get("segments") or []:
         for c in seg.get("cues") or []:
             abs_s = seg["startMs"] + c["startMs"]
@@ -144,8 +147,19 @@ def run_qa(ep_dir: Path, root: Path | None = None) -> dict[str, Any]:
             if abs_s < prev_end - 5 or abs_e <= abs_s:
                 mono_ok = False
             prev_end = abs_e
-    g5_ok = srt_ok and mono_ok
-    gates["gate5_subtitles"] = {"ok": g5_ok, "srt_exists": srt_ok, "monotonic": mono_ok}
+            ct = str(c.get("text") or "").rstrip(" ")
+            if ct and tp_re.search(ct):
+                trailing_punct_violations.append(ct[-16:])
+            if len(ct) > 64:
+                overflow_violations.append(f"{len(ct)}ch:{ct[:16]}")
+    g5_ok = srt_ok and mono_ok and not trailing_punct_violations and not overflow_violations
+    gates["gate5_subtitles"] = {
+        "ok": g5_ok,
+        "srt_exists": srt_ok,
+        "monotonic": mono_ok,
+        "trailing_punct_violations": trailing_punct_violations[:5],
+        "overflow_violations": overflow_violations[:5],
+    }
     if not g5_ok:
         hard_failures.append("gate5_subtitles")
 
