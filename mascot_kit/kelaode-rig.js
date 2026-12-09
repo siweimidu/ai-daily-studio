@@ -58,6 +58,8 @@
     "sad_sigh", "sad_broke", "money_empty", "sad_frown", "sad_rub_eyes", "sad_bite_nail",
     "sad_rain", "sad_leaves", "sad_cold", "shock_gasp", "shy_surprised", "snacking_caught",
     "book_spirit", "eat_token", "coding_work", "eat_mooncake", "eat_dumpling", "hotpot_feast",
+    "sip_coffee", "read_book", "stomp_angry", "thumbs_up", "thumbs_approved",
+    "smug_proud", "spill_tea_shock", "panic_doomed", "sob_cry", "chin_think",
   ]);
 
   class KelaodeMascotRig {

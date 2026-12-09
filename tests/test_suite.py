@@ -56,11 +56,11 @@ def test_mascot_kit_presets_and_sprites():
     presets = json.loads((ROOT / "mascot_kit" / "presets.json").read_text(encoding="utf-8"))
     fsize = presets["frame_size"]
     assert fsize == 180
-    assert len(presets["moods"]) >= 64
+    assert len(presets["moods"]) >= 75
     assert len(presets["festivals"]) >= 20
     for stat in ("new_year", "spring_festival", "qingming", "labor_day", "dragon_boat", "mid_autumn", "national_day", "winter_solstice"):
         assert stat in presets["festivals"], f"Missing holiday {stat}"
-    for req_mood in ("blessing_lantern", "bloom_blessing", "sad_rub_eyes", "eat_mooncake", "eat_dumpling"):
+    for req_mood in ("blessing_lantern", "bloom_blessing", "sad_rub_eyes", "eat_mooncake", "eat_dumpling", "sip_coffee", "read_book", "stomp_angry", "thumbs_up", "smug_proud"):
         assert req_mood in presets["moods"], f"Missing required mood {req_mood}"
     assert (ROOT / "motion_kit" / "core" / "liquid-glass-optics.js").exists(), "Missing liquid-glass-optics.js"
     assert (ROOT / "rust_accel" / "Cargo.toml").exists(), "Missing Rust accelerator crate"

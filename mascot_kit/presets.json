@@ -520,6 +520,86 @@
       "label": "小憩沉眠",
       "emote": "💤",
       "clip": "435-pet.mp4"
+    },
+    "sip_coffee": {
+      "sprite": "sprites/sip_coffee.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "优雅喝咖啡",
+      "emote": "☕",
+      "source": "kelaode-stickers/assets/23-you-doubt-me.png"
+    },
+    "read_book": {
+      "sprite": "sprites/read_book.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "捧书研读",
+      "emote": "📖",
+      "source": "kelaode-stickers/assets/18-not-like-that.png"
+    },
+    "stomp_angry": {
+      "sprite": "sprites/stomp_angry.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "气鼓鼓跺脚",
+      "emote": "💢",
+      "source": "kelaode-stickers/assets/122-hate-it.png"
+    },
+    "thumbs_up": {
+      "sprite": "sprites/thumbs_up.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "开心点赞",
+      "emote": "👍",
+      "source": "kelaode-stickers/assets/139-nice.png"
+    },
+    "thumbs_approved": {
+      "sprite": "sprites/thumbs_approved.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "完美通过赞",
+      "emote": "✅",
+      "source": "kelaode-stickers/assets/154-approved.png"
+    },
+    "smug_proud": {
+      "sprite": "sprites/smug_proud.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "沾沾自喜",
+      "emote": "✨",
+      "source": "kelaode-stickers/assets/52-smug.png"
+    },
+    "spill_tea_shock": {
+      "sprite": "sprites/spill_tea_shock.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "惊吓洒咖啡",
+      "emote": "😱",
+      "source": "kelaode-stickers/assets/193-scared-me.png"
+    },
+    "panic_doomed": {
+      "sprite": "sprites/panic_doomed.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "慌张飞书",
+      "emote": "💦",
+      "source": "kelaode-stickers/assets/157-doomed.png"
+    },
+    "sob_cry": {
+      "sprite": "sprites/sob_cry.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "委屈哭泣",
+      "emote": "😭",
+      "source": "kelaode-stickers/assets/09-sob-bullying.png"
+    },
+    "chin_think": {
+      "sprite": "sprites/chin_think.png",
+      "frames": 12,
+      "fps": 9,
+      "label": "托腮思考",
+      "emote": "🤔",
+      "source": "kelaode-stickers/assets/166-let-me-think.png"
     }
   },
   "festivals": {
@@ -805,6 +885,105 @@
     }
   },
   "keyword_rules": [
+    {
+      "mood": "sip_coffee",
+      "keywords": [
+        "咖啡",
+        "喝茶",
+        "早报",
+        "早安",
+        "晨间",
+        "从容",
+        "淡定"
+      ]
+    },
+    {
+      "mood": "read_book",
+      "keywords": [
+        "看书",
+        "文档",
+        "白皮书",
+        "技术报告",
+        "手册"
+      ]
+    },
+    {
+      "mood": "stomp_angry",
+      "keywords": [
+        "跺脚",
+        "讨厌",
+        "离谱",
+        "坑爹",
+        "无语",
+        "翻车"
+      ]
+    },
+    {
+      "mood": "thumbs_up",
+      "keywords": [
+        "点赞",
+        "太棒了",
+        "好评",
+        "给力",
+        "值得"
+      ]
+    },
+    {
+      "mood": "thumbs_approved",
+      "keywords": [
+        "通过",
+        "完美",
+        "满分",
+        "全过",
+        "达标"
+      ]
+    },
+    {
+      "mood": "smug_proud",
+      "keywords": [
+        "沾沾自喜",
+        "早就说",
+        "理所当然",
+        "小意思",
+        "稳居第一"
+      ]
+    },
+    {
+      "mood": "spill_tea_shock",
+      "keywords": [
+        "吓死",
+        "怎么可能",
+        "爆冷",
+        "意外"
+      ]
+    },
+    {
+      "mood": "panic_doomed",
+      "keywords": [
+        "完蛋",
+        "来不及",
+        "崩溃",
+        "紧急修复"
+      ]
+    },
+    {
+      "mood": "sob_cry",
+      "keywords": [
+        "委屈",
+        "哭了",
+        "泪目",
+        "心疼"
+      ]
+    },
+    {
+      "mood": "chin_think",
+      "keywords": [
+        "想想",
+        "有道理",
+        "分析",
+        "复盘"
+      ]
+    },
     {
       "mood": "ecstatic_open_source",
       "keywords": [
