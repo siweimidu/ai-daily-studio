@@ -1,16 +1,16 @@
 /**
- * Page 1: Full liquid-glass-swarm-cursors Showcase + Adaptive Editorial Directory
+ * Page 1: 6-Stage From-Scratch Architectural Rebuild × User's Liquid Glass Swarm Style
  *
- * Implements the full siweimidu/liquid-glass-swarm-cursors collaborative rebuild choreography:
- *   - Phase 1 (0..1.05s): Top/Left Liquid Glass Rulers slide in; a 28-cursor crystal arrow swarm
- *     drags a full-page optical Liquid Glass Marquee Selection Box (`W × H` pill + 4 corner handles)
- *     framing the entire layout!
- *   - Phase 2 (0.85..3.9s): Collaborative Box-Drag Rebuild — snap alignment guides lock to each
- *     adaptive 1/2/3-col row card while crystal arrows draw liquid-glass bounding boxes with live
- *     `W × H` badges, type titles character-by-character, and emit crystal ripples!
- *   - Phase 3 (allDone..+0.95s): All crystal arrow cursors sweep in curved flock formation directly
- *     behind Claude大小姐 (1805, 935, below mascotLayer z=42) and vanish cleanly!
- *   - Strictly PURE liquid-glass arrow cursors ONLY (zero pen/cross/ibeam) + Page 1 only!
+ * Follows the exact collaborative from-scratch construction logic:
+ *   Stage 0 (0.00–0.62s): 100% blank canvas + 24 pure crystal arrows converge in a swirl
+ *   Stage 1 (0.55–1.55s): Simultaneous multi-box Liquid Glass wireframes drag from 0×0 → W×H
+ *                         (eyebrow, main title, right date, section heading, left/right columns)
+ *   Stage 2 (1.35–2.35s): Live multi-cursor typing of Masthead + divider snap + column frames lock
+ *   Stage 3 (2.10–3.35s): Parallel card-slot Liquid Glass wireframe drafting inside every column
+ *   Stage 4 (3.05–5.10s): Parallel multi-cursor live typing across cards + wireframe-to-card solidify
+ *   Stage 5 (5.20–6.30s): Synchronized flock swoop directly behind Claude大小姐 (1805, 935) & vanish!
+ *
+ * Strictly PURE Liquid Glass crystal arrow cursors ONLY (zero rainbow, zero pen/cross/ibeam).
  */
 (function (global) {
   "use strict";
@@ -64,15 +64,37 @@
     return `<svg width="24" height="100%" viewBox="0 0 24 1000" preserveAspectRatio="none">${ticks}</svg>`;
   }
 
+  function easeOutCubic(p) {
+    const t = S.clamp(p, 0, 1);
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easeInOutCubic(p) {
+    const t = S.clamp(p, 0, 1);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function createWfBox(parent, extraClass = "") {
+    const el = document.createElement("div");
+    el.className = `lg-wf-box ${extraClass}`.trim();
+    el.innerHTML =
+      `<span class="lg-handle tl"></span><span class="lg-handle tr"></span>` +
+      `<span class="lg-handle bl"></span><span class="lg-handle br"></span>` +
+      `<div class="lg-dim-badge">0 × 0</div>`;
+    parent.appendChild(el);
+    return { el, dim: el.querySelector(".lg-dim-badge") };
+  }
+
   class LiquidGlassIntro {
     constructor(containerEl, episode, timeline) {
       this.root = containerEl;
       this.ep = episode || {};
       this.tl = timeline || null;
       this.rowEls = [];
+      this.structWfs = [];
       this.atlas = null;
       this.colsCount = 1;
-      this.allDoneMs = 3900;
+      this.allDoneMs = 5200;
       this._ensureOpticsDefs();
       this._build();
       this._initFlock();
@@ -134,7 +156,7 @@
       this.layer.className = "lg-intro-layer";
       this.root.appendChild(this.layer);
 
-      // 1. Sleek Top & Left Liquid Glass Rulers + Snap Alignment Guides
+      // 1. Sleek Top & Left Liquid Glass Rulers + Dual Snap Alignment Guides
       this.rulerTop = document.createElement("div");
       this.rulerTop.className = "lg-ruler-top";
       this.rulerTop.innerHTML = buildRulerH();
@@ -145,52 +167,64 @@
       this.rulerLeft.innerHTML = buildRulerV();
       this.layer.appendChild(this.rulerLeft);
 
-      this.guideV = document.createElement("div");
-      this.guideV.className = "lg-guide-v";
-      this.layer.appendChild(this.guideV);
+      this.guideV1 = document.createElement("div");
+      this.guideV1.className = "lg-guide-v";
+      this.layer.appendChild(this.guideV1);
 
-      this.guideH = document.createElement("div");
-      this.guideH.className = "lg-guide-h";
-      this.layer.appendChild(this.guideH);
+      this.guideV2 = document.createElement("div");
+      this.guideV2.className = "lg-guide-v";
+      this.layer.appendChild(this.guideV2);
 
-      // 2. Full-Page Liquid Glass Marquee Selection Box (Phase 1 showpiece!)
-      this.marqueeBox = document.createElement("div");
-      this.marqueeBox.className = "lg-marquee-box";
-      this.marqueeBox.innerHTML =
-        `<span class="lg-handle tl"></span><span class="lg-handle tr"></span>` +
-        `<span class="lg-handle bl"></span><span class="lg-handle br"></span>` +
-        `<div class="lg-dim-badge" id="lgMarqueeDim">0 × 0</div>`;
-      this.layer.appendChild(this.marqueeBox);
-      this.marqueeDim = this.marqueeBox.querySelector("#lgMarqueeDim");
+      this.guideH1 = document.createElement("div");
+      this.guideH1.className = "lg-guide-h";
+      this.layer.appendChild(this.guideH1);
+
+      this.guideH2 = document.createElement("div");
+      this.guideH2.className = "lg-guide-h";
+      this.layer.appendChild(this.guideH2);
+
+      // 2. Wireframe Overlay Layer for Stage 1 (Masthead + Columns Simultaneous Multi-Box Drafting)
+      this.wfLayer = document.createElement("div");
+      this.wfLayer.className = "lg-wf-layer";
+      this.layer.appendChild(this.wfLayer);
 
       const inner = document.createElement("div");
       inner.className = "lg-cover-inner";
       this.layer.appendChild(inner);
 
-      // 3. Editorial Masthead (Noto Serif SC)
+      // 3. Editorial Masthead (Starts 100% empty at t=0, built live in Stage 1-2!)
       const { dotted, cnFull } = formatMastheadDates(this.ep);
-      const brandTitle = this.ep.channelTitle || "AI 日报";
+      this.brandTitle = String(this.ep.channelTitle || "AI 日报");
+      this.eyebrowLeftStr = "AI 日报 · AI DAILY";
+      this.eyebrowRightStr = dotted;
+      this.dateRightStr = cnFull;
+      this.secHdStr = "本期看点";
+
       const masthead = document.createElement("div");
       masthead.className = "lg-masthead";
       masthead.innerHTML =
         `<div class="lg-eyebrow-row">` +
-          `<span>AI 日报 · AI DAILY</span>` +
+          `<span class="lg-eyebrow-l"></span>` +
           `<span class="lg-eyebrow-rule"></span>` +
-          `<span>${this._esc(dotted)}</span>` +
+          `<span class="lg-eyebrow-r"></span>` +
         `</div>` +
         `<div class="lg-title-row">` +
-          `<div class="lg-main-title">${this._esc(brandTitle)}</div>` +
-          `<div class="lg-date-right">${this._esc(cnFull)}</div>` +
+          `<div class="lg-main-title"></div>` +
+          `<div class="lg-date-right"></div>` +
         `</div>`;
       inner.appendChild(masthead);
-      this.mastheadEl = masthead;
+      this.eyebrowRow = masthead.querySelector(".lg-eyebrow-row");
+      this.eyebrowL = masthead.querySelector(".lg-eyebrow-l");
+      this.eyebrowRule = masthead.querySelector(".lg-eyebrow-rule");
+      this.eyebrowR = masthead.querySelector(".lg-eyebrow-r");
+      this.titleRow = masthead.querySelector(".lg-title-row");
+      this.mainTitleEl = masthead.querySelector(".lg-main-title");
+      this.dateRightEl = masthead.querySelector(".lg-date-right");
 
       // 4. Section Heading ("本期看点")
-      const secHd = document.createElement("div");
-      secHd.className = "lg-section-hd";
-      secHd.textContent = "本期看点";
-      inner.appendChild(secHd);
-      this.secHdEl = secHd;
+      this.secHdEl = document.createElement("div");
+      this.secHdEl.className = "lg-section-hd";
+      inner.appendChild(this.secHdEl);
 
       // 5. Adaptive 1/2/3-Column Directory
       const items = this._collectItems();
@@ -212,10 +246,41 @@
 
       const perCol = Math.ceil(Math.max(1, n) / this.colsCount);
       this.rowEls = [];
-      let maxEnd = 2200;
       const rowW = this.colsCount === 1 ? 1380 : (this.colsCount === 2 ? 872 : 577);
       const rowH = this.colsCount === 1 ? 84 : (this.colsCount === 2 ? 68 : 56);
+      const gapY = this.colsCount === 1 ? 16 : (this.colsCount === 2 ? 11 : 9);
+      const colW = rowW;
+      const colGap = this.colsCount === 2 ? 32 : (this.colsCount === 3 ? 22 : 0);
+      const colOriginX = this.colsCount === 1 ? 270 : 72;
 
+      // Stage 1 Structural Wireframe Boxes (simultaneously drafted by crystal arrows from 550ms..1550ms!)
+      const colHeight = Math.min(540, perCol * (rowH + gapY) - gapY + 12);
+      const structSpecs = [
+        { id: "eyebrow", x: 72, y: 40, w: 380, h: 30, startMs: 580, dragDur: 520, fadeOutMs: 1780, fadeDur: 240 },
+        { id: "title",   x: 72, y: 74, w: 320, h: 68, startMs: 620, dragDur: 640, fadeOutMs: 2150, fadeDur: 260 },
+        { id: "date",    x: 1460, y: 86, w: 388, h: 48, startMs: 660, dragDur: 600, fadeOutMs: 2180, fadeDur: 260 },
+        { id: "sechd",   x: 72, y: 162, w: 184, h: 44, startMs: 740, dragDur: 520, fadeOutMs: 2300, fadeDur: 240 },
+      ];
+      for (let c = 0; c < this.colsCount; c++) {
+        structSpecs.push({
+          id: `col_${c}`,
+          x: colOriginX + c * (colW + colGap) - 8,
+          y: 214,
+          w: colW + 16,
+          h: colHeight + 12,
+          startMs: 700 + c * 90,
+          dragDur: 760,
+          fadeOutMs: 2850,
+          fadeDur: 340,
+        });
+      }
+      this.structWfs = structSpecs.map((sp) => ({
+        ...sp,
+        box: createWfBox(this.wfLayer),
+      }));
+
+      // Build Card Rows (Stage 3 wireframe drag: 2100..3350ms, Stage 4 parallel typing: 3050..5050ms)
+      let maxTypeEnd = 4600;
       items.forEach((it, idx) => {
         const colIdx = Math.min(this.colsCount - 1, Math.floor(idx / perCol));
         const rowInCol = idx - colIdx * perCol;
@@ -223,293 +288,397 @@
         row.className = "lg-toc-row";
         row.innerHTML =
           `<span class="lg-row-pill">${rowW} × ${rowH}</span>` +
-          `<span class="lg-toc-num">${this._esc(it.num)}</span>` +
+          `<span class="lg-toc-num"></span>` +
           `<span class="lg-toc-title"></span>` +
-          `<span class="lg-toc-time">${this._esc(it.timeStr)}</span>`;
+          `<span class="lg-toc-time"></span>`;
 
+        const pillEl = row.querySelector(".lg-row-pill");
+        const numEl = row.querySelector(".lg-toc-num");
         const titleEl = row.querySelector(".lg-toc-title");
+        const timeEl = row.querySelector(".lg-toc-time");
         colEls[colIdx].appendChild(row);
 
-        // Start rows right as full-page marquee completes (~820ms)
-        const stepMs = Math.min(240, Math.round(2300 / Math.max(n, 1)));
-        const appearMs = 820 + idx * stepMs;
-        const typeDur = Math.min(840, Math.max(440, it.title.length * 22));
-        maxEnd = Math.max(maxEnd, appearMs + typeDur + 120);
+        // Parallel across columns! Row 0 of col 0 & col 1 drag almost together, cascading downward cleanly
+        const dragStartMs = 2120 + rowInCol * 145 + colIdx * 65;
+        const dragDur = 480;
+        const typeStartMs = dragStartMs + 360;
+        const typeDur = Math.min(920, Math.max(540, it.title.length * 26));
+        maxTypeEnd = Math.max(maxTypeEnd, typeStartMs + typeDur + 120);
 
         this.rowEls.push({
           el: row,
+          pillEl,
+          numEl,
           titleEl,
+          timeEl,
+          numStr: it.num,
           fullTitle: it.title,
+          timeStr: it.timeStr,
           idx,
           colIdx,
           rowInCol,
-          appearMs,
+          dragStartMs,
+          dragDur,
+          typeStartMs,
           typeDur,
           rowW,
           rowH,
+          gapY,
+          colOriginX,
+          colW,
+          colGap,
         });
       });
 
-      this.allDoneMs = maxEnd;
+      this.allDoneMs = Math.max(5050, Math.min(5450, maxTypeEnd));
       this.viewport.appendChild(this.track);
       inner.appendChild(this.viewport);
 
-      // 6. Pure Liquid Glass Arrow Swarm Canvas (strictly Page 1 only)
+      // 6. Pure Liquid Glass Crystal Arrow Canvas
       this.canvas = document.createElement("canvas");
-      this.canvas.className = "lg-swarm-canvas";
+      this.canvas.className = "lg-cursor-canvas";
       this.canvas.width = 1920;
       this.canvas.height = 1024;
-      this.ctx = this.canvas.getContext("2d");
       this.layer.appendChild(this.canvas);
+      this.ctx = this.canvas.getContext("2d");
+    }
+
+    _rowRect(r) {
+      const x = r.colOriginX + r.colIdx * (r.colW + r.colGap);
+      const y = 222 + r.rowInCol * (r.rowH + r.gapY);
+      return { x, y, w: r.rowW, h: r.rowH };
     }
 
     _initFlock() {
-      // 24 pure crystal arrow companions that swarm during marquee selection & card assembly
+      // 24 pure crystal arrows: converge from edges -> draft masthead & columns -> draft cards -> type -> swoop behind Claude!
       this.flock = [];
-      for (let i = 0; i < 24; i++) {
-        const angle = (i / 24) * Math.PI * 2;
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + 0.3;
+        const dist = 760 + (i % 3) * 180;
+        const spawnX = 960 + Math.cos(ang) * dist;
+        const spawnY = 480 + Math.sin(ang) * (dist * 0.56);
+        const swirlR = 45 + (i % 5) * 28;
         this.flock.push({
           id: i,
-          spawnX: 960 + Math.cos(angle) * 1040,
-          spawnY: 500 + Math.sin(angle) * 620,
-          orbitPhase: i * 0.93,
-          orbitRad: 14 + (i % 4) * 10,
-          targetRowIdx: i % Math.max(1, this.rowEls.length),
-          edgeBias: (i % 3) * 0.38,
+          spawnX,
+          spawnY,
+          swirlAng: ang,
+          swirlR,
+          structIdx: i % Math.max(1, this.structWfs.length),
+          rowIdx: this.rowEls.length > 0 ? (i % this.rowEls.length) : 0,
+          gatherDelay: (i % 6) * 42,
+          arcLift: -90 - (i % 5) * 44,
         });
       }
     }
 
-    _measureRowBox(r) {
-      const layerRect = this.layer.getBoundingClientRect();
-      const rowRect = r.el.getBoundingClientRect();
-      const titleRect = r.titleEl.getBoundingClientRect();
-      if (rowRect.width > 10 && layerRect.width > 10) {
-        const sx = 1920 / layerRect.width;
-        const sy = 1024 / layerRect.height;
-        return {
-          x: (titleRect.left - layerRect.left) * sx,
-          y: (titleRect.top - layerRect.top + titleRect.height * 0.52) * sy,
-          w: Math.max(120, titleRect.width * sx),
-          rowLeft: (rowRect.left - layerRect.left) * sx,
-          rowTop: (rowRect.top - layerRect.top) * sy,
-          rowW: rowRect.width * sx,
-          rowH: rowRect.height * sy,
-        };
-      }
-      const colW = r.rowW;
-      const baseLeft = this.colsCount === 1 ? 270 : (72 + r.colIdx * (colW + (this.colsCount === 2 ? 32 : 22)));
-      const gap = this.colsCount === 1 ? 16 : (this.colsCount === 2 ? 11 : 9);
-      return {
-        x: baseLeft + 74,
-        y: 234 + r.rowInCol * (r.rowH + gap) + r.rowH * 0.5,
-        w: colW - 180,
-        rowLeft: baseLeft,
-        rowTop: 234 + r.rowInCol * (r.rowH + gap),
-        rowW: colW,
-        rowH: r.rowH,
-      };
-    }
+    _drawCrystalArrow(ctx, x, y, scale, alpha, rippleProg) {
+      if (alpha <= 0.01 || scale <= 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = S.clamp(alpha, 0, 1);
 
-    render(localMs, totalIntroMs) {
-      const dur = Math.max(4600, totalIntroMs || 10000);
-      const gatherStart = this.allDoneMs;
-      const gatherDur = 960;
-      const gatherEnd = gatherStart + gatherDur;
-
-      // 1. Liquid Glass Rulers: slide in at 0..280ms, fade out cleanly once arrows vanish
-      const rulerAlpha =
-        S.smoothstep(0, 260, localMs) *
-        (1 - S.smoothstep(gatherStart + 180, gatherEnd - 80, localMs));
-      this.rulerTop.style.opacity = rulerAlpha.toFixed(3);
-      this.rulerLeft.style.opacity = rulerAlpha.toFixed(3);
-
-      // 2. Phase 1 Full-Page Liquid Glass Marquee Selection Sweep (60ms .. 1180ms)
-      const mqDrag = S.easeOutExpo(S.clamp((localMs - 60) / 760, 0, 1));
-      const mqFade =
-        S.smoothstep(50, 160, localMs) *
-        (1 - S.smoothstep(860, 1220, localMs));
-      const mqL = 62;
-      const mqT = 36;
-      const mqW = Math.round(1796 * mqDrag);
-      const mqH = Math.round(780 * mqDrag);
-      this.marqueeBox.style.left = `${mqL}px`;
-      this.marqueeBox.style.top = `${mqT}px`;
-      this.marqueeBox.style.width = `${Math.max(40, mqW)}px`;
-      this.marqueeBox.style.height = `${Math.max(40, mqH)}px`;
-      this.marqueeBox.style.opacity = mqFade.toFixed(3);
-      this.marqueeDim.textContent = `${mqW} × ${mqH}`;
-
-      // 3. Masthead & Section heading reveal as marquee sweeps over them
-      const mSp = S.spring01(Math.max(0, localMs - 140) / 1000, 14, 0.78);
-      this.mastheadEl.style.opacity = S.smoothstep(140, 420, localMs).toFixed(3);
-      this.mastheadEl.style.transform = `translate3d(0, ${((1 - mSp) * 14).toFixed(2)}px, 0)`;
-      this.secHdEl.style.opacity = S.smoothstep(360, 620, localMs).toFixed(3);
-
-      // 4. Overflow Auto-Scroll to bottom when items exceed viewport
-      const vpH = this.viewport.clientHeight || 650;
-      const trH = this.track.scrollHeight || vpH;
-      const maxScroll = Math.max(0, trH - vpH + 14);
-      let scrollY = 0;
-      if (maxScroll > 4) {
-        const scrollStart = Math.min(dur * 0.44, gatherEnd + 180);
-        const scrollEnd = Math.max(scrollStart + 1200, dur - 900);
-        const u = S.easeInOutCubic(S.clamp((localMs - scrollStart) / (scrollEnd - scrollStart), 0, 1));
-        scrollY = maxScroll * u;
-      }
-      this.track.style.transform = `translate3d(0, ${(-scrollY).toFixed(2)}px, 0)`;
-
-      // 5. Row cards box-drag crystallize + typing reveal + active snap guides
-      const rowStates = [];
-      let newestActiveBox = null;
-      for (const r of this.rowEls) {
-        const dt = localMs - r.appearMs;
-        const op = S.smoothstep(0, 190, dt);
-        const sp = S.spring01(Math.max(0, dt) / 1000, 15, 0.80);
-        r.el.style.opacity = op.toFixed(3);
-        // Box-drag horizontal expansion feel on entrance
-        const scaleX = 0.92 + 0.08 * S.easeOutCubic(S.clamp(dt / 260, 0, 1));
-        r.el.style.transform = `translate3d(0, ${((1 - sp) * 10).toFixed(2)}px, 0) scaleX(${scaleX.toFixed(4)})`;
-        r.el.style.transformOrigin = "left center";
-
-        const frac = S.clamp((dt - 40) / r.typeDur, 0, 1);
-        const chars = Math.round(r.fullTitle.length * S.easeOutCubic(frac));
-        r.titleEl.textContent = r.fullTitle.slice(0, chars);
-
-        const isTyping = dt >= 0 && frac < 0.99;
-        r.el.classList.toggle("is-glass-active", isTyping);
-        const st = { r, dt, frac, isTyping };
-        rowStates.push(st);
-        if (isTyping) newestActiveBox = this._measureRowBox(r);
+      if (rippleProg > 0 && rippleProg < 1) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - rippleProg) * 0.85})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(x, y, 5 + rippleProg * 28, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
       }
 
-      // Snap alignment guides lock onto the newest active row card edge!
-      if (newestActiveBox && localMs < gatherStart) {
-        this.guideV.style.left = `${newestActiveBox.rowLeft.toFixed(1)}px`;
-        this.guideV.style.opacity = "0.78";
-        this.guideH.style.top = `${newestActiveBox.rowTop.toFixed(1)}px`;
-        this.guideH.style.opacity = "0.78";
-      } else if (mqFade > 0.05) {
-        this.guideV.style.left = `${(mqL + mqW).toFixed(1)}px`;
-        this.guideV.style.opacity = (mqFade * 0.85).toFixed(3);
-        this.guideH.style.top = `${(mqT + mqH).toFixed(1)}px`;
-        this.guideH.style.opacity = (mqFade * 0.85).toFixed(3);
+      if (this.atlas && this.atlas.arrow) {
+        const a = this.atlas.arrow;
+        const w = a.w * scale;
+        const h = a.h * scale;
+        ctx.drawImage(a.canvas, x - a.hx * scale, y - a.hy * scale, w, h);
       } else {
-        this.guideV.style.opacity = "0";
-        this.guideH.style.opacity = "0";
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 21);
+        ctx.lineTo(5.6, 16.5);
+        ctx.lineTo(9.4, 24);
+        ctx.lineTo(12.2, 22.6);
+        ctx.lineTo(8.5, 15.2);
+        ctx.lineTo(15.2, 15.2);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255,255,255,0.74)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(48,58,72,0.72)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
       }
-
-      // 6. Render full 24-arrow Liquid Glass Swarm + wireframe flashes + crystal ripples!
-      this._renderShowcaseCanvas(localMs, mqL, mqT, mqW, mqH, mqFade, rowStates, gatherStart, gatherDur);
+      ctx.restore();
     }
 
-    _renderShowcaseCanvas(localMs, mqL, mqT, mqW, mqH, mqFade, rowStates, gatherStart, gatherDur) {
-      const ctx = this.ctx;
-      if (!ctx) return;
-      ctx.clearRect(0, 0, 1920, 1024);
+    render(tMs) {
+      const gatherStart = this.allDoneMs + 160;
+      const gatherDur = 920;
+      const allVanishedMs = gatherStart + gatherDur + 260;
 
-      const gatherEnd = gatherStart + gatherDur;
-      if (localMs > gatherEnd + 40) return;
+      // ── 1. Sleek Top & Left Liquid Glass Rulers (fade in during Stage 0, fade out as flock vanishes) ──
+      const rIn = S.clamp((tMs - 160) / 360, 0, 1);
+      const rOut = tMs > gatherStart ? S.clamp(1 - (tMs - gatherStart) / 600, 0, 1) : 1;
+      const rulerOp = rIn * rOut;
+      this.rulerTop.style.opacity = rulerOp.toFixed(3);
+      this.rulerLeft.style.opacity = rulerOp.toFixed(3);
 
-      const atlas = this.atlas;
-      const mascotX = 1805;
-      const mascotY = 935;
-
-      // Crystal click ripples + brief wireframe box snap flashes on newly built cards
-      for (const st of rowStates) {
-        const age = st.dt / 1000;
-        if (age > 0 && age < 0.65) {
-          const box = this._measureRowBox(st.r);
-          if (box.y < 120 || box.y > 890) continue;
-          const u = age / 0.65;
-          const rad = 10 + S.easeOutCubic(u) * 42;
-          ctx.save();
-          ctx.globalAlpha = (1 - u) * 0.55;
-          ctx.beginPath();
-          ctx.arc(box.rowLeft + 18, box.y, rad, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.96)";
-          ctx.lineWidth = 2.0;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(box.rowLeft + 18, box.y, rad * 0.68, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(200, 85, 53, 0.32)";
-          ctx.lineWidth = 1.0;
-          ctx.stroke();
-          ctx.restore();
+      // ── 2. Stage 1 (550..1550ms): Simultaneous Multi-Box Liquid Glass Wireframes ──
+      for (const wf of this.structWfs) {
+        if (tMs < wf.startMs || tMs > wf.fadeOutMs + wf.fadeDur) {
+          wf.box.el.style.opacity = "0";
+          continue;
         }
+        const dragP = easeOutCubic((tMs - wf.startMs) / wf.dragDur);
+        const curW = Math.max(12, Math.round(wf.w * dragP));
+        const curH = Math.max(12, Math.round(wf.h * dragP));
+        const fadeOutP = tMs > wf.fadeOutMs ? 1 - S.clamp((tMs - wf.fadeOutMs) / wf.fadeDur, 0, 1) : 1;
+        wf.box.el.style.left = `${wf.x}px`;
+        wf.box.el.style.top = `${wf.y}px`;
+        wf.box.el.style.width = `${curW}px`;
+        wf.box.el.style.height = `${curH}px`;
+        wf.box.el.style.opacity = (S.clamp(dragP * 1.4, 0, 1) * fadeOutP).toFixed(3);
+        wf.box.dim.textContent = `${curW} × ${curH}`;
       }
 
-      // Lead Marquee Drag Arrow at bottom-right corner of the Full-Page Marquee Box!
-      if (mqFade > 0.04 && atlas) {
-        const sprite = atlas.get("arrow", "light", true);
-        const drawSz = (atlas.size + atlas.pad * 2) * 1.32;
-        const off = atlas.pad * 1.32;
-        ctx.save();
-        ctx.globalAlpha = mqFade;
-        ctx.drawImage(sprite, mqL + mqW - off, mqT + mqH - off, drawSz, drawSz);
-        ctx.restore();
-      }
+      // ── 3. Stage 2 (1300..2350ms): Live Masthead Typing & Divider Snap ──
+      // Eyebrow (1300..1760ms)
+      const ebP = S.clamp((tMs - 1300) / 460, 0, 1);
+      this.eyebrowRow.style.opacity = ebP > 0 ? "1" : "0";
+      this.eyebrowL.textContent = this.eyebrowLeftStr.slice(0, Math.round(this.eyebrowLeftStr.length * S.clamp(ebP * 1.4, 0, 1)));
+      this.eyebrowRule.style.transform = `scaleX(${S.clamp((ebP - 0.3) / 0.4, 0, 1).toFixed(3)})`;
+      this.eyebrowR.textContent = this.eyebrowRightStr.slice(0, Math.round(this.eyebrowRightStr.length * S.clamp((ebP - 0.5) / 0.5, 0, 1)));
 
-      // 24 Pure Liquid Glass Arrow Swarm:
-      // - Phase 1 (0..820ms): rush in from edges onto marquee corners & Masthead title
-      // - Phase 2 (820..gatherStart): every arrow snaps tightly onto its assigned card's typed text!
-      // - Phase 3 (gatherStart..gatherEnd): all arrows swoop in formation behind Claude大小姐 & vanish!
-      const charPx = this.colsCount === 1 ? 27 : (this.colsCount === 2 ? 21 : 17);
+      // Main Title ("AI 日报", 1420..2020ms)
+      const mtP = S.clamp((tMs - 1420) / 560, 0, 1);
+      this.mainTitleEl.style.opacity = mtP > 0 ? "1" : "0";
+      this.mainTitleEl.textContent = this.brandTitle.slice(0, Math.ceil(this.brandTitle.length * mtP));
 
-      for (const ag of this.flock) {
-        const st = rowStates[ag.targetRowIdx] || rowStates[0];
-        if (!st) continue;
-        const box = this._measureRowBox(st.r);
-        const textSpan = Math.min(box.w - 16, Math.max(40, st.r.fullTitle.length * charPx * 0.88));
-        const rowAnchorX = box.x + textSpan * S.easeOutCubic(st.frac) - ag.edgeBias * 42;
-        const rowAnchorY = box.y + ((ag.id % 2 === 0) ? -4 : 5);
+      // Right Date ("2026 年 12 月 10 日 · 星期四", 1460..2120ms)
+      const dtP = S.clamp((tMs - 1460) / 640, 0, 1);
+      this.dateRightEl.style.opacity = dtP > 0 ? "1" : "0";
+      this.dateRightEl.textContent = this.dateRightStr.slice(0, Math.ceil(this.dateRightStr.length * dtP));
 
-        let drawX, drawY, scale = 1.08, alpha = 1.0, pressed = false;
+      // Divider rule under masthead snaps in at 1980ms
+      const divAlpha = S.clamp((tMs - 1960) / 280, 0, 1) * 0.11;
+      this.titleRow.style.borderBottomColor = `rgba(20, 20, 19, ${divAlpha.toFixed(3)})`;
 
-        if (localMs < 820) {
-          // Phase 1: dramatic swarm rush onto the marquee box & header
-          const rushU = S.easeOutExpo(S.clamp((localMs - ag.id * 14) / 680, 0, 1));
-          const mqTargetX = mqL + ((ag.id % 6) / 5) * Math.max(180, mqW);
-          const mqTargetY = mqT + ((Math.floor(ag.id / 6)) / 3) * Math.max(120, mqH);
-          drawX = S.lerp(ag.spawnX, mqTargetX, rushU);
-          drawY = S.lerp(ag.spawnY, mqTargetY, rushU);
-          alpha = S.smoothstep(0, 140, localMs - ag.id * 10);
-          pressed = rushU > 0.65;
-        } else if (localMs <= gatherStart) {
-          // Phase 2: tightly anchored on actual text cards as they type!
-          const snapU = S.easeOutCubic(S.clamp((localMs - 820) / 360, 0, 1));
-          const mqTargetX = mqL + ((ag.id % 6) / 5) * 1796;
-          const mqTargetY = mqT + ((Math.floor(ag.id / 6)) / 3) * 780;
-          drawX = S.lerp(mqTargetX, rowAnchorX, snapU);
-          drawY = S.lerp(mqTargetY, rowAnchorY, snapU);
-          pressed = st.isTyping && (Math.sin(localMs * 0.05 + ag.id) > 0.25);
-          // Only show duplicate helper arrows on rows that have already appeared!
-          alpha = st.dt >= -80 ? S.smoothstep(-80, 120, st.dt) : 0;
+      // Section Heading ("本期看点", 1720..2200ms)
+      const shP = S.clamp((tMs - 1720) / 460, 0, 1);
+      this.secHdEl.style.opacity = shP > 0 ? "1" : "0";
+      this.secHdEl.textContent = this.secHdStr.slice(0, Math.ceil(this.secHdStr.length * shP));
+
+      // ── 4. Stage 3 & Stage 4: Parallel Card Wireframe Drafting + Multi-Cursor Live Typing ──
+      let activeGuideX1 = null, activeGuideY1 = null;
+      let activeGuideX2 = null, activeGuideY2 = null;
+
+      for (const r of this.rowEls) {
+        if (tMs < r.dragStartMs) {
+          r.el.style.opacity = "0";
+          r.el.classList.remove("is-drafting");
+          r.numEl.textContent = "";
+          r.titleEl.textContent = "";
+          r.timeEl.textContent = "";
+          continue;
+        }
+        const dragP = easeOutCubic((tMs - r.dragStartMs) / r.dragDur);
+        const typeP = S.clamp((tMs - r.typeStartMs) / r.typeDur, 0, 1);
+        const isDrafting = typeP < 1;
+
+        r.el.style.opacity = S.clamp(dragP * 1.35, 0, 1).toFixed(3);
+        if (dragP < 1) {
+          const sx = 0.08 + 0.92 * dragP;
+          const sy = 0.35 + 0.65 * dragP;
+          r.el.style.transform = `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          r.pillEl.textContent = `${Math.round(r.rowW * dragP)} × ${Math.round(r.rowH * dragP)}`;
         } else {
-          // Phase 3: ALL arrows sweep along curved arcs behind Claude大小姐 & vanish!
-          const delay = (ag.id % 8) * 28;
-          const gu = S.clamp((localMs - gatherStart - delay) / (gatherDur - 240), 0, 1);
-          const ge = S.easeInOutCubic(gu);
-          const ctrlX = S.lerp(rowAnchorX, mascotX, 0.52) + 95 + (ag.id % 5) * 20;
-          const ctrlY = S.lerp(rowAnchorY, mascotY, 0.34) - 55;
-          const inv = 1 - ge;
-          drawX = inv * inv * rowAnchorX + 2 * inv * ge * ctrlX + ge * ge * mascotX;
-          drawY = inv * inv * rowAnchorY + 2 * inv * ge * ctrlY + ge * ge * mascotY;
-          scale = S.lerp(1.08, 0.32, ge);
-          alpha = 1 - S.smoothstep(0.72, 1.0, gu);
+          r.el.style.transform = "scale(1, 1)";
+          r.pillEl.textContent = `${r.rowW} × ${r.rowH}`;
         }
 
-        if (alpha <= 0.01 || drawY < 20 || drawY > 1015) continue;
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        if (atlas) {
-          // Strictly PURE liquid-glass arrow ONLY!
-          const sprite = atlas.get("arrow", "light", pressed);
-          const drawSz = (atlas.size + atlas.pad * 2) * scale;
-          const off = atlas.pad * scale;
-          ctx.drawImage(sprite, drawX - off, drawY - off, drawSz, drawSz);
+        if (isDrafting) {
+          r.el.classList.add("is-drafting");
+          const rect = this._rowRect(r);
+          if (r.colIdx === 0) {
+            activeGuideX1 = rect.x;
+            activeGuideY1 = rect.y;
+          } else {
+            activeGuideX2 = rect.x;
+            activeGuideY2 = rect.y;
+          }
+        } else {
+          r.el.classList.remove("is-drafting");
         }
-        ctx.restore();
+
+        r.numEl.textContent = dragP > 0.45 ? r.numStr : "";
+        const charCount = typeP > 0 ? Math.min(r.fullTitle.length, Math.max(1, Math.round(r.fullTitle.length * typeP))) : 0;
+        r.titleEl.textContent = r.fullTitle.slice(0, charCount);
+        r.timeEl.textContent = typeP > 0.72 ? r.timeStr : "";
+      }
+
+      // Snap Alignment Guides (active during Stage 1 structural draft & Stage 3-4 card draft)
+      if (tMs >= 580 && tMs < 2050) {
+        const gOp = Math.sin(S.clamp((tMs - 580) / 1470, 0, 1) * Math.PI) * 0.85;
+        this.guideV1.style.left = "72px";
+        this.guideV1.style.opacity = gOp.toFixed(3);
+        this.guideV2.style.left = this.colsCount >= 2 ? "976px" : "1452px";
+        this.guideV2.style.opacity = gOp.toFixed(3);
+        this.guideH1.style.top = "142px";
+        this.guideH1.style.opacity = gOp.toFixed(3);
+        this.guideH2.style.top = "214px";
+        this.guideH2.style.opacity = gOp.toFixed(3);
+      } else if (activeGuideX1 !== null || activeGuideX2 !== null) {
+        this.guideV1.style.left = `${activeGuideX1 ?? 72}px`;
+        this.guideV1.style.opacity = activeGuideX1 !== null ? "0.72" : "0";
+        this.guideH1.style.top = `${activeGuideY1 ?? 222}px`;
+        this.guideH1.style.opacity = activeGuideY1 !== null ? "0.72" : "0";
+        this.guideV2.style.left = `${activeGuideX2 ?? 976}px`;
+        this.guideV2.style.opacity = activeGuideX2 !== null ? "0.72" : "0";
+        this.guideH2.style.top = `${activeGuideY2 ?? 222}px`;
+        this.guideH2.style.opacity = activeGuideY2 !== null ? "0.72" : "0";
+      } else {
+        this.guideV1.style.opacity = "0";
+        this.guideV2.style.opacity = "0";
+        this.guideH1.style.opacity = "0";
+        this.guideH2.style.opacity = "0";
+      }
+
+      // ── 5. Auto-scroll if directory overflows viewport height ──
+      let scrollOffset = 0;
+      const trackH = this.track.scrollHeight || 0;
+      const vpH = this.viewport.clientHeight || 620;
+      const maxScroll = Math.max(0, trackH - vpH + 16);
+      if (maxScroll > 8) {
+        const scrollStart = this.allDoneMs + 320;
+        const scrollDur = Math.max(1800, Math.min(4800, maxScroll * 5.2));
+        const sp = easeInOutCubic((tMs - scrollStart) / scrollDur);
+        scrollOffset = maxScroll * sp;
+        this.track.style.transform = `translate3d(0, ${(-scrollOffset).toFixed(1)}px, 0)`;
+      } else {
+        this.track.style.transform = "translate3d(0, 0, 0)";
+      }
+
+      // ── 6. Render 24 Pure Liquid Glass Crystal Arrows Across All 6 Stages ──
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, 1920, 1024);
+      if (tMs > allVanishedMs) return;
+
+      const claudeX = 1805;
+      const claudeY = 935;
+
+      for (const cur of this.flock) {
+        let x = cur.spawnX;
+        let y = cur.spawnY;
+        let scale = 1.0;
+        let alpha = 1.0;
+        let ripple = 0;
+
+        // Stage 0 (0..620ms): Rush in from edges and swirl tightly near center!
+        if (tMs < 620) {
+          const p = easeOutCubic(tMs / 560);
+          const ang = cur.swirlAng + p * 1.45;
+          const cx = 960 + Math.cos(ang) * cur.swirlR;
+          const cy = 460 + Math.sin(ang) * (cur.swirlR * 0.65);
+          x = cur.spawnX + (cx - cur.spawnX) * p;
+          y = cur.spawnY + (cy - cur.spawnY) * p;
+          alpha = S.clamp(tMs / 160, 0, 1);
+          scale = 0.85 + 0.18 * p;
+        }
+        // Stage 1 & 2 (620..2120ms): Drag structural wireframes + type Masthead live!
+        else if (tMs < 2120) {
+          const wf = this.structWfs[cur.structIdx];
+          const swirlX = 960 + Math.cos(cur.swirlAng + 1.45) * cur.swirlR;
+          const swirlY = 460 + Math.sin(cur.swirlAng + 1.45) * (cur.swirlR * 0.65);
+
+          if (tMs < wf.startMs + wf.dragDur) {
+            // Drag bottom-right corner of assigned wireframe box
+            const dragP = easeOutCubic((tMs - wf.startMs) / wf.dragDur);
+            const targetX = wf.x + wf.w * dragP;
+            const targetY = wf.y + wf.h * dragP;
+            const flyP = easeOutCubic((tMs - 600) / 220);
+            x = swirlX + (targetX - swirlX) * flyP;
+            y = swirlY + (targetY - swirlY) * flyP;
+            if (dragP > 0.85) ripple = (dragP - 0.85) / 0.15;
+          } else {
+            // Type inside masthead elements or trace column rails
+            if (wf.id === "title") {
+              const tp = S.clamp((tMs - 1420) / 560, 0, 1);
+              x = 76 + tp * 205;
+              y = 104 + Math.sin(tMs * 0.045) * 3;
+            } else if (wf.id === "date") {
+              const tp = S.clamp((tMs - 1460) / 640, 0, 1);
+              x = 1480 + tp * 340;
+              y = 108 + Math.sin(tMs * 0.04) * 2.5;
+            } else if (wf.id === "eyebrow") {
+              const tp = S.clamp((tMs - 1300) / 460, 0, 1);
+              x = 74 + tp * 330;
+              y = 54;
+            } else if (wf.id === "sechd") {
+              const tp = S.clamp((tMs - 1720) / 460, 0, 1);
+              x = 74 + tp * 130;
+              y = 182;
+            } else {
+              // Column framing cursors glide down column top edge ready for Stage 3
+              const cp = easeInOutCubic((tMs - (wf.startMs + wf.dragDur)) / 650);
+              x = wf.x + 18 + (cur.id % 4) * (wf.w * 0.22);
+              y = wf.y + 16 + cp * 180;
+            }
+          }
+        }
+        // Stage 3 & 4 (2120ms..gatherStart): Drag card wireframes & type titles in parallel!
+        else if (tMs < gatherStart) {
+          const r = this.rowEls[cur.rowIdx];
+          if (r) {
+            const rect = this._rowRect(r);
+            const approxW = Math.min(rect.w - 130, r.fullTitle.length * (this.colsCount === 1 ? 26 : 21));
+            if (tMs < r.dragStartMs) {
+              // Hover just above top-left corner ready to drag
+              x = rect.x + 10;
+              y = rect.y - scrollOffset + 6;
+            } else if (tMs < r.dragStartMs + r.dragDur) {
+              // Drag card wireframe box from top-left to bottom-right!
+              const dp = easeOutCubic((tMs - r.dragStartMs) / r.dragDur);
+              x = rect.x + rect.w * dp;
+              y = rect.y - scrollOffset + rect.h * (0.25 + 0.75 * dp);
+              if (dp > 0.85) ripple = (dp - 0.85) / 0.15;
+            } else if (tMs < r.typeStartMs + r.typeDur) {
+              // Track live typing caret along the title!
+              const tp = S.clamp((tMs - r.typeStartMs) / r.typeDur, 0, 1);
+              x = rect.x + 56 + approxW * tp;
+              y = rect.y - scrollOffset + rect.h * 0.56 + Math.sin(tMs * 0.055 + cur.id) * 2.5;
+            } else {
+              // Rest cleanly at right end of completed title with tiny crystal click ripple
+              x = rect.x + 56 + approxW + 6;
+              y = rect.y - scrollOffset + rect.h * 0.56;
+              const after = tMs - (r.typeStartMs + r.typeDur);
+              if (after < 240) ripple = after / 240;
+            }
+          }
+        }
+        // Stage 5 (gatherStart..allVanishedMs): Synchronized flock swoop behind Claude大小姐 & vanish!
+        else {
+          const r = this.rowEls[cur.rowIdx];
+          let startX = 960, startY = 480;
+          if (r) {
+            const rect = this._rowRect(r);
+            const approxW = Math.min(rect.w - 130, r.fullTitle.length * (this.colsCount === 1 ? 26 : 21));
+            startX = rect.x + 56 + approxW + 6;
+            startY = rect.y - scrollOffset + rect.h * 0.56;
+          }
+          const gp = easeInOutCubic((tMs - gatherStart - cur.gatherDelay) / gatherDur);
+          const midX = (startX + claudeX) * 0.52 + 80;
+          const midY = Math.min(startY, claudeY) + cur.arcLift;
+          const inv = 1 - gp;
+          x = inv * inv * startX + 2 * inv * gp * midX + gp * gp * claudeX;
+          y = inv * inv * startY + 2 * inv * gp * midY + gp * gp * claudeY;
+          scale = Math.max(0.05, 1.0 - gp * 0.84);
+          alpha = gp < 0.72 ? 1.0 : Math.max(0, 1 - (gp - 0.72) / 0.28);
+        }
+
+        this._drawCrystalArrow(ctx, x, y, scale, alpha, ripple);
       }
     }
   }

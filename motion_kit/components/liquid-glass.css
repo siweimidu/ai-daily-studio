@@ -1,9 +1,11 @@
 /* ============================================================================
- * Page 1: Editorial Noto Serif Directory + FULL liquid-glass-swarm-cursors Showcase
- *   - Top & Left sleek Liquid Glass Rulers + live axis tracking ticks
- *   - Phase 1: Full-page Liquid Glass Marquee Selection sweep (W × H glass pill + handles)
- *   - Phase 2: Per-card Liquid Glass bounding boxes + snap alignment guides + 32 pure crystal arrows
- *   - Phase 3: Adaptive 1/2/3-col directory (overflow auto-scroll) + swarm gathers behind Claude & vanishes
+ * Page 1: 6-Stage From-Scratch Architectural Rebuild × Liquid Glass Swarm Style
+ *   - Stage 0 (0.00–0.62s): 100% blank editorial grid + 24 crystal arrows converge
+ *   - Stage 1 (0.55–1.55s): Simultaneous multi-box Liquid Glass wireframes (masthead + columns)
+ *   - Stage 2 (1.35–2.35s): Live multi-cursor typing of Masthead + divider snap
+ *   - Stage 3 (2.10–3.35s): Parallel card-slot Liquid Glass wireframe drafting (W × H pills + handles)
+ *   - Stage 4 (3.05–5.10s): Parallel multi-cursor live typing + wireframe-to-card solidification
+ *   - Stage 5 (5.20–6.30s): Synchronized crystal arrow flock swoops behind Claude大小姐 & vanishes
  * ============================================================================ */
 
 .lg-intro-layer {
@@ -19,14 +21,14 @@
   background-size: 40px 40px;
 }
 
-/* ── Top & Left Sleek Liquid Glass Rulers (from liquid-glass-swarm-cursors) ── */
+/* ── Top & Left Sleek Liquid Glass Rulers ── */
 .lg-ruler-top {
   position: absolute;
   top: 0;
   left: 24px;
   right: 0;
   height: 24px;
-  background: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.54);
   backdrop-filter: blur(8px) saturate(1.25);
   -webkit-backdrop-filter: blur(8px) saturate(1.25);
   border-bottom: 1px solid rgba(20, 20, 19, 0.12);
@@ -40,7 +42,7 @@
   left: 0;
   bottom: 0;
   width: 24px;
-  background: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.54);
   backdrop-filter: blur(8px) saturate(1.25);
   -webkit-backdrop-filter: blur(8px) saturate(1.25);
   border-right: 1px solid rgba(20, 20, 19, 0.12);
@@ -48,13 +50,13 @@
   opacity: 0;
 }
 
-/* Live Snap Alignment Guides */
+/* Live Snap Alignment Guides (2 vertical + 2 horizontal for true multi-cursor drafting) */
 .lg-guide-v {
   position: absolute;
   top: 24px;
   bottom: 0;
   width: 1px;
-  background: linear-gradient(180deg, rgba(200, 85, 53, 0.0), rgba(200, 85, 53, 0.42) 15%, rgba(200, 85, 53, 0.42) 85%, rgba(200, 85, 53, 0.0));
+  background: linear-gradient(180deg, rgba(200, 85, 53, 0.0), rgba(200, 85, 53, 0.44) 12%, rgba(200, 85, 53, 0.44) 88%, rgba(200, 85, 53, 0.0));
   z-index: 16;
   opacity: 0;
 }
@@ -64,55 +66,67 @@
   left: 24px;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, rgba(200, 85, 53, 0.0), rgba(200, 85, 53, 0.42) 15%, rgba(200, 85, 53, 0.42) 85%, rgba(200, 85, 53, 0.0));
+  background: linear-gradient(90deg, rgba(200, 85, 53, 0.0), rgba(200, 85, 53, 0.44) 12%, rgba(200, 85, 53, 0.44) 88%, rgba(200, 85, 53, 0.0));
   z-index: 16;
   opacity: 0;
 }
 
-/* Full-Page Liquid Glass Marquee Selection Box */
-.lg-marquee-box {
+/* Reusable Liquid Glass Wireframe Drafting Box (overlay layer, z=18) */
+.lg-wf-layer {
   position: absolute;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: url(#swarm-lg-wide) blur(1.8px) saturate(1.28);
-  -webkit-backdrop-filter: url(#swarm-lg-wide) blur(1.8px) saturate(1.28);
-  border: 1.5px solid rgba(255, 255, 255, 0.94);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(20, 20, 19, 0.08),
-    0 14px 40px rgba(20, 20, 19, 0.09);
+  inset: 0;
+  pointer-events: none;
   z-index: 18;
+}
+
+.lg-wf-box {
+  position: absolute;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.26);
+  backdrop-filter: url(#swarm-lg-wide) blur(1.4px) saturate(1.26);
+  -webkit-backdrop-filter: url(#swarm-lg-wide) blur(1.4px) saturate(1.26);
+  border: 1.4px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(48, 58, 72, 0.14),
+    0 8px 24px rgba(20, 20, 19, 0.07);
   opacity: 0;
+  will-change: transform, width, height, opacity;
+}
+
+.lg-wf-box.is-card-wf {
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.30);
 }
 
 .lg-handle {
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 1.6px solid rgba(48, 58, 72, 0.72);
-  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.22);
+  border: 1.5px solid rgba(48, 58, 72, 0.72);
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.20);
 }
-.lg-handle.tl { top: -5px; left: -5px; }
-.lg-handle.tr { top: -5px; right: -5px; }
-.lg-handle.bl { bottom: -5px; left: -5px; }
-.lg-handle.br { bottom: -5px; right: -5px; }
+.lg-handle.tl { top: -4px; left: -4px; }
+.lg-handle.tr { top: -4px; right: -4px; }
+.lg-handle.bl { bottom: -4px; left: -4px; }
+.lg-handle.br { bottom: -4px; right: -4px; }
 
 .lg-dim-badge {
   position: absolute;
-  bottom: -34px;
+  bottom: -24px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 4px 12px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: url(#swarm-lg-pill) blur(4px) saturate(1.25);
-  -webkit-backdrop-filter: url(#swarm-lg-pill) blur(4px) saturate(1.25);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: url(#swarm-lg-pill) blur(4px) saturate(1.22);
+  -webkit-backdrop-filter: url(#swarm-lg-pill) blur(4px) saturate(1.22);
   border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 4px 14px rgba(20, 20, 19, 0.12);
+  box-shadow: 0 3px 10px rgba(20, 20, 19, 0.11);
   font-family: var(--ad-font-mono);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
   color: #2B2623;
   white-space: nowrap;
@@ -128,7 +142,7 @@
   z-index: 2;
 }
 
-/* ── Top Masthead (Noto Serif SC Editorial Typography) ── */
+/* ── Top Masthead (Noto Serif SC Editorial Typography — hidden at t=0, built live!) ── */
 .lg-masthead {
   flex-shrink: 0;
   margin-bottom: 16px;
@@ -143,6 +157,8 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   color: #5C5750;
+  min-height: 22px;
+  opacity: 0;
 }
 
 .lg-eyebrow-rule {
@@ -150,6 +166,7 @@
   width: 68px;
   height: 1px;
   background: rgba(20, 20, 19, 0.28);
+  transform-origin: left center;
 }
 
 .lg-title-row {
@@ -158,7 +175,8 @@
   justify-content: space-between;
   margin-top: 8px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(20, 20, 19, 0.10);
+  min-height: 76px;
+  border-bottom: 1px solid rgba(20, 20, 19, 0.0);
 }
 
 .lg-main-title {
@@ -168,6 +186,8 @@
   color: #141413;
   letter-spacing: -0.015em;
   line-height: 1.1;
+  min-height: 62px;
+  opacity: 0;
 }
 
 .lg-date-right {
@@ -176,6 +196,8 @@
   font-weight: 600;
   color: #2B2623;
   letter-spacing: 0.03em;
+  min-height: 36px;
+  opacity: 0;
 }
 
 /* ── Section Label ("本期看点") ── */
@@ -187,6 +209,8 @@
   color: #141413;
   letter-spacing: 0.02em;
   margin: 8px 0 14px 0;
+  min-height: 38px;
+  opacity: 0;
 }
 
 /* ── Adaptive 1/2/3-Column Directory Viewport ── */
@@ -249,45 +273,52 @@
   background: rgba(252, 250, 246, 0.94);
   border: 1px solid rgba(20, 20, 19, 0.065);
   border-left: 3.5px solid #C85535;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.035);
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(20, 20, 19, 0.025);
+  opacity: 0;
+  transform-origin: top left;
   will-change: transform, opacity;
 }
 
-.lg-toc-row.is-glass-active {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: url(#swarm-lg-wide) blur(2.2px) saturate(1.30);
-  -webkit-backdrop-filter: url(#swarm-lg-wide) blur(2.2px) saturate(1.30);
+.lg-toc-row.is-drafting {
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: url(#swarm-lg-wide) blur(1.2px) saturate(1.25);
+  -webkit-backdrop-filter: url(#swarm-lg-wide) blur(1.2px) saturate(1.25);
+  border: 1.4px solid rgba(255, 255, 255, 0.96);
+  border-left: 3.5px solid #C85535;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 10px 26px rgba(20, 20, 19, 0.10),
-    0 0 0 1.4px rgba(255, 255, 255, 0.95);
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(48, 58, 72, 0.14),
+    0 10px 26px rgba(20, 20, 19, 0.09);
 }
 
 .lg-row-pill {
   position: absolute;
-  right: 88px;
-  top: -14px;
+  top: -12px;
+  right: 12px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(48, 58, 72, 0.18);
-  box-shadow: 0 3px 10px rgba(20, 20, 19, 0.10);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.11);
   font-family: var(--ad-font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  color: #3A3430;
+  color: #2B2623;
   opacity: 0;
   pointer-events: none;
 }
-.lg-toc-row.is-glass-active .lg-row-pill { opacity: 1; }
+
+.lg-toc-row.is-drafting .lg-row-pill {
+  opacity: 1;
+}
 
 .lg-toc-num {
-  font-family: var(--ad-font-mono);
-  font-weight: 600;
-  color: #C85535;
   flex-shrink: 0;
-  letter-spacing: 0.02em;
+  font-family: var(--ad-font-mono);
+  font-weight: 700;
+  color: #C85535;
+  font-variant-numeric: tabular-nums;
 }
 
 .lg-toc-title {
@@ -295,22 +326,23 @@
   min-width: 0;
   font-family: var(--ad-font-serif);
   font-weight: 700;
-  color: #141413;
+  color: #181715;
+  letter-spacing: 0.006em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .lg-toc-time {
+  flex-shrink: 0;
   font-family: var(--ad-font-mono);
   font-weight: 500;
   color: #7D766D;
-  flex-shrink: 0;
-  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Full Swarm Canvas (pure crystal arrows + ripples + wireframe outlines, behind mascot z=42) */
-.lg-swarm-canvas {
+/* Pure Liquid Glass Crystal Arrow Cursor Canvas (BELOW mascotLayer z=42 so arrows hide behind Claude大小姐!) */
+.lg-cursor-canvas {
   position: absolute;
   inset: 0;
   width: 1920px;
