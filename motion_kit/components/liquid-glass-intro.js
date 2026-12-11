@@ -80,8 +80,6 @@
     el.className = `lg-wf-box ${extraClass}`.trim();
     el.innerHTML =
       `<div class="lg-wf-sheen"></div>` +
-      `<span class="lg-handle tl"></span><span class="lg-handle tr"></span>` +
-      `<span class="lg-handle bl"></span><span class="lg-handle br"></span>` +
       `<div class="lg-dim-badge">0 × 0</div>`;
     parent.appendChild(el);
     return { el, dim: el.querySelector(".lg-dim-badge") };
@@ -327,16 +325,20 @@
         return rect;
       };
 
-      // Stage 1: Exact Macro DOM Containers (1:1 matched to real HTML elements!)
+      // Stage 1: Exact Macro DOM Containers (1:1 matched to real HTML elements — more nested Liquid Glass layers, ZERO dots!)
+      registerBox(this.viewport, "", 450, 620, 2650, 360, 8, false);
       registerBox(this.mastheadEl, "", 480, 560, 2150, 300, 4, false);
-      registerBox(this.eyebrowRow, "is-leaf-wf", 560, 440, 1750, 240, 3, false);
+      registerBox(this.titleRow, "is-row-wf", 520, 540, 2120, 280, 2, false);
+      registerBox(this.eyebrowRow, "is-leaf-wf", 550, 440, 1750, 240, 3, false);
+      registerBox(this.eyebrowL, "is-leaf-wf", 570, 380, 1700, 220, 2, false);
+      registerBox(this.eyebrowR, "is-leaf-wf", 600, 360, 1740, 220, 2, false);
       registerBox(this.mainTitleEl, "", 600, 520, 2150, 260, 4, false);
       registerBox(this.dateRightEl, "", 640, 500, 2180, 260, 4, false);
       registerBox(this.secHdEl, "is-row-wf", 700, 440, 2240, 240, 4, false);
 
       this.colRects = [];
       this.colEls.forEach((col, ci) => {
-        const cr = registerBox(col, "", 660 + ci * 95, 660, 2750 + ci * 90, 340, 6, true);
+        const cr = registerBox(col, "", 640 + ci * 95, 660, 2850 + ci * 90, 340, 6, true);
         this.colRects.push(cr);
       });
 
