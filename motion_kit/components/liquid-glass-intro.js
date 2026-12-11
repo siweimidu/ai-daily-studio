@@ -1,17 +1,13 @@
 /**
- * Page 1: 1:1 Real-DOM-Measured Heavy Prism Liquid Glass Collaborative Rebuild
+ * Page 1: Exact `siweimidu/liquid-glass-swarm-cursors` GIF Rebuild Style + Synced Audio Window
  *
- * Every single Heavy Liquid Glass drafting box (D1 Prism Caustic material) is measured LIVE
- * from the actual HTML DOM elements via getBoundingClientRect() relative to `.lg-intro-layer`:
- *   - Stage 0 (0.00–0.54s): 100% blank canvas + 36 pure crystal arrows converge in a swirl
- *   - Stage 1 (0.50–1.55s): Macro DOM containers (.lg-masthead, .lg-eyebrow-row, .lg-main-title,
- *                           .lg-date-right, .lg-section-hd, .lg-toc-col[]) drafted 1:1 from 0×0 → exact W×H!
- *   - Stage 2 (1.20–2.25s): Live multi-cursor typing of Masthead + divider snap inside their exact DOM boxes
- *   - Stage 3 (1.70–3.20s): Every real .lg-toc-row AND its nested real child elements (.lg-toc-num,
- *                           .lg-toc-title, .lg-toc-time) drafted 1:1 with Heavy Prism Liquid Glass boxes!
- *   - Stage 4 (2.35–5.10s): Parallel multi-cursor typing across all rows; each DOM box dissolves cleanly
- *                           at the exact pixel coordinates of its underlying element (0px drift!)
- *   - Stage 5 (5.30–6.40s): All 36 pure crystal arrows swoop in synchronized formation behind Claude大小姐 & vanish!
+ * Exact timing contract (100% locked to master_mix.py SFX schedule!):
+ *   - 0.00–1.10s : Center Floating Apple Liquid Glass Icon Lens + 48-cursor two-wing Boids flock (ZERO typing sound!)
+ *   - 1.10–1.95s : 48 crystal arrows burst out & draft real-DOM 1:1 Liquid Glass boxes + construction guides +
+ *                  large expanding circular glass ripples (ONLY soft box_press clicks, ZERO typing sound!)
+ *   - 1.95–4.95s : STRICT typing window — Masthead (1.95–2.55s) + all 12 cards (2.15–4.95s) type live
+ *                  character-by-character, 100% synchronized to groove-audio.js keyboard SFX!
+ *   - 5.10–6.10s : All 48 pure crystal arrows swoop behind Claude大小姐 (1805, 935) & vanish cleanly!
  */
 (function (global) {
   "use strict";
@@ -45,9 +41,7 @@
       const maj = x % 100 === 0;
       const h = maj ? 10 : 4;
       ticks += `<line x1="${x}" y1="24" x2="${x}" y2="${24 - h}" stroke="rgba(40,36,32,0.42)" stroke-width="1"/>`;
-      if (maj && x > 0) {
-        ticks += `<text x="${x + 3}" y="11" fill="rgba(40,36,32,0.68)" font-size="9" font-family="IBM Plex Mono, monospace">${x}</text>`;
-      }
+      if (maj && x > 0) ticks += `<text x="${x + 3}" y="11" fill="rgba(40,36,32,0.68)" font-size="9" font-family="IBM Plex Mono, monospace">${x}</text>`;
     }
     return `<svg width="100%" height="24" viewBox="0 0 1896 24" preserveAspectRatio="none">${ticks}</svg>`;
   }
@@ -58,9 +52,7 @@
       const maj = y % 100 === 0;
       const w = maj ? 10 : 4;
       ticks += `<line x1="24" y1="${y}" x2="${24 - w}" y2="${y}" stroke="rgba(40,36,32,0.42)" stroke-width="1"/>`;
-      if (maj && y > 0) {
-        ticks += `<text x="11" y="${y + 10}" fill="rgba(40,36,32,0.68)" font-size="9" font-family="IBM Plex Mono, monospace" transform="rotate(-90 11 ${y + 10})">${y}</text>`;
-      }
+      if (maj && y > 0) ticks += `<text x="11" y="${y + 10}" fill="rgba(40,36,32,0.68)" font-size="9" font-family="IBM Plex Mono, monospace" transform="rotate(-90 11 ${y + 10})">${y}</text>`;
     }
     return `<svg width="24" height="100%" viewBox="0 0 24 1000" preserveAspectRatio="none">${ticks}</svg>`;
   }
@@ -78,9 +70,7 @@
   function createWfBox(parent, extraClass = "") {
     const el = document.createElement("div");
     el.className = `lg-wf-box ${extraClass}`.trim();
-    el.innerHTML =
-      `<div class="lg-wf-sheen"></div>` +
-      `<div class="lg-dim-badge">0 × 0</div>`;
+    el.innerHTML = `<div class="lg-wf-sheen"></div><div class="lg-dim-badge">0 × 0</div>`;
     parent.appendChild(el);
     return { el, dim: el.querySelector(".lg-dim-badge") };
   }
@@ -95,7 +85,7 @@
       this.colEls = [];
       this.atlas = null;
       this.colsCount = 2;
-      this.allDoneMs = 5200;
+      this.allDoneMs = 4950;
       this._measured = false;
       this._ensureOpticsDefs();
       this._build();
@@ -150,7 +140,7 @@
       this.layer.className = "lg-intro-layer";
       this.root.appendChild(this.layer);
 
-      // 1. Sleek Top & Left Liquid Glass Rulers + 4 Snap Guides
+      // 1. Sleek Top & Left Liquid Glass Rulers + 6 Full-Viewport Construction Guides
       this.rulerTop = document.createElement("div");
       this.rulerTop.className = "lg-ruler-top";
       this.rulerTop.innerHTML = buildRulerH();
@@ -162,14 +152,20 @@
       this.layer.appendChild(this.rulerLeft);
 
       this.guides = [];
-      for (const cls of ["lg-guide-v", "lg-guide-v", "lg-guide-h", "lg-guide-h"]) {
+      for (const cls of ["lg-guide-v", "lg-guide-v", "lg-guide-v", "lg-guide-h", "lg-guide-h", "lg-guide-h"]) {
         const g = document.createElement("div");
         g.className = cls;
         this.layer.appendChild(g);
         this.guides.push(g);
       }
 
-      // 2. Real-DOM-Matched Heavy Prism Liquid Glass Overlay Layer
+      // 2. Signature Center Floating Apple Liquid Glass Icon Lens (Stage 0 opener from github-repo-demo.gif!)
+      this.introLens = document.createElement("div");
+      this.introLens.className = "lg-intro-lens";
+      this.introLens.innerHTML = `<span class="lg-intro-lens-mark">AI<span class="lg-intro-lens-dot">.</span></span>`;
+      this.layer.appendChild(this.introLens);
+
+      // 3. Real-DOM-Matched Pure Liquid Glass Overlay Layer (ZERO corner dots!)
       this.wfLayer = document.createElement("div");
       this.wfLayer.className = "lg-wf-layer";
       this.layer.appendChild(this.wfLayer);
@@ -178,7 +174,7 @@
       inner.className = "lg-cover-inner";
       this.layer.appendChild(inner);
 
-      // 3. Real HTML Masthead Elements (populated temporarily for exact getBoundingClientRect measurement!)
+      // 4. Real HTML Masthead Elements
       const { dotted, cnFull } = formatMastheadDates(this.ep);
       this.brandTitle = String(this.ep.channelTitle || "AI 日报");
       this.eyebrowLeftStr = "AI 日报 · AI DAILY";
@@ -208,7 +204,6 @@
       this.mainTitleEl = masthead.querySelector(".lg-main-title");
       this.dateRightEl = masthead.querySelector(".lg-date-right");
 
-      // 4. Section Heading
       this.secHdEl = document.createElement("div");
       this.secHdEl.className = "lg-section-hd";
       this.secHdEl.textContent = this.secHdStr;
@@ -233,8 +228,6 @@
       }
 
       const perCol = Math.ceil(Math.max(1, n) / this.colsCount);
-      let maxTypeEnd = 4800;
-
       items.forEach((it, idx) => {
         const colIdx = Math.min(this.colsCount - 1, Math.floor(idx / perCol));
         const rowInCol = idx - colIdx * perCol;
@@ -247,12 +240,13 @@
           `<span class="lg-toc-time">${it.timeStr}</span>`;
         this.colEls[colIdx].appendChild(row);
 
-        // Parallel across columns!
-        const dragStartMs = 1760 + rowInCol * 155 + colIdx * 75;
-        const dragDur = 480;
-        const typeStartMs = dragStartMs + 320;
-        const typeDur = Math.min(920, Math.max(540, it.title.length * 26));
-        maxTypeEnd = Math.max(maxTypeEnd, typeStartMs + typeDur + 120);
+        // STRICT timing contract:
+        // - Boxes drafted in Stage 1 (1450..2350ms)
+        // - Typing happens STRICTLY inside 2150..4950ms (synced 1:1 with master_mix.py!)
+        const dragStartMs = 1480 + rowInCol * 135 + colIdx * 70;
+        const dragDur = 440;
+        const typeStartMs = 2180 + rowInCol * 280 + colIdx * 120;
+        const typeDur = Math.min(980, Math.max(620, 4920 - typeStartMs));
 
         this.rowEls.push({
           el: row,
@@ -264,15 +258,15 @@
           timeStr: it.timeStr,
           idx, colIdx, rowInCol,
           dragStartMs, dragDur, typeStartMs, typeDur,
-          rect: null, // populated via live getBoundingClientRect()!
+          rect: null,
         });
       });
 
-      this.allDoneMs = Math.max(5050, Math.min(5450, maxTypeEnd));
+      this.allDoneMs = 4950;
       this.viewport.appendChild(this.track);
       inner.appendChild(this.viewport);
 
-      // 6. Pure Liquid Glass Crystal Arrow Canvas
+      // 6. Pure Liquid Glass Crystal Arrow + Large Circular Ripple Canvas
       this.canvas = document.createElement("canvas");
       this.canvas.className = "lg-cursor-canvas";
       this.canvas.width = 1920;
@@ -281,18 +275,12 @@
       this.ctx = this.canvas.getContext("2d");
     }
 
-    /**
-     * Measure EVERY real HTML element's exact pixel geometry on first render()
-     * (after fonts & layout are live!) so every Heavy Liquid Glass box matches
-     * its real HTML element 1:1 with 0px shift!
-     */
     _measureExactDOMBoxes() {
       if (this._measured) return;
       const base = this.layer.getBoundingClientRect();
       if (!base || base.width < 100) return;
       this._measured = true;
 
-      // Temporarily restore full strings & neutral transform to get true final rects
       this.track.style.transform = "translate3d(0, 0, 0)";
       this.eyebrowL.textContent = this.eyebrowLeftStr;
       this.eyebrowR.textContent = this.eyebrowRightStr;
@@ -318,57 +306,57 @@
 
       this.wfLayer.innerHTML = "";
       this.domWfs = [];
-      const registerBox = (el, cls, startMs, dragDur, fadeOutMs, fadeDur, pad = 0, scrolls = false) => {
+      const reg = (el, cls, startMs, dragDur, fadeOutMs, fadeDur, pad = 0, scrolls = false) => {
         const rect = relRect(el, pad);
         const box = createWfBox(this.wfLayer, cls);
         this.domWfs.push({ ...rect, box, startMs, dragDur, fadeOutMs, fadeDur, scrolls });
         return rect;
       };
 
-      // Stage 1: Exact Macro DOM Containers (1:1 matched to real HTML elements — more nested Liquid Glass layers, ZERO dots!)
-      registerBox(this.viewport, "", 450, 620, 2650, 360, 8, false);
-      registerBox(this.mastheadEl, "", 480, 560, 2150, 300, 4, false);
-      registerBox(this.titleRow, "is-row-wf", 520, 540, 2120, 280, 2, false);
-      registerBox(this.eyebrowRow, "is-leaf-wf", 550, 440, 1750, 240, 3, false);
-      registerBox(this.eyebrowL, "is-leaf-wf", 570, 380, 1700, 220, 2, false);
-      registerBox(this.eyebrowR, "is-leaf-wf", 600, 360, 1740, 220, 2, false);
-      registerBox(this.mainTitleEl, "", 600, 520, 2150, 260, 4, false);
-      registerBox(this.dateRightEl, "", 640, 500, 2180, 260, 4, false);
-      registerBox(this.secHdEl, "is-row-wf", 700, 440, 2240, 240, 4, false);
+      // Stage 1 (1100..1950ms): Macro DOM containers drafted right after center lens bursts!
+      reg(this.viewport, "", 1120, 560, 2950, 340, 8, false);
+      reg(this.mastheadEl, "", 1140, 520, 2550, 280, 4, false);
+      reg(this.titleRow, "is-row-wf", 1180, 500, 2520, 260, 2, false);
+      reg(this.eyebrowRow, "is-leaf-wf", 1200, 400, 2320, 220, 3, false);
+      reg(this.mainTitleEl, "", 1220, 480, 2550, 260, 4, false);
+      reg(this.dateRightEl, "", 1260, 480, 2580, 260, 4, false);
+      reg(this.secHdEl, "is-row-wf", 1300, 420, 2620, 240, 4, false);
 
       this.colRects = [];
       this.colEls.forEach((col, ci) => {
-        const cr = registerBox(col, "", 640 + ci * 95, 660, 2850 + ci * 90, 340, 6, true);
-        this.colRects.push(cr);
+        this.colRects.push(reg(col, "", 1280 + ci * 90, 580, 3100 + ci * 90, 320, 6, true));
       });
 
-      // Stage 3: Exact Card Row + Nested Child DOM Elements (1:1 matched to EVERY row, num, title, time!)
+      // Stage 1b & 2: Every real card row + nested child DOM elements
       for (const r of this.rowEls) {
-        const rowR = registerBox(r.el, "is-row-wf", r.dragStartMs, r.dragDur, r.typeStartMs + r.typeDur + 40, 240, 0, true);
-        r.rect = rowR;
-        // Nested real DOM child boxes inside the card!
-        registerBox(r.numEl, "is-leaf-wf", r.dragStartMs + 140, 280, r.typeStartMs + 220, 200, 3, true);
-        registerBox(r.titleEl, "is-leaf-wf", r.dragStartMs + 190, 340, r.typeStartMs + r.typeDur - 40, 220, 3, true);
-        registerBox(r.timeEl, "is-leaf-wf", r.dragStartMs + 240, 280, r.typeStartMs + r.typeDur + 10, 200, 3, true);
+        r.rect = reg(r.el, "is-row-wf", r.dragStartMs, r.dragDur, r.typeStartMs + r.typeDur + 40, 240, 0, true);
+        reg(r.numEl, "is-leaf-wf", r.dragStartMs + 120, 260, r.typeStartMs + 240, 200, 3, true);
+        reg(r.titleEl, "is-leaf-wf", r.dragStartMs + 160, 320, r.typeStartMs + r.typeDur - 30, 220, 3, true);
+        reg(r.timeEl, "is-leaf-wf", r.dragStartMs + 200, 260, r.typeStartMs + r.typeDur + 10, 200, 3, true);
       }
     }
 
     _initFlock() {
+      // 48 pure crystal arrows (exact standard density from liquid-glass-swarm-cursors!)
       this.flock = [];
-      const count = 36;
+      const count = 48;
       for (let i = 0; i < count; i++) {
-        const ang = (i / count) * Math.PI * 2 + 0.2;
-        const dist = 780 + (i % 4) * 150;
+        const wing = i < 24 ? -1 : 1; // Two organic flanking bird-flocks around center lens!
+        const localI = i % 24;
+        const ang = (localI / 24) * Math.PI * 2 + wing * 0.4;
+        const rx = 180 + (localI % 5) * 42;
+        const ry = 120 + (localI % 4) * 38;
         this.flock.push({
           id: i,
-          spawnX: 960 + Math.cos(ang) * dist,
-          spawnY: 480 + Math.sin(ang) * (dist * 0.56),
-          swirlAng: ang,
-          swirlR: 42 + (i % 6) * 24,
-          macroIdx: i % 7,
+          wing,
+          ang,
+          rx,
+          ry,
+          phase: localI * 0.37,
+          macroIdx: i % 9,
           rowIdx: this.rowEls.length > 0 ? (i % this.rowEls.length) : 0,
-          gatherDelay: (i % 8) * 34,
-          arcLift: -90 - (i % 5) * 44,
+          gatherDelay: (i % 8) * 32,
+          arcLift: -80 - (i % 5) * 45,
         });
       }
     }
@@ -378,17 +366,18 @@
       ctx.save();
       ctx.globalAlpha = S.clamp(alpha, 0, 1);
 
+      // Signature large translucent circular glass ripples from github-repo-demo.gif!
       if (rippleProg > 0 && rippleProg < 1) {
         ctx.save();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - rippleProg) * 0.90})`;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - rippleProg) * 0.88})`;
         ctx.lineWidth = 2.0;
         ctx.beginPath();
-        ctx.arc(x, y, 6 + rippleProg * 34, 0, Math.PI * 2);
+        ctx.arc(x, y, 10 + rippleProg * 48, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.strokeStyle = `rgba(130, 215, 255, ${(1 - rippleProg) * 0.45})`;
+        ctx.strokeStyle = `rgba(110, 185, 255, ${(1 - rippleProg) * 0.42})`;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(x, y, 14 + rippleProg * 46, 0, Math.PI * 2);
+        ctx.arc(x, y, 22 + rippleProg * 62, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
@@ -412,16 +401,27 @@
     render(tMs) {
       this._measureExactDOMBoxes();
 
-      const gatherStart = this.allDoneMs + 150;
+      const gatherStart = 5100;
       const gatherDur = 920;
-      const allVanishedMs = gatherStart + gatherDur + 280;
+      const allVanishedMs = gatherStart + gatherDur + 260;
 
-      // 1. Sleek Top & Left Liquid Glass Rulers
-      const rOp = S.clamp((tMs - 120) / 320, 0, 1) * (tMs > gatherStart ? S.clamp(1 - (tMs - gatherStart) / 600, 0, 1) : 1);
+      // 1. Center Intro Liquid Glass Lens (0..1180ms: pops in, pulses gently, bursts into page!)
+      if (tMs < 1220) {
+        const popIn = easeOutCubic(tMs / 280);
+        const popOut = tMs > 920 ? 1 - easeInOutCubic((tMs - 920) / 280) : 1;
+        const sc = (0.55 + 0.45 * popIn) * (tMs > 920 ? 1 + (1 - popOut) * 0.35 : 1);
+        this.introLens.style.opacity = (popIn * popOut).toFixed(3);
+        this.introLens.style.transform = `scale(${sc.toFixed(3)})`;
+      } else {
+        this.introLens.style.opacity = "0";
+      }
+
+      // 2. Rulers (slide in right as Stage 1 starts at 1050ms, fade out when flock vanishes)
+      const rOp = S.clamp((tMs - 1020) / 280, 0, 1) * (tMs > gatherStart ? S.clamp(1 - (tMs - gatherStart) / 600, 0, 1) : 1);
       this.rulerTop.style.opacity = rOp.toFixed(3);
       this.rulerLeft.style.opacity = rOp.toFixed(3);
 
-      // 2. Auto-scroll if directory overflows viewport
+      // 3. Auto-scroll if directory overflows viewport
       let scrollOffset = 0;
       const trackH = this.track.scrollHeight || 0;
       const vpH = this.viewport.clientHeight || 620;
@@ -434,7 +434,7 @@
         this.track.style.transform = "translate3d(0, 0, 0)";
       }
 
-      // 3. Render ALL Real-DOM-Matched Heavy Prism Liquid Glass Boxes!
+      // 4. All Real-DOM-Matched Pure Liquid Glass Boxes
       for (const wf of this.domWfs) {
         if (tMs < wf.startMs || tMs > wf.fadeOutMs + wf.fadeDur) {
           wf.box.el.style.opacity = "0";
@@ -454,108 +454,112 @@
         wf.box.dim.textContent = `${cw} × ${ch}`;
       }
 
-      // 4. Live Masthead Typing (revealed strictly inside their exact DOM boxes!)
-      const ebP = S.clamp((tMs - 1100) / 450, 0, 1);
+      // 5. STRICT Typing Window (1950..4950ms — ZERO text appears before 1950ms!)
+      const ebP = S.clamp((tMs - 1950) / 380, 0, 1);
       this.eyebrowRow.style.opacity = ebP > 0 ? "1" : "0";
       this.eyebrowL.textContent = this.eyebrowLeftStr.slice(0, Math.round(this.eyebrowLeftStr.length * S.clamp(ebP * 1.4, 0, 1)));
       this.eyebrowRule.style.transform = `scaleX(${S.clamp((ebP - 0.3) / 0.4, 0, 1).toFixed(3)})`;
       this.eyebrowR.textContent = this.eyebrowRightStr.slice(0, Math.round(this.eyebrowRightStr.length * S.clamp((ebP - 0.5) / 0.5, 0, 1)));
 
-      const mtP = S.clamp((tMs - 1220) / 540, 0, 1);
+      const mtP = S.clamp((tMs - 1980) / 460, 0, 1);
       this.mainTitleEl.style.opacity = mtP > 0 ? "1" : "0";
       this.mainTitleEl.textContent = this.brandTitle.slice(0, Math.ceil(this.brandTitle.length * mtP));
 
-      const dtP = S.clamp((tMs - 1280) / 600, 0, 1);
+      const dtP = S.clamp((tMs - 2020) / 520, 0, 1);
       this.dateRightEl.style.opacity = dtP > 0 ? "1" : "0";
       this.dateRightEl.textContent = this.dateRightStr.slice(0, Math.ceil(this.dateRightStr.length * dtP));
 
-      const divAlpha = S.clamp((tMs - 1820) / 280, 0, 1) * 0.14;
+      const divAlpha = S.clamp((tMs - 2420) / 260, 0, 1) * 0.14;
       this.titleRow.style.borderBottomColor = `rgba(20, 20, 19, ${divAlpha.toFixed(3)})`;
 
-      const shP = S.clamp((tMs - 1520) / 420, 0, 1);
+      const shP = S.clamp((tMs - 2100) / 380, 0, 1);
       this.secHdEl.style.opacity = shP > 0 ? "1" : "0";
       this.secHdEl.textContent = this.secHdStr.slice(0, Math.ceil(this.secHdStr.length * shP));
 
-      // 5. Real Card Rows (revealed strictly as their exact 1:1 DOM Liquid Glass box completes!)
       for (const r of this.rowEls) {
-        if (tMs < r.dragStartMs + r.dragDur * 0.45) {
+        if (tMs < r.typeStartMs - 120) {
           r.el.style.opacity = "0";
           r.numEl.textContent = "";
           r.titleEl.textContent = "";
           r.timeEl.textContent = "";
           continue;
         }
-        const visP = S.clamp((tMs - (r.dragStartMs + r.dragDur * 0.45)) / 240, 0, 1);
+        const visP = S.clamp((tMs - (r.typeStartMs - 120)) / 220, 0, 1);
         const tp = S.clamp((tMs - r.typeStartMs) / r.typeDur, 0, 1);
         r.el.style.opacity = visP.toFixed(3);
         r.numEl.textContent = visP > 0.35 ? r.numStr : "";
         r.titleEl.textContent = tp > 0 ? r.fullTitle.slice(0, Math.max(1, Math.round(r.fullTitle.length * tp))) : "";
-        r.timeEl.textContent = tp > 0.72 ? r.timeStr : "";
+        r.timeEl.textContent = tp > 0.75 ? r.timeStr : "";
       }
 
-      // 6. Snap Alignment Guides locked to real measured column & header coordinates!
-      const gActive = tMs >= 480 && tMs < this.allDoneMs;
-      const gOp = gActive ? Math.min(0.72, Math.sin(S.clamp((tMs - 480) / (this.allDoneMs - 480), 0, 1) * Math.PI) * 1.45) : 0;
-      const col0X = this.colRects && this.colRects[0] ? this.colRects[0].x + 6 : 68;
-      const col1X = this.colRects && this.colRects[1] ? this.colRects[1].x + 6 : 975;
-      const col0Y = this.colRects && this.colRects[0] ? this.colRects[0].y + 6 : 212;
-      this.guides[0].style.left = `${col0X}px`; this.guides[0].style.opacity = gOp.toFixed(3);
-      this.guides[1].style.left = `${col1X}px`; this.guides[1].style.opacity = gOp.toFixed(3);
-      this.guides[2].style.top = "144px"; this.guides[2].style.opacity = gOp.toFixed(3);
-      this.guides[3].style.top = `${col0Y}px`; this.guides[3].style.opacity = gOp.toFixed(3);
+      // 6. Full-Viewport Construction Guidelines (active 1100..4950ms)
+      const gActive = tMs >= 1100 && tMs < this.allDoneMs;
+      const gOp = gActive ? Math.min(0.85, Math.sin(S.clamp((tMs - 1100) / (this.allDoneMs - 1100), 0, 1) * Math.PI) * 1.5) : 0;
+      const c0x = this.colRects && this.colRects[0] ? this.colRects[0].x + 6 : 68;
+      const c1x = this.colRects && this.colRects[1] ? this.colRects[1].x + 6 : 975;
+      const c0y = this.colRects && this.colRects[0] ? this.colRects[0].y + 6 : 212;
+      this.guides[0].style.left = `${c0x}px`; this.guides[0].style.opacity = gOp.toFixed(3);
+      this.guides[1].style.left = `${c1x}px`; this.guides[1].style.opacity = gOp.toFixed(3);
+      this.guides[2].style.left = "1852px"; this.guides[2].style.opacity = gOp.toFixed(3);
+      this.guides[3].style.top = "144px"; this.guides[3].style.opacity = gOp.toFixed(3);
+      this.guides[4].style.top = `${c0y}px`; this.guides[4].style.opacity = gOp.toFixed(3);
+      this.guides[5].style.top = "680px"; this.guides[5].style.opacity = gOp.toFixed(3);
 
-      // 7. Render 36 Pure Crystal Arrows locked strictly to real measured DOM coordinates!
+      // 7. Render 48 Pure Liquid Glass Crystal Arrows + Large Circular Ripples
       const ctx = this.ctx;
       ctx.clearRect(0, 0, 1920, 1024);
       if (tMs > allVanishedMs) return;
 
       const claudeX = 1805, claudeY = 935;
-      const macroCount = Math.min(7, this.domWfs.length);
+      const macroCount = Math.min(9, this.domWfs.length);
 
       for (const cur of this.flock) {
-        let x = cur.spawnX, y = cur.spawnY, scale = 1.0, alpha = 1.0, ripple = 0;
+        let x = 960, y = 480, scale = 1.0, alpha = 1.0, ripple = 0;
 
-        if (tMs < 520) {
-          const p = easeOutCubic(tMs / 480);
-          const ang = cur.swirlAng + p * 1.6;
-          x = cur.spawnX + (960 + Math.cos(ang) * cur.swirlR - cur.spawnX) * p;
-          y = cur.spawnY + (470 + Math.sin(ang) * (cur.swirlR * 0.65) - cur.spawnY) * p;
-          alpha = S.clamp(tMs / 140, 0, 1);
-          scale = 0.85 + 0.18 * p;
-        } else if (tMs < 1760 && macroCount > 0) {
+        if (tMs < 1100) {
+          // Stage 0: Two organic Boids flocks swirling around the floating center Liquid Glass Lens!
+          const p = easeInOutCubic(tMs / 1080);
+          const wingCenterX = 960 + cur.wing * (320 - p * 145);
+          const wingCenterY = 480 + Math.sin(tMs * 0.004 + cur.wing) * 40;
+          const a = cur.ang + tMs * 0.0036 * cur.wing;
+          x = wingCenterX + Math.cos(a) * cur.rx * (1 - p * 0.35);
+          y = wingCenterY + Math.sin(a) * cur.ry * (1 - p * 0.25);
+          alpha = S.clamp(tMs / 180, 0, 1);
+          scale = 0.88 + 0.16 * Math.sin(tMs * 0.006 + cur.phase);
+        } else if (tMs < 1950 && macroCount > 0) {
+          // Stage 1: Burst outward & drag real-DOM Liquid Glass wireframes (with large circular ripples!)
           const wf = this.domWfs[cur.macroIdx % macroCount];
           const dp = easeOutCubic((tMs - wf.startMs) / wf.dragDur);
-          const fp = easeOutCubic((tMs - 500) / 220);
-          const sx2 = 960 + Math.cos(cur.swirlAng + 1.6) * cur.swirlR;
-          const sy2 = 470 + Math.sin(cur.swirlAng + 1.6) * (cur.swirlR * 0.65);
+          const fp = easeOutCubic((tMs - 1080) / 240);
+          const sx2 = 960 + cur.wing * 175 + Math.cos(cur.ang + 3.96 * cur.wing) * cur.rx * 0.65;
+          const sy2 = 480 + Math.sin(cur.ang + 3.96 * cur.wing) * cur.ry * 0.75;
           x = sx2 + (wf.x + wf.w * dp - sx2) * fp;
           y = sy2 + (wf.y + wf.h * dp - sy2) * fp;
-          if (dp > 0.86) ripple = (dp - 0.86) / 0.14;
+          if (dp > 0.72) ripple = (dp - 0.72) / 0.28;
         } else if (tMs < gatherStart) {
+          // Stage 2: Parallel card typing (1950..4950ms — 100% synced with keyboard SFX!)
           const r = this.rowEls[cur.rowIdx];
           if (r && r.rect) {
             const rect = r.rect;
             const approxW = Math.min(rect.w - 130, r.fullTitle.length * (this.colsCount === 1 ? 26 : 20));
-            if (tMs < r.dragStartMs) {
-              x = rect.x + 12;
-              y = rect.y - scrollOffset + 8;
-            } else if (tMs < r.dragStartMs + r.dragDur) {
+            if (tMs < r.typeStartMs) {
               const dp = easeOutCubic((tMs - r.dragStartMs) / r.dragDur);
               x = rect.x + rect.w * dp;
               y = rect.y - scrollOffset + rect.h * (0.2 + 0.8 * dp);
-              if (dp > 0.85) ripple = (dp - 0.85) / 0.15;
+              if (dp > 0.8) ripple = (dp - 0.8) / 0.2;
             } else if (tMs < r.typeStartMs + r.typeDur) {
               const tp = S.clamp((tMs - r.typeStartMs) / r.typeDur, 0, 1);
               x = rect.x + 56 + approxW * tp;
-              y = rect.y - scrollOffset + rect.h * 0.55 + Math.sin(tMs * 0.055 + cur.id) * 2.5;
+              y = rect.y - scrollOffset + rect.h * 0.55 + Math.sin(tMs * 0.06 + cur.id) * 2.5;
             } else {
               x = rect.x + 56 + approxW + 6;
               y = rect.y - scrollOffset + rect.h * 0.55;
               const aft = tMs - (r.typeStartMs + r.typeDur);
-              if (aft < 300) ripple = aft / 300;
+              if (aft < 360) ripple = aft / 360;
             }
           }
         } else {
+          // Stage 3: All 48 crystal arrows swoop in synchronized formation behind Claude大小姐 & vanish!
           const r = this.rowEls[cur.rowIdx];
           let sx3 = 960, sy3 = 480;
           if (r && r.rect) {

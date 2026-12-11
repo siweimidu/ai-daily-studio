@@ -102,25 +102,31 @@ def _build_sfx_events(tl: dict[str, Any], sfx_dir: Path) -> list[tuple[int, floa
         st_s = seg["startMs"] / 1000.0
         dur_s = max(1.0, (seg["endMs"] - seg["startMs"]) / 1000.0)
         if seg["type"] == "intro":
-            # Page-1 ONLY authentic groove-audio.js mechanical typing + box press/snap SFX (zero extra music!)
-            for t_press in (0.50, 0.62, 0.74, 0.92, 1.15, 1.38):
+            # STRICTLY synced to LiquidGlassIntro:
+            #   0.00-1.10s: Center Liquid Glass lens + Boids flock (ZERO typing sound!)
+            #   1.12-1.88s: Box-drag drafting (soft box_press clicks ONLY, ZERO typing sound!)
+            #   1.95-4.95s: Active live character typing (authentic groove-audio.js mechanical typing!)
+            #   4.95s     : Final box snap lock-in (ZERO typing sound after 4.95s!)
+            for t_press in (1.12, 1.28, 1.46, 1.66, 1.84):
                 if t_press < dur_s - 1.5:
-                    _add("box_press", st_s + t_press, 0.42)
-            key_end = min(dur_s - 1.0, 5.15)
-            t = 1.18
+                    _add("box_press", st_s + t_press, 0.38)
+            key_end = min(dur_s - 1.0, 4.95)
+            t = 1.95
             idx_k = 0
             eighth = 60.0 / 128.0 / 2.0
             while t < key_end:
                 rel = t % eighth
-                accent = 1.18 if min(rel, eighth - rel) < 0.065 else 0.84
+                accent = 1.20 if min(rel, eighth - rel) < 0.065 else 0.84
                 if idx_k % 9 == 0:
                     _add("keystroke_space", st_s + t, 0.50 * accent)
                 else:
                     _add("keystroke_soft", st_s + t, 0.46 * accent)
-                if idx_k % 14 == 7 and t > 2.2:
-                    _add("box_snap", st_s + t + 0.012, 0.38)
-                t += 0.048 if (2.2 < t < 4.7) else 0.082
+                if idx_k % 14 == 7 and t > 2.6:
+                    _add("box_snap", st_s + t + 0.012, 0.36)
+                t += 0.046 if (2.25 < t < 4.75) else 0.075
                 idx_k += 1
+            if key_end > 2.0:
+                _add("box_snap", st_s + key_end, 0.42)
         elif seg["type"] == "news":
             _add("page_slide", st_s, 0.24)
             for p in seg.get("popups") or []:
