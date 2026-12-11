@@ -65,6 +65,13 @@ def test_mascot_kit_presets_and_sprites():
         assert req_mood in presets["moods"], f"Missing required mood {req_mood}"
     assert (ROOT / "motion_kit" / "core" / "liquid-glass-optics.js").exists(), "Missing liquid-glass-optics.js"
     assert (ROOT / "rust_accel" / "Cargo.toml").exists(), "Missing Rust accelerator crate"
+    assert (ROOT / "audio_kit" / "sfx" / "upstream_intro_master.wav").exists(), "Missing upstream intro master WAV"
+    intro_js = (ROOT / "motion_kit" / "components" / "liquid-glass-intro.js").read_text(encoding="utf-8")
+    for token in ("_measureExactDOMBoxes", "lg-intro-lens", "lg-measure-canvas", "drawDistH", "drawDistV"):
+        assert token in intro_js, f"Missing locked Page-1 intro token: {token}"
+    assert "lg-handle" not in intro_js, "Corner handle dots must stay removed!"
+    mix_py = (ROOT / "ai_daily_studio" / "audio" / "master_mix.py").read_text(encoding="utf-8")
+    assert "upstream_intro_master" in mix_py, "Page-1 audio must lock to upstream_intro_master.wav"
     for m, spec in presets["moods"].items():
         sp = ROOT / "mascot_kit" / spec["sprite"]
         assert sp.exists(), f"Missing mood sprite {sp}"
