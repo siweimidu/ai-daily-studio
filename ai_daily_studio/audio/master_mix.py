@@ -102,14 +102,24 @@ def _build_sfx_events(tl: dict[str, Any], sfx_dir: Path) -> list[tuple[int, floa
         st_s = seg["startMs"] / 1000.0
         dur_s = max(1.0, (seg["endMs"] - seg["startMs"]) / 1000.0)
         if seg["type"] == "intro":
-            # Page-1 ONLY crisp mechanical keyboard typing SFX (stops cleanly when arrows gather behind Claude, zero extra music!)
-            key_end = min(dur_s - 1.2, 3.8)
-            t = 0.26
+            # Page-1 ONLY authentic groove-audio.js mechanical typing + box press/snap SFX (zero extra music!)
+            for t_press in (0.50, 0.62, 0.74, 0.92, 1.15, 1.38):
+                if t_press < dur_s - 1.5:
+                    _add("box_press", st_s + t_press, 0.42)
+            key_end = min(dur_s - 1.0, 5.15)
+            t = 1.18
             idx_k = 0
+            eighth = 60.0 / 128.0 / 2.0
             while t < key_end:
-                gain_k = 0.56 if (idx_k % 3 != 2) else 0.44
-                _add("keystroke_soft", st_s + t, gain_k)
-                t += 0.095 if (idx_k % 4 != 3) else 0.145
+                rel = t % eighth
+                accent = 1.18 if min(rel, eighth - rel) < 0.065 else 0.84
+                if idx_k % 9 == 0:
+                    _add("keystroke_space", st_s + t, 0.50 * accent)
+                else:
+                    _add("keystroke_soft", st_s + t, 0.46 * accent)
+                if idx_k % 14 == 7 and t > 2.2:
+                    _add("box_snap", st_s + t + 0.012, 0.38)
+                t += 0.048 if (2.2 < t < 4.7) else 0.082
                 idx_k += 1
         elif seg["type"] == "news":
             _add("page_slide", st_s, 0.24)
