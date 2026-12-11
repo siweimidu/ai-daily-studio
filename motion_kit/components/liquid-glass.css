@@ -262,3 +262,8 @@
   position: absolute; inset: 0; width: 1920px; height: 1024px;
   pointer-events: none; z-index: 20;
 }
+
+.lg-measure-canvas {
+  position: absolute; inset: 0; width: 1920px; height: 1024px;
+  pointer-events: none; z-index: 19;
+}

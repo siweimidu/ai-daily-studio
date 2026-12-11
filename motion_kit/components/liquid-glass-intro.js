@@ -266,7 +266,15 @@
       this.viewport.appendChild(this.track);
       inner.appendChild(this.viewport);
 
-      // 6. Pure Liquid Glass Crystal Arrow + Large Circular Ripple Canvas
+      // 6. Dynamic Proportional Measurement, Ruler Projection & Alignment Line Canvas
+      this.measureCanvas = document.createElement("canvas");
+      this.measureCanvas.className = "lg-measure-canvas";
+      this.measureCanvas.width = 1920;
+      this.measureCanvas.height = 1024;
+      this.layer.appendChild(this.measureCanvas);
+      this.mctx = this.measureCanvas.getContext("2d");
+
+      // 7. Pure Liquid Glass Crystal Arrow + Large Circular Ripple Canvas
       this.canvas = document.createElement("canvas");
       this.canvas.className = "lg-cursor-canvas";
       this.canvas.width = 1920;
@@ -492,18 +500,134 @@
         r.timeEl.textContent = tp > 0.75 ? r.timeStr : "";
       }
 
-      // 6. Full-Viewport Construction Guidelines (active 1100..4950ms)
-      const gActive = tMs >= 1100 && tMs < this.allDoneMs;
-      const gOp = gActive ? Math.min(0.85, Math.sin(S.clamp((tMs - 1100) / (this.allDoneMs - 1100), 0, 1) * Math.PI) * 1.5) : 0;
-      const c0x = this.colRects && this.colRects[0] ? this.colRects[0].x + 6 : 68;
-      const c1x = this.colRects && this.colRects[1] ? this.colRects[1].x + 6 : 975;
-      const c0y = this.colRects && this.colRects[0] ? this.colRects[0].y + 6 : 212;
-      this.guides[0].style.left = `${c0x}px`; this.guides[0].style.opacity = gOp.toFixed(3);
-      this.guides[1].style.left = `${c1x}px`; this.guides[1].style.opacity = gOp.toFixed(3);
-      this.guides[2].style.left = "1852px"; this.guides[2].style.opacity = gOp.toFixed(3);
-      this.guides[3].style.top = "144px"; this.guides[3].style.opacity = gOp.toFixed(3);
-      this.guides[4].style.top = `${c0y}px`; this.guides[4].style.opacity = gOp.toFixed(3);
-      this.guides[5].style.top = "680px"; this.guides[5].style.opacity = gOp.toFixed(3);
+      // 6. Dynamic Proportional Measurement Lines, Ruler Highlight Projections & Multi-Axis Guides!
+      const mctx = this.mctx;
+      mctx.clearRect(0, 0, 1920, 1024);
+      const gActive = tMs >= 1080 && tMs < 5220;
+      const gFade = gActive
+        ? S.clamp((tMs - 1080) / 260, 0, 1) * (tMs > 4850 ? S.clamp(1 - (tMs - 4850) / 360, 0, 1) : 1)
+        : 0;
+      for (const g of this.guides) g.style.opacity = "0";
+
+      if (gFade > 0.01) {
+        mctx.save();
+        mctx.globalAlpha = gFade;
+
+        const drawDistH = (x1, x2, y, label, color = "#D9573B") => {
+          if (x2 - x1 < 8) return;
+          mctx.save();
+          mctx.strokeStyle = color;
+          mctx.lineWidth = 1.25;
+          mctx.beginPath();
+          mctx.moveTo(x1, y); mctx.lineTo(x2, y);
+          mctx.moveTo(x1, y - 5); mctx.lineTo(x1, y + 5);
+          mctx.moveTo(x2, y - 5); mctx.lineTo(x2, y + 5);
+          mctx.stroke();
+          const mx = (x1 + x2) * 0.5;
+          mctx.font = "600 10.5px 'IBM Plex Mono', Consolas, monospace";
+          const tw = mctx.measureText(label).width + 10;
+          mctx.fillStyle = color;
+          mctx.beginPath();
+          mctx.roundRect(mx - tw * 0.5, y - 9, tw, 18, 4);
+          mctx.fill();
+          mctx.fillStyle = "#FFFFFF";
+          mctx.textAlign = "center";
+          mctx.textBaseline = "middle";
+          mctx.fillText(label, mx, y + 0.5);
+          mctx.restore();
+        };
+
+        const drawDistV = (x, y1, y2, label, color = "#D9573B") => {
+          if (y2 - y1 < 8) return;
+          mctx.save();
+          mctx.strokeStyle = color;
+          mctx.lineWidth = 1.25;
+          mctx.beginPath();
+          mctx.moveTo(x, y1); mctx.lineTo(x, y2);
+          mctx.moveTo(x - 5, y1); mctx.lineTo(x + 5, y1);
+          mctx.moveTo(x - 5, y2); mctx.lineTo(x + 5, y2);
+          mctx.stroke();
+          const my = (y1 + y2) * 0.5;
+          mctx.font = "600 10.5px 'IBM Plex Mono', Consolas, monospace";
+          const tw = mctx.measureText(label).width + 10;
+          mctx.fillStyle = color;
+          mctx.beginPath();
+          mctx.roundRect(x - tw * 0.5, my - 9, tw, 18, 4);
+          mctx.fill();
+          mctx.fillStyle = "#FFFFFF";
+          mctx.textAlign = "center";
+          mctx.textBaseline = "middle";
+          mctx.fillText(label, x, my + 0.5);
+          mctx.restore();
+        };
+
+        const c0 = this.colRects && this.colRects[0] ? this.colRects[0] : { x: 62, y: 206, w: 889, h: 470 };
+        const c1 = this.colRects && this.colRects[1] ? this.colRects[1] : { x: 969, y: 206, w: 889, h: 470 };
+        const leftX = c0.x + 6, rightX = c1.x + c1.w - 6;
+        const col0R = c0.x + c0.w - 6, col1L = c1.x + 6;
+
+        // 1. Full-canvas blueprint vertical & horizontal proportion guides (solid + dashed)
+        mctx.strokeStyle = "rgba(58, 130, 224, 0.34)";
+        mctx.lineWidth = 1;
+        for (const vx of [leftX, col0R, 960, col1L, rightX]) {
+          mctx.setLineDash(vx === 960 ? [5, 5] : []);
+          mctx.beginPath(); mctx.moveTo(vx, 24); mctx.lineTo(vx, 1024); mctx.stroke();
+        }
+        mctx.setLineDash([]);
+        mctx.strokeStyle = "rgba(217, 87, 59, 0.34)";
+        for (const hy of [40, 144, 198, c0.y + 6, c0.y + c0.h - 6]) {
+          mctx.beginPath(); mctx.moveTo(24, hy); mctx.lineTo(1920, hy); mctx.stroke();
+        }
+
+        // 2. Top & Left Ruler Highlight Projections (lit coral bands on rulers!)
+        mctx.fillStyle = "rgba(217, 87, 59, 0.22)";
+        mctx.fillRect(leftX, 0, col0R - leftX, 24);
+        mctx.fillRect(col1L, 0, rightX - col1L, 24);
+        mctx.fillRect(0, c0.y + 6, 24, c0.h - 12);
+
+        // 3. Margin, Column Gutter, Span & Aspect-Ratio Distance Measurement Lines!
+        drawDistH(24, leftX, 340, `${Math.round(leftX - 24)}px`, "#D9573B");
+        drawDistH(rightX, 1920, 340, `${Math.round(1920 - rightX)}px`, "#D9573B");
+        if (col1L - col0R >= 12) {
+          drawDistH(col0R, col1L, 380, `${Math.round(col1L - col0R)}px`, "#D9573B");
+        }
+        drawDistH(leftX, col0R, c0.y + c0.h + 18, `${Math.round(col0R - leftX)}px · 45.7%`, "#3B82F6");
+        drawDistH(col1L, rightX, c1.y + c1.h + 18, `${Math.round(rightX - col1L)}px · 45.7%`, "#3B82F6");
+        drawDistV(960, 144, c0.y + 6, `${Math.round(c0.y + 6 - 144)}px`, "#D9573B");
+
+        // 4. Live row-to-row vertical gap measurements & diagonal aspect-ratio proportion hairlines!
+        for (let i = 0; i < this.rowEls.length; i++) {
+          const r = this.rowEls[i];
+          if (!r.rect) continue;
+          const ry = r.rect.y - scrollOffset;
+          if (tMs >= r.dragStartMs && tMs <= r.typeStartMs + r.typeDur) {
+            // Horizontal snap hairline along active row top & bottom
+            mctx.strokeStyle = "rgba(217, 87, 59, 0.36)";
+            mctx.lineWidth = 1;
+            mctx.setLineDash([4, 4]);
+            mctx.beginPath();
+            mctx.moveTo(24, ry); mctx.lineTo(1920, ry);
+            mctx.moveTo(24, ry + r.rect.h); mctx.lineTo(1920, ry + r.rect.h);
+            mctx.stroke();
+            // Subtle diagonal aspect-ratio proportion cross inside active drafting row
+            mctx.strokeStyle = "rgba(58, 130, 224, 0.22)";
+            mctx.beginPath();
+            mctx.moveTo(r.rect.x, ry); mctx.lineTo(r.rect.x + r.rect.w, ry + r.rect.h);
+            mctx.moveTo(r.rect.x + r.rect.w, ry); mctx.lineTo(r.rect.x, ry + r.rect.h);
+            mctx.stroke();
+            mctx.setLineDash([]);
+            // Vertical gap measurement to next row in same column
+            const nextR = this.rowEls[i + 1];
+            if (nextR && nextR.rect && nextR.colIdx === r.colIdx) {
+              const gap = Math.round((nextR.rect.y - scrollOffset) - (ry + r.rect.h));
+              if (gap >= 6) {
+                drawDistV(r.rect.x + r.rect.w * 0.5, ry + r.rect.h, nextR.rect.y - scrollOffset, `${gap}px`, "#D9573B");
+              }
+            }
+          }
+        }
+        mctx.restore();
+      }
 
       // 7. Render 48 Pure Liquid Glass Crystal Arrows + Large Circular Ripples
       const ctx = this.ctx;
