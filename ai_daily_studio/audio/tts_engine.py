@@ -35,11 +35,67 @@ def _to_wav_48k_mono(src: Path, dst: Path, ffmpeg_bin: str) -> float:
     return _wav_duration(dst)
 
 
-async def _edge_synth_one(text: str, voice: str, rate: str, volume: str, out_mp3: Path) -> None:
+def _detect_http_proxy() -> str | None:
+    for k in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
+        v = (os.environ.get(k) or "").strip()
+        if v:
+            return v
+    proxies = urllib.request.getproxies()
+    for k in ("https", "http"):
+        v = (proxies.get(k) or "").strip()
+        if v:
+            return v
+    return None
+
+
+def _windows_sapi_fallback(text: str, out_wav: Path) -> bool:
+    """Offline Windows System.Speech fallback when speech.platform.bing.com is unreachable."""
+    if os.name != "nt":
+        return False
+    try:
+        out_wav.parent.mkdir(parents=True, exist_ok=True)
+        safe_txt = text.replace("'", "''").replace("\r", " ").replace("\n", " ")
+        safe_out = str(out_wav).replace("'", "''")
+        ps = (
+            "Add-Type -AssemblyName System.Speech; "
+            "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+            "$zh = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -like 'zh*' } | Select-Object -First 1; "
+            "if ($zh) { $s.SelectVoice($zh.VoiceInfo.Name) }; "
+            "$s.Rate = 2; "
+            f"$s.SetOutputToWaveFile('{safe_out}'); "
+            f"$s.Speak('{safe_txt}'); "
+            "$s.Dispose();"
+        )
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps],
+            capture_output=True, timeout=30,
+        )
+        return r.returncode == 0 and out_wav.exists() and out_wav.stat().st_size > 1024
+    except Exception:
+        return False
+
+
+async def _edge_synth_one(text: str, voice: str, rate: str, volume: str, out_mp3: Path) -> bool:
     import edge_tts
 
-    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, volume=volume)
-    await comm.save(str(out_mp3))
+    proxy = _detect_http_proxy()
+    attempts: list[str | None] = [proxy, None, proxy, None] if proxy else [None, None, None]
+    last_err: Exception | None = None
+    for idx, px in enumerate(attempts):
+        try:
+            kwargs: dict[str, Any] = {"text": text, "voice": voice, "rate": rate, "volume": volume}
+            if px:
+                kwargs["proxy"] = px
+            comm = edge_tts.Communicate(**kwargs)
+            await asyncio.wait_for(comm.save(str(out_mp3)), timeout=22.0)
+            if out_mp3.exists() and out_mp3.stat().st_size > 512:
+                return True
+        except Exception as exc:
+            last_err = exc
+            await asyncio.sleep(0.5 * (idx + 1))
+    if last_err:
+        print(f"[tts] edge-tts unreachable ({last_err}), switching to local Windows SAPI fallback", flush=True)
+    return False
 
 
 def _bailian_synth_one(text: str, key: str, model: str, voice: str, rate: float, volume: int, out_mp3: Path) -> bool:
@@ -108,7 +164,7 @@ def synthesize_episode_tts(ep_dir: Path, episode: dict[str, Any], root: Path | N
         tasks.append({"group": "outro", "cue": c, "key": f"outro_{idx:02d}"})
 
     async def _run_all():
-        sem = asyncio.Semaphore(10)
+        sem = asyncio.Semaphore(4)
 
         async def _worker(t: dict[str, Any]) -> None:
             spoken = str(t["cue"].get("spokenText") or t["cue"].get("text") or "").strip()
@@ -120,6 +176,7 @@ def synthesize_episode_tts(ep_dir: Path, episode: dict[str, Any], root: Path | N
                 t["provider"] = "cache"
                 return
             mp3_tmp = voice_dir / f"{t['key']}_{sig}.mp3"
+            sapi_tmp = voice_dir / f"{t['key']}_{sig}_sapi.wav"
             async with sem:
                 ok_bailian = False
                 if bailian_key and "YOUR_" not in bailian_key:
@@ -127,10 +184,18 @@ def synthesize_episode_tts(ep_dir: Path, episode: dict[str, Any], root: Path | N
                         _bailian_synth_one, spoken, bailian_key, bailian_model, bailian_voice, bailian_rate, bailian_vol, mp3_tmp
                     )
                 provider = "bailian" if ok_bailian else "edge"
+                src_audio = mp3_tmp
                 if not ok_bailian:
-                    await _edge_synth_one(spoken, edge_voice, edge_rate, edge_vol, mp3_tmp)
-                dur = await asyncio.to_thread(_to_wav_48k_mono, mp3_tmp, wav_path, ffmpeg_bin)
+                    ok_edge = await _edge_synth_one(spoken, edge_voice, edge_rate, edge_vol, mp3_tmp)
+                    if not ok_edge:
+                        ok_sapi = await asyncio.to_thread(_windows_sapi_fallback, spoken, sapi_tmp)
+                        if not ok_sapi:
+                            raise RuntimeError(f"All TTS providers failed for cue {t['key']}")
+                        provider = "windows-sapi"
+                        src_audio = sapi_tmp
+                dur = await asyncio.to_thread(_to_wav_48k_mono, src_audio, wav_path, ffmpeg_bin)
                 mp3_tmp.unlink(missing_ok=True)
+                sapi_tmp.unlink(missing_ok=True)
                 t["file"] = wav_path
                 t["duration"] = dur
                 t["provider"] = provider
